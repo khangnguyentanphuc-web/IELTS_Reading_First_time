@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading – Third Culture Kids</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-pane: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Reading passage serif typography for authentic computer-delivered feel */
+    .passage-prose {
+      font-family: 'Merriweather', Georgia, serif;
+      line-height: 1.85;
+      color: #1e293b;
+    }
+
+    .font-scale-normal .passage-prose { font-size: 0.975rem; }
+    .font-scale-large .passage-prose { font-size: 1.15rem; line-height: 1.95; }
+
+    .font-scale-normal .question-area { font-size: 0.9375rem; }
+    .font-scale-large .question-area { font-size: 1.075rem; }
+
+    /* User Highlight Styling */
+    mark.user-highlight {
+      background-color: #fef08a;
+      color: inherit;
+      padding: 0.05em 0.1em;
+      border-radius: 3px;
+      cursor: pointer;
+      box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.35);
+      transition: background-color 0.15s ease;
+    }
+    mark.user-highlight:hover {
+      background-color: #fde047;
+      text-decoration: line-through;
+    }
+
+    /* Evidence Spotlight in Review Mode */
+    mark.evidence-spotlight {
+      background-color: #bbf7d0;
+      color: #064e3b;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border-bottom: 2px solid #16a34a;
+      font-weight: 600;
+      animation: pulseEvidence 2s ease-in-out 2;
+    }
+
+    @keyframes pulseEvidence {
+      0%, 100% { background-color: #bbf7d0; }
+      50% { background-color: #4ade80; }
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Resizer Divider */
+    #pane-resizer {
+      width: 8px;
+      cursor: col-resize;
+      background-color: #e2e8f0;
+      transition: background-color 0.15s ease;
+      position: relative;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+    #pane-resizer:hover, #pane-resizer.dragging {
+      background-color: #3b82f6;
+    }
+    #pane-resizer::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px;
+      height: 36px;
+      border-left: 1px solid #64748b;
+      border-right: 1px solid #64748b;
+    }
+    #pane-resizer:hover::after, #pane-resizer.dragging::after {
+      border-color: #ffffff;
+    }
+
+    /* Inline Gap Input */
+    .gap-input {
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      color: #0f172a;
+      background-color: #ffffff;
+      min-width: 145px;
+      max-width: 220px;
+      transition: all 0.15s ease;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .gap-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .gap-input:disabled {
+      background-color: #f8fafc;
+      cursor: default;
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col font-scale-normal select-text">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-slate-900 text-white px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md z-30 flex-shrink-0">
+    <!-- Left: Test Info & Session Badge -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded text-xs tracking-wider uppercase flex-shrink-0">
+        IELTS Academic
+      </div>
+      <div class="min-w-0">
+        <h1 id="header-title" class="text-sm sm:text-base font-bold truncate">Loading Test...</h1>
+        <p id="header-subtitle" class="text-xs text-slate-300 truncate">Reading Practice</p>
+      </div>
+      <span id="user-session-badge" title="Your isolated session ID" class="hidden md:inline-flex items-center gap-1.5 bg-slate-800 border border-slate-700 text-slate-300 text-xs px-2.5 py-1 rounded-full">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="session-id-text">Session: Connecting...</span>
+      </span>
+    </div>
+
+    <!-- Center: Countdown Timer -->
+    <div id="timer-container" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg">
+      <svg class="w-4 h-4 text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span id="timer-display" class="font-mono font-bold text-base sm:text-lg tracking-wider text-white">20:00</span>
+      <button id="btn-timer-toggle" type="button" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded transition" title="Pause or Resume Timer">
+        Pause
+      </button>
+      <button id="btn-timer-reset" type="button" class="text-xs bg-slate-700 hover:bg-slate-600 text-slate-200 px-2 py-1 rounded transition" title="Reset Timer">
+        Reset
+      </button>
+    </div>
+
+    <!-- Right: Sync Status & Utility Controls -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <!-- Live Sync Status Badge -->
+      <div id="sync-badge" class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs text-slate-300">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="sync-text">Initializing...</span>
+      </div>
+
+      <!-- Scores History -->
+      <button id="btn-history" type="button" class="flex items-center gap-1 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-medium transition">
+        <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+        </svg>
+        <span class="hidden sm:inline">Scores</span>
+        <span id="history-count-badge" class="bg-slate-700 text-slate-200 px-1.5 py-0.2 rounded-full text-[11px]">0</span>
+      </button>
+
+      <!-- Text Size Toggle -->
+      <button id="btn-text-size" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-2.5 py-1.5 rounded-lg text-xs font-medium transition" title="Toggle Normal / Large Text">
+        A<span class="text-sm font-bold">A</span>
+      </button>
+
+      <!-- Clear Highlights -->
+      <button id="btn-clear-highlights" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 px-2.5 py-1.5 rounded-lg text-xs font-medium transition" title="Clear all text highlights in current passage">
+        Clear Highlights
+      </button>
+
+      <!-- Submit / Restart Action -->
+      <button id="btn-submit-test" type="button" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm shadow transition">
+        Submit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- REVIEW MODE BANNER (Hidden until submitted) -->
+  <div id="review-banner" class="hidden bg-indigo-900 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-indigo-700 flex-shrink-0">
+    <div class="flex items-center gap-3">
+      <span class="bg-indigo-600 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded">Review Mode</span>
+      <span id="review-score-summary" class="text-sm font-medium">Score: -- / --</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-open-results-modal" type="button" class="bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-medium px-3 py-1.5 rounded-lg transition">
+        View Score Summary
+      </button>
+      <button id="btn-restart-test" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold px-3 py-1.5 rounded-lg transition">
+        Restart / Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+  <main id="workspace-container" class="flex-1 flex flex-col lg:flex-row overflow-hidden relative">
+    <!-- LEFT PANE: READING PASSAGE -->
+    <section id="left-pane" class="w-full lg:w-1/2 h-1/2 lg:h-full overflow-y-auto bg-white p-5 sm:p-8 border-b lg:border-b-0 border-slate-300">
+      <div id="passage-content-wrapper" class="max-w-3xl mx-auto pb-12">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- DRAGGABLE RESIZER DIVIDER (Desktop only) -->
+    <div id="pane-resizer" class="hidden lg:block" title="Drag to resize reading and question panes"></div>
+
+    <!-- RIGHT PANE: QUESTIONS -->
+    <section id="right-pane" class="w-full lg:w-1/2 h-1/2 lg:h-full overflow-y-auto bg-slate-50 p-5 sm:p-8 question-area">
+      <div id="questions-content-wrapper" class="max-w-3xl mx-auto pb-16 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer class="bg-white border-t border-slate-300 px-3 sm:px-5 py-2 flex flex-col sm:flex-row items-center justify-between gap-2 z-30 flex-shrink-0 shadow-inner">
+    <!-- Part Tabs -->
+    <div id="part-tabs-container" class="flex items-center gap-2 overflow-x-auto max-w-full">
+      <!-- Dynamic Part buttons -->
+    </div>
+
+    <!-- Question Palette & Legend -->
+    <div class="flex items-center gap-3 overflow-x-auto max-w-full py-0.5">
+      <div id="question-palette" class="flex items-center gap-1.5">
+        <!-- Dynamic Question number pills -->
+      </div>
+      <div class="hidden xl:flex items-center gap-3 text-[11px] text-slate-500 border-l border-slate-300 pl-3 flex-shrink-0">
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-white border border-slate-400 inline-block"></span> Unanswered</span>
+        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-blue-600 inline-block"></span> Answered</span>
+        <span class="flex items-center gap-1"><span class="text-amber-500 font-bold">★</span> Flagged</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: SUBMISSION CONFIRMATION -->
+  <div id="confirm-submit-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-center gap-3 text-amber-600 mb-3">
+        <svg class="w-7 h-7 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <h3 class="text-lg font-bold text-slate-900">Unanswered Questions Remaining</h3>
+      </div>
+      <p id="confirm-submit-message" class="text-sm text-slate-600 mb-6 leading-relaxed">
+        You still have unanswered questions. Are you sure you want to submit your test now?
+      </p>
+      <div class="flex justify-end gap-3">
+        <button id="btn-cancel-submit" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium transition">
+          Continue Test
+        </button>
+        <button id="btn-confirm-submit" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold shadow transition">
+          Submit Anyway
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RESULTS SUMMARY -->
+  <div id="results-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full overflow-hidden border border-slate-200">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Test Results Summary</h3>
+          <p id="results-test-title" class="text-xs text-slate-300">IELTS Academic Reading</p>
+        </div>
+        <button id="btn-close-results" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-5">
+        <!-- Main KPI Cards -->
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-blue-700 uppercase tracking-wider">Raw Score</div>
+            <div id="res-raw-score" class="text-2xl sm:text-3xl font-extrabold text-blue-950 mt-1">0 / 13</div>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Accuracy</div>
+            <div id="res-accuracy" class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Time Taken</div>
+            <div id="res-time-taken" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">00:00</div>
+          </div>
+        </div>
+
+        <!-- Per-Passage Breakdown -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Per-Passage Breakdown</h4>
+          <div id="res-passage-breakdown" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5 text-xs text-indigo-900 leading-relaxed">
+          <strong>Review Mode Enabled:</strong> Inspect every question card to compare your answer with the official key, read the explanation, and click <strong>"Locate in Passage"</strong> to highlight exact verbatim evidence in the text.
+        </div>
+
+        <div class="flex flex-wrap justify-end gap-3 pt-2">
+          <button id="btn-modal-restart" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 text-sm font-medium transition">
+            Restart / Try Again
+          </button>
+          <button id="btn-enter-review" type="button" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow transition">
+            Review Answers & Evidence
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SCORES HISTORY -->
+  <div id="history-modal" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Completed Score History</h3>
+          <p class="text-xs text-slate-300">Saved automatically to your personal cloud profile</p>
+        </div>
+        <button id="btn-close-history" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 max-h-[65vh] overflow-y-auto">
+        <div id="history-list" class="space-y-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE BOX -->
+  <div id="toast-box" class="fixed bottom-16 right-5 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    Notification
+  </div>
+
+  <!-- APPLICATION SCRIPT WITH FIREBASE CLOUD SYNC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * =========================================================================
+     * 1. HARD-CODED TEST DATA (TEST_DATA)
+     * Unit 1: Starting somewhere new – Reading Section 1: THIRD CULTURE KIDS
+     * =========================================================================
+     */
+    const TEST_DATA = {
+      id: "ielts-academic-reading-unit1-third-culture-kids",
+      title: "Unit 1: Starting somewhere new – Reading Section 1",
+      subtitle: "Third Culture Kids",
+      secondsPerPassage: 20 * 60, // Scales dynamically (~20 mins per passage)
+      passages: [
+        {
+          id: "part-1",
+          label: "Reading Passage 1",
+          title: "THIRD CULTURE KIDS",
+          questionRange: "Questions 1–13",
+          suggestedTime: "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+          paragraphs: [
+            {
+              letter: "",
+              text: "In a world where international careers are becoming commonplace, the phenomenon of third culture kids (TCKs) - children who spend a significant portion of their developmental years in a culture outside their parents' passport culture(s) - is increasing exponentially. Not only is their number increasing, but the cultural complexity and relevance of their experience and the adult TCKs (ATCKs) they become, is also growing."
+            },
+            {
+              letter: "",
+              text: "When Ruth Hill Useem, a sociologist, first coined this term in the 1950s, she spent a year researching expatriates in India. She discovered that folks who came from their home (or first) culture and moved to a host (or second) culture, had, in reality, formed a culture, or lifestyle, different from either the first or second cultures. She called this the third culture and the children who grew up in this lifestyle 'third culture kids'. At that time, most expatriate families had parents from the same culture and they often remained in one host culture while overseas."
+            },
+            {
+              letter: "",
+              text: "This is no longer the case. Take, for example, Brice Royer, the founder of TCKid.com. His father is a half-French/half-Vietnamese UN peacekeeper, while his mom is Ethiopian. Brice lived in seven countries before he was eighteen including France, Mayotte, La Réunion, Ethiopia, Egypt, Canada and England. He writes, 'When people ask me \"Where are you from?\" I just joke around and say, \"My mom says I'm from heaven.\"' What other answer can he give?"
+            },
+            {
+              letter: "",
+              text: "ATCK Elizabeth Dunbar's father, Roy, moved from Jamaica to Britain as a young boy. Her mother, Hortense, was born in Britain as the child of Jamaican immigrants who always planned to repatriate 'one day'. While Elizabeth began life in Britain, her dad's international career took the family to the United States, then to Venezuela and back to living in three different cities in the U.S. She soon realised that while racial diversity may be recognised, the hidden cultural diversity of her life remained invisible."
+            },
+            {
+              letter: "",
+              text: "Despite such complexities, however, most ATCKs say their experience of growing up among different cultural worlds has given them many priceless gifts. They have seen the world and often learnt several languages. More importantly, through friendships that cross the usual racial, national or social barriers, they have also learned the very different ways people see life. This offers a great opportunity to become social and cultural bridges between worlds that traditionally would never connect. ATCK Mikel Jentzsch, author of a best-selling book in Germany, Bloodbrothers - Our Friendship in Liberia, has a German passport but grew up in Niger and then Liberia. Before the Liberian civil war forced his family to leave, Mikel played daily with those who were later forced to become soldiers for that war. Through his eyes, the stories of those we would otherwise overlook come to life for the rest of us."
+            },
+            {
+              letter: "",
+              text: "Understanding the TCK experience is also important for other reasons. Many ATCKs are now in positions of influence and power. Their capacity to often think 'outside the box' can offer new and creative thinking for doing business and living in our globalising world. But that same thinking can create fear for those who see the world from a more traditional world view. Neither the non-ATCKs nor the ATCKs may recognise that there may be a cultural clash going on because, by traditional measures of diversity such as race or gender, they are alike."
+            },
+            {
+              letter: "",
+              text: "In addition, many people hear the benefits and challenges of the TCK profile described and wonder why they relate to it when they never lived overseas because of a parent's career. Usually, however, they have grown up cross-culturally in another way, perhaps as children of immigrants, refugees, bi-racial or bi-cultural unions, international adoptees, even children of minorities. If we see the TCK experience as a Petri dish of sorts - a place where the effects of growing up among many cultural worlds accompanied by a high degree of mobility have been studied - then we can look for what lessons may also be relevant to helping us understand issues other cross-cultural kids (CCKs) may also face. It is possible we may discover that we need to rethink our traditional ways of defining diversity and identity. For some, as for TCKs, 'culture' may be something defined by shared experience rather than shared nationality or ethnicity. In telling their stories and developing new models for our changing world, many will be able to recognise and use well the great gifts of a cross-cultural childhood and deal successfully with the challenges for their personal, communal and corporate good."
+            }
+          ],
+          footnotes: [],
+          questionGroups: [
+            {
+              id: "group-1-6",
+              title: "Questions 1–6",
+              instructionHtml: `
+                <p class="mb-2">Do the following statements agree with the information given in the reading passage?</p>
+                <p class="mb-2">Write:</p>
+                <ul class="space-y-1 text-xs sm:text-sm bg-slate-100 p-3 rounded-lg border border-slate-200">
+                  <li><strong class="font-bold text-slate-900">TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information</li>
+                  <li><strong class="font-bold text-slate-900">FALSE</strong> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; if the statement contradicts the information</li>
+                  <li><strong class="font-bold text-slate-900">NOT GIVEN</strong> &nbsp;&nbsp; if there is no information on this</li>
+                </ul>
+              `,
+              layout: "list",
+              questions: [
+                {
+                  id: 1,
+                  type: "tfng",
+                  prompt: "There is a close connection between careers and the number of TCKs.",
+                  options: ["TRUE", "FALSE", "NOT GIVEN"],
+                  answer: "TRUE",
+                  evidence: "In a world where international careers are becoming commonplace, the phenomenon of third culture kids (TCKs) - children who spend a significant portion of their developmental years in a culture outside their parents' passport culture(s) - is increasing exponentially.",
+                  explanation: "The opening sentence directly links the rise of commonplace international careers with the exponential increase in the phenomenon of TCKs."
+                },
+                {
+                  id: 2,
+                  type: "tfng",
+                  prompt: "An increasing number of people describe themselves as TCKs.",
+                  options: ["TRUE", "FALSE", "NOT GIVEN"],
+                  answer: "NOT GIVEN",
+                  evidence: "Not only is their number increasing, but the cultural complexity and relevance of their experience and the adult TCKs (ATCKs) they become, is also growing.",
+                  explanation: "While the passage states that the actual number of TCKs is increasing, it never mentions whether more people actively label or describe themselves using the term 'TCK'."
+                },
+                {
+                  id: 3,
+                  type: "tfng",
+                  prompt: "Ruth Hill Useem studied children in several countries.",
+                  options: ["TRUE", "FALSE", "NOT GIVEN"],
+                  answer: "FALSE",
+                  evidence: "When Ruth Hill Useem, a sociologist, first coined this term in the 1950s, she spent a year researching expatriates in India.",
+                  explanation: "The statement contradicts the text: Ruth Hill Useem conducted her research in a single country (India), not in several countries."
+                },
+                {
+                  id: 4,
+                  type: "tfng",
+                  prompt: "Ruth Hill Useem defined the third culture as a mixture of two parents' original cultures.",
+                  options: ["TRUE", "FALSE", "NOT GIVEN"],
+                  answer: "FALSE",
+                  evidence: "She discovered that folks who came from their home (or first) culture and moved to a host (or second) culture, had, in reality, formed a culture, or lifestyle, different from either the first or second cultures. She called this the third culture and the children who grew up in this lifestyle 'third culture kids'.",
+                  explanation: "She defined the third culture as a new lifestyle formed between the home (first) culture and host (second) culture—and noted that at that time most parents were actually from the same culture."
+                },
+                {
+                  id: 5,
+                  type: "tfng",
+                  prompt: "Brice Royer feels that he has benefited greatly from living in many different countries.",
+                  options: ["TRUE", "FALSE", "NOT GIVEN"],
+                  answer: "NOT GIVEN",
+                  evidence: "Brice lived in seven countries before he was eighteen including France, Mayotte, La Réunion, Ethiopia, Egypt, Canada and England. He writes, 'When people ask me \"Where are you from?\" I just joke around and say, \"My mom says I'm from heaven.\"'",
+                  explanation: "The passage lists the seven countries Brice lived in and shares his joke about where he is from, but it does not state his personal feelings about whether he benefited greatly from this."
+                },
+                {
+                  id: 6,
+                  type: "tfng",
+                  prompt: "Elizabeth Dunbar felt that she had a culture that was different from most people's.",
+                  options: ["TRUE", "FALSE", "NOT GIVEN"],
+                  answer: "TRUE",
+                  evidence: "She soon realised that while racial diversity may be recognised, the hidden cultural diversity of her life remained invisible.",
+                  explanation: "Because of her family's international moves across Britain, the U.S., and Venezuela, she realised she possessed a 'hidden cultural diversity' that set her background apart from conventional expectations."
+                }
+              ]
+            },
+            {
+              id: "group-7-13",
+              title: "Questions 7–13",
+              instructionHtml: `
+                <p class="mb-1">Complete the table below.</p>
+                <p>Choose <strong class="font-bold text-slate-900">NO MORE THAN THREE WORDS</strong> from the passage for each answer.</p>
+              `,
+              layout: "table",
+              tableConfig: {
+                caption: "THIRD CULTURE KIDS - ADVANTAGES AND RESULTS",
+                headers: ["Area", "Advantage for ATCKs", "Possible result"],
+                rows: [
+                  {
+                    cells: [
+                      { text: "Friendships" },
+                      { segments: ["know how different people ", { qId: 7 }, ""] },
+                      { text: "can act as bridges between worlds that are usually separate" }
+                    ]
+                  },
+                  {
+                    cells: [
+                      { text: "Business" },
+                      { text: "creative thinking" },
+                      {
+                        bullets: [
+                          ["may cause ", { qId: 8 }, " among certain people"],
+                          ["can lead to ", { qId: 9 }, " despite similarities"]
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    cells: [
+                      { text: "Whole experience" },
+                      { segments: ["knowledge of many cultural worlds and a great deal of ", { qId: 10 }, ""] },
+                      {
+                        bullets: [
+                          ["can teach us about problems faced by ", { qId: 11 }, " of all kinds"],
+                          ["current ideas of what both ", { qId: 12 }, " mean may be considered wrong"],
+                          ["belief that culture depends on ", { qId: 13 }, ""]
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              questions: [
+                {
+                  id: 7,
+                  type: "table_fill",
+                  prompt: "Area: Friendships | Advantage for ATCKs: know how different people [7]",
+                  answer: ["see life"],
+                  evidence: "More importantly, through friendships that cross the usual racial, national or social barriers, they have also learned the very different ways people see life.",
+                  explanation: "Paragraph 5 states that through cross-barrier friendships, ATCKs learned 'the very different ways people see life' ('see life')."
+                },
+                {
+                  id: 8,
+                  type: "table_fill",
+                  prompt: "Area: Business | Possible result: may cause [8] among certain people",
+                  answer: ["fear"],
+                  evidence: "But that same thinking can create fear for those who see the world from a more traditional world view.",
+                  explanation: "Paragraph 6 explains that ATCKs' creative thinking 'can create fear' among people with a traditional worldview."
+                },
+                {
+                  id: 9,
+                  type: "table_fill",
+                  prompt: "Area: Business | Possible result: can lead to [9] despite similarities",
+                  answer: ["a cultural clash", "cultural clash"],
+                  evidence: "Neither the non-ATCKs nor the ATCKs may recognise that there may be a cultural clash going on because, by traditional measures of diversity such as race or gender, they are alike.",
+                  explanation: "Paragraph 6 notes that even when people are alike in race or gender, 'there may be a cultural clash going on'."
+                },
+                {
+                  id: 10,
+                  type: "table_fill",
+                  prompt: "Area: Whole experience | Advantage for ATCKs: knowledge of many cultural worlds and a great deal of [10]",
+                  answer: ["mobility"],
+                  evidence: "If we see the TCK experience as a Petri dish of sorts - a place where the effects of growing up among many cultural worlds accompanied by a high degree of mobility have been studied",
+                  explanation: "Paragraph 7 describes the TCK experience as growing up among many cultural worlds accompanied by 'a high degree of mobility'."
+                },
+                {
+                  id: 11,
+                  type: "table_fill",
+                  prompt: "Area: Whole experience | Possible result: can teach us about problems faced by [11] of all kinds",
+                  answer: ["cross-cultural kids", "CCKs", "cross-cultural kids/CCKs", "cross cultural kids"],
+                  evidence: "then we can look for what lessons may also be relevant to helping us understand issues other cross-cultural kids (CCKs) may also face.",
+                  explanation: "Paragraph 7 states the lessons can help us understand issues faced by other 'cross-cultural kids (CCKs)'."
+                },
+                {
+                  id: 12,
+                  type: "table_fill",
+                  prompt: "Area: Whole experience | Possible result: current ideas of what both [12] mean may be considered wrong",
+                  answer: ["diversity and identity"],
+                  evidence: "It is possible we may discover that we need to rethink our traditional ways of defining diversity and identity.",
+                  explanation: "Paragraph 7 mentions rethinking traditional ways of defining 'diversity and identity'."
+                },
+                {
+                  id: 13,
+                  type: "table_fill",
+                  prompt: "Area: Whole experience | Possible result: belief that culture depends on [13]",
+                  answer: ["shared experience"],
+                  evidence: "For some, as for TCKs, 'culture' may be something defined by shared experience rather than shared nationality or ethnicity.",
+                  explanation: "Paragraph 7 explains that for TCKs and others, culture may be defined by 'shared experience'."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 2. APPLICATION STATE & FIREBASE INTEGRATION
+     * =========================================================================
+     */
+    const totalPassages = TEST_DATA.passages.length;
+    const allQuestions = TEST_DATA.passages.flatMap(p =>
+      p.questionGroups.flatMap(g => g.questions.map(q => ({ ...q, passageId: p.id })))
+    );
+    const totalQuestionsCount = allQuestions.length;
+    const defaultTotalSeconds = totalPassages * TEST_DATA.secondsPerPassage;
+
+    let state = {
+      activePartIndex: 0,
+      answers: {},          // { [qId]: string }
+      flags: {},            // { [qId]: boolean }
+      highlights: {},       // { [partId]: { passageHtml: string | null, questionsHtml: string | null } }
+      remainingSeconds: defaultTotalSeconds,
+      timerRunning: true,
+      isSubmitted: false,
+      lastResult: null,
+      scoreHistory: [],     // Array of completed attempt summaries
+      textSize: "normal",   // "normal" | "large"
+      activeSpotlightQuote: null
+    };
+
+    // Firebase references
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let saveTimeout = null;
+    let timerInterval = null;
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-ielts-app";
+
+    // DOM Elements
+    const elHeaderTitle = document.getElementById("header-title");
+    const elHeaderSubtitle = document.getElementById("header-subtitle");
+    const elSessionIdText = document.getElementById("session-id-text");
+    const elTimerDisplay = document.getElementById("timer-display");
+    const elTimerContainer = document.getElementById("timer-container");
+    const btnTimerToggle = document.getElementById("btn-timer-toggle");
+    const btnTimerReset = document.getElementById("btn-timer-reset");
+    const elSyncDot = document.getElementById("sync-dot");
+    const elSyncText = document.getElementById("sync-text");
+    const elHistoryCountBadge = document.getElementById("history-count-badge");
+    const elLeftPane = document.getElementById("left-pane");
+    const elRightPane = document.getElementById("right-pane");
+    const elPassageWrapper = document.getElementById("passage-content-wrapper");
+    const elQuestionsWrapper = document.getElementById("questions-content-wrapper");
+    const elPartTabs = document.getElementById("part-tabs-container");
+    const elQuestionPalette = document.getElementById("question-palette");
+    const btnSubmitTest = document.getElementById("btn-submit-test");
+    const elReviewBanner = document.getElementById("review-banner");
+    const elReviewScoreSummary = document.getElementById("review-score-summary");
+
+    // Helper: Update Sync Badge UI
+    function setSyncStatus(status, label) {
+      elSyncText.textContent = label;
+      elSyncDot.className = "w-2 h-2 rounded-full";
+      if (status === "saving") {
+        elSyncDot.classList.add("bg-amber-400", "animate-pulse");
+      } else if (status === "saved") {
+        elSyncDot.classList.add("bg-emerald-400");
+      } else if (status === "restored") {
+        elSyncDot.classList.add("bg-sky-400");
+      } else {
+        elSyncDot.classList.add("bg-slate-400");
+      }
+    }
+
+    // Helper: Show non-blocking Toast
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast-box");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2600);
+    }
+
+    // Initialize Firebase Auth & Restore Progress
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          setSyncStatus("offline", "Local Session Only");
+          elSessionIdText.textContent = "Session: Local";
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate BEFORE any Firestore queries
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) {
+          await new Promise(resolve => {
+            const unsub = onAuthStateChanged(auth, u => {
+              if (u) {
+                currentUser = u;
+                unsub();
+                resolve();
+              }
+            });
+          });
+        }
+
+        if (currentUser) {
+          const shortUid = currentUser.uid.slice(0, 8);
+          elSessionIdText.textContent = `User: ${shortUid}…`;
+          document.getElementById("user-session-badge").title = `Full User ID: ${currentUser.uid}`;
+          await loadProgressFromFirestore();
+        }
+      } catch (err) {
+        console.error("Cloud sync initialization error:", err);
+        setSyncStatus("offline", "Offline Mode");
+      }
+    }
+
+    // Firestore Document Reference (RULE 1: Strict private user path)
+    function getProgressDocRef() {
+      if (!db || !currentUser) return null;
+      return doc(db, "artifacts", appId, "users", currentUser.uid, "reading_progress", TEST_DATA.id);
+    }
+
+    async function loadProgressFromFirestore() {
+      if (!currentUser || !db) return;
+      try {
+        setSyncStatus("saving", "Checking Cloud...");
+        const docRef = getProgressDocRef();
+        const snap = await getDoc(docRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.answers) state.answers = data.answers;
+          if (data.flags) state.flags = data.flags;
+          if (data.highlights) state.highlights = data.highlights;
+          if (typeof data.activePartIndex === "number" && data.activePartIndex < totalPassages) {
+            state.activePartIndex = data.activePartIndex;
+          }
+          if (typeof data.remainingSeconds === "number") {
+            state.remainingSeconds = data.remainingSeconds;
+          }
+          if (typeof data.isSubmitted === "boolean") {
+            state.isSubmitted = data.isSubmitted;
+          }
+          if (data.lastResult) {
+            state.lastResult = data.lastResult;
+          }
+          if (Array.isArray(data.scoreHistory)) {
+            state.scoreHistory = data.scoreHistory;
+          }
+          if (data.textSize) {
+            state.textSize = data.textSize;
+            applyTextSize();
+          }
+
+          renderAll();
+          setSyncStatus("restored", "Progress Restored");
+          showToast("Previous session progress restored from cloud.");
+        } else {
+          setSyncStatus("saved", "All Changes Saved");
+        }
+      } catch (err) {
+        console.error("Error loading progress:", err);
+        setSyncStatus("offline", "Sync Error");
+      }
+    }
+
+    function scheduleCloudSave(immediate = false) {
+      if (!currentUser || !db) return;
+      setSyncStatus("saving", "Saving...");
+      clearTimeout(saveTimeout);
+
+      const performSave = async () => {
+        if (!currentUser || !db) return;
+        try {
+          const docRef = getProgressDocRef();
+          await setDoc(docRef, {
+            testId: TEST_DATA.id,
+            testTitle: TEST_DATA.title,
+            answers: state.answers,
+            flags: state.flags,
+            highlights: state.highlights,
+            activePartIndex: state.activePartIndex,
+            remainingSeconds: state.remainingSeconds,
+            isSubmitted: state.isSubmitted,
+            lastResult: state.lastResult,
+            scoreHistory: state.scoreHistory,
+            textSize: state.textSize,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+          setSyncStatus("saved", "All Changes Saved");
+        } catch (err) {
+          console.error("Error saving progress:", err);
+          setSyncStatus("offline", "Save Failed");
+        }
+      };
+
+      if (immediate) {
+        performSave();
+      } else {
+        saveTimeout = setTimeout(performSave, 650);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 3. TIMER LOGIC
+     * =========================================================================
+     */
+    function formatTime(secs) {
+      const clamped = Math.max(0, Math.floor(secs));
+      const mins = Math.floor(clamped / 60);
+      const rem = clamped % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      elTimerDisplay.textContent = formatTime(state.remainingSeconds);
+      if (state.remainingSeconds <= 300 && !state.isSubmitted) {
+        elTimerContainer.classList.remove("bg-slate-800", "border-slate-700");
+        elTimerContainer.classList.add("bg-red-950", "border-red-600");
+        elTimerDisplay.classList.add("text-red-400", "animate-pulse");
+      } else {
+        elTimerContainer.classList.add("bg-slate-800", "border-slate-700");
+        elTimerContainer.classList.remove("bg-red-950", "border-red-600");
+        elTimerDisplay.classList.remove("text-red-400", "animate-pulse");
+      }
+      btnTimerToggle.textContent = state.timerRunning ? "Pause" : "Resume";
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerRunning && !state.isSubmitted) {
+          if (state.remainingSeconds > 0) {
+            state.remainingSeconds--;
+            updateTimerUI();
+            // Periodically sync timer every 15 seconds
+            if (state.remainingSeconds % 15 === 0) {
+              scheduleCloudSave();
+            }
+          } else {
+            state.timerRunning = false;
+            updateTimerUI();
+            showToast("Time is up! Submitting your test automatically.");
+            gradeAndSubmitTest();
+          }
+        }
+      }, 1000);
+    }
+
+    btnTimerToggle.addEventListener("click", () => {
+      if (state.isSubmitted) return;
+      state.timerRunning = !state.timerRunning;
+      updateTimerUI();
+      scheduleCloudSave();
+    });
+
+    btnTimerReset.addEventListener("click", () => {
+      if (state.isSubmitted) return;
+      state.remainingSeconds = defaultTotalSeconds;
+      state.timerRunning = true;
+      updateTimerUI();
+      scheduleCloudSave();
+      showToast("Timer reset.");
+    });
+
+    /**
+     * =========================================================================
+     * 4. RENDERING: PASSAGE, QUESTIONS, TABS & PALETTE
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderPassage() {
+      const part = TEST_DATA.passages[state.activePartIndex];
+      const savedHighlightData = state.highlights[part.id];
+
+      // Build paragraphs HTML with optional spotlight quote in Review Mode
+      const paragraphsHtml = part.paragraphs.map((p, idx) => {
+        let pText = escapeHtml(p.text);
+        if (state.isSubmitted && state.activeSpotlightQuote) {
+          const escapedQuote = escapeHtml(state.activeSpotlightQuote);
+          if (pText.includes(escapedQuote)) {
+            pText = pText.replace(
+              escapedQuote,
+              `<mark id="active-evidence-mark" class="evidence-spotlight">${escapedQuote}</mark>`
+            );
+          }
+        }
+        const letterBadge = p.letter
+          ? `<span class="inline-block font-sans font-bold text-slate-900 mr-2">${escapeHtml(p.letter)}</span>`
+          : "";
+        return `<p data-para-idx="${idx}" class="mb-5 text-justify">${letterBadge}${pText}</p>`;
+      }).join("");
+
+      const footnotesHtml = (part.footnotes && part.footnotes.length > 0)
+        ? `<div class="mt-8 pt-4 border-t border-slate-200 text-xs text-slate-600 space-y-1 font-sans">
+            ${part.footnotes.map(fn => `<p>${escapeHtml(fn)}</p>`).join("")}
+           </div>`
+        : "";
+
+      elPassageWrapper.innerHTML = `
+        <div class="mb-6 pb-4 border-b border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded">
+              ${escapeHtml(part.label)} • ${escapeHtml(part.questionRange)}
+            </span>
+            <span class="text-xs text-slate-500 italic">Tip: Select any text to highlight</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 italic mb-3">${escapeHtml(part.suggestedTime)}</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(part.title)}</h2>
+        </div>
+        <div id="passage-body-text" class="passage-prose">
+          ${paragraphsHtml}
+        </div>
+        ${footnotesHtml}
+      `;
+
+      // Restore user highlights if not currently spotlighting a specific review quote
+      if (!state.activeSpotlightQuote && savedHighlightData && savedHighlightData.passageBodyHtml) {
+        const bodyEl = document.getElementById("passage-body-text");
+        if (bodyEl) {
+          bodyEl.innerHTML = savedHighlightData.passageBodyHtml;
+        }
+      }
+    }
+
+    function isAnswerCorrect(q, userVal) {
+      if (userVal === undefined || userVal === null) return false;
+      const cleanedUser = String(userVal).trim().toLowerCase().replace(/\s+/g, " ");
+      if (!cleanedUser) return false;
+
+      if (Array.isArray(q.answer)) {
+        return q.answer.some(ans => String(ans).trim().toLowerCase().replace(/\s+/g, " ") === cleanedUser);
+      }
+      return String(q.answer).trim().toLowerCase().replace(/\s+/g, " ") === cleanedUser;
+    }
+
+    function formatOfficialAnswer(ans) {
+      return Array.isArray(ans) ? ans[0] : ans;
+    }
+
+    function renderReviewFeedbackBox(q) {
+      if (!state.isSubmitted) return "";
+      const userVal = state.answers[q.id] || "";
+      const correct = isAnswerCorrect(q, userVal);
+      const official = formatOfficialAnswer(q.answer);
+
+      return `
+        <div class="mt-3 p-3.5 rounded-xl border text-xs sm:text-sm ${
+          correct
+            ? "bg-emerald-50/90 border-emerald-300 text-emerald-950"
+            : "bg-rose-50/90 border-rose-300 text-rose-950"
+        }">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="font-bold px-2 py-0.5 rounded text-xs uppercase ${
+                correct ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+              }">
+                ${correct ? "✓ Correct" : "✕ Incorrect"}
+              </span>
+              <span>Your answer: <strong class="font-semibold">${userVal ? escapeHtml(userVal) : "<em>(No answer)</em>"}</strong></span>
+              ${!correct ? `<span>• Official answer: <strong class="font-bold underline">${escapeHtml(official)}</strong></span>` : ""}
+            </div>
+            <button
+              type="button"
+              data-locate-qid="${q.id}"
+              class="btn-locate-evidence inline-flex items-center gap-1.5 bg-slate-900 hover:bg-blue-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-xs transition cursor-pointer"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              Locate in Passage
+            </button>
+          </div>
+          <div class="space-y-1.5 text-slate-800 bg-white/80 p-2.5 rounded-lg border border-slate-200/80">
+            <p><strong class="text-slate-900">Passage Evidence:</strong> <span class="italic text-slate-700">"${escapeHtml(q.evidence)}"</span></p>
+            <p><strong class="text-slate-900">Explanation:</strong> ${escapeHtml(q.explanation)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestions() {
+      const part = TEST_DATA.passages[state.activePartIndex];
+      const groupsHtml = part.questionGroups.map(group => {
+        let groupBodyHtml = "";
+
+        if (group.layout === "table" && group.tableConfig) {
+          // Render Table Completion
+          const { caption, headers, rows } = group.tableConfig;
+          const qMap = {};
+          group.questions.forEach(q => { qMap[q.id] = q; });
+
+          const renderCellSegment = (seg) => {
+            if (typeof seg === "string") return escapeHtml(seg);
+            if (seg && typeof seg === "object" && seg.qId) {
+              const q = qMap[seg.qId];
+              const val = state.answers[q.id] || "";
+              const isFlagged = !!state.flags[q.id];
+              let borderClass = "border-slate-400";
+              if (state.isSubmitted) {
+                borderClass = isAnswerCorrect(q, val)
+                  ? "border-emerald-600 bg-emerald-50 text-emerald-950"
+                  : "border-rose-600 bg-rose-50 text-rose-950";
+              }
+              return `
+                <span id="q-card-${q.id}" class="inline-flex items-center gap-1 my-1 align-middle">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold flex-shrink-0">${q.id}</span>
+                  <input
+                    type="text"
+                    data-qid="${q.id}"
+                    value="${escapeHtml(val)}"
+                    ${state.isSubmitted ? "disabled" : ""}
+                    placeholder="Type answer..."
+                    aria-label="Question ${q.id}"
+                    class="gap-input ${borderClass}"
+                  />
+                  <button
+                    type="button"
+                    data-flag-qid="${q.id}"
+                    title="Flag Question ${q.id} for review"
+                    class="btn-flag-toggle text-base leading-none px-1 rounded hover:bg-slate-200 transition ${isFlagged ? "text-amber-500" : "text-slate-300"}"
+                  >★</button>
+                </span>
+              `;
+            }
+            return "";
+          };
+
+          const rowsHtml = rows.map(row => {
+            const tds = row.cells.map(cell => {
+              if (cell.text) {
+                return `<td class="border border-slate-300 p-3 align-top font-medium text-slate-800">${escapeHtml(cell.text)}</td>`;
+              }
+              if (cell.segments) {
+                return `<td class="border border-slate-300 p-3 align-top leading-relaxed">${cell.segments.map(renderCellSegment).join("")}</td>`;
+              }
+              if (cell.bullets) {
+                const lis = cell.bullets.map(bSegs => `<li class="leading-relaxed">${bSegs.map(renderCellSegment).join("")}</li>`).join("");
+                return `<td class="border border-slate-300 p-3 align-top"><ul class="list-disc pl-5 space-y-2">${lis}</ul></td>`;
+              }
+              return `<td class="border border-slate-300 p-3"></td>`;
+            }).join("");
+            return `<tr class="bg-white even:bg-slate-50/60">${tds}</tr>`;
+          }).join("");
+
+          // Review cards beneath table after submission
+          const tableReviewCards = state.isSubmitted
+            ? `<div class="mt-5 space-y-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Detailed Feedback & Evidence (Questions ${group.questions[0].id}–${group.questions[group.questions.length - 1].id})</h4>
+                ${group.questions.map(q => `
+                  <div class="bg-white border border-slate-200 rounded-xl p-3.5 shadow-2xs">
+                    <div class="flex items-center gap-2 font-semibold text-slate-800 text-xs sm:text-sm">
+                      <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-800 text-white text-xs font-bold">${q.id}</span>
+                      <span>${escapeHtml(q.prompt)}</span>
+                    </div>
+                    ${renderReviewFeedbackBox(q)}
+                  </div>
+                `).join("")}
+              </div>`
+            : "";
+
+          groupBodyHtml = `
+            <div class="overflow-x-auto rounded-xl border border-slate-300 shadow-2xs mt-4">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th colspan="${headers.length}" class="p-3 text-center font-bold tracking-wide text-sm sm:text-base border-b border-slate-700">
+                      ${escapeHtml(caption)}
+                    </th>
+                  </tr>
+                  <tr class="bg-slate-200 text-slate-900 font-bold">
+                    ${headers.map(h => `<th class="border border-slate-300 p-3">${escapeHtml(h)}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                </tbody>
+              </table>
+            </div>
+            ${tableReviewCards}
+          `;
+        } else {
+          // Standard List Layout (TFNG, YNNG, MCQ, etc.)
+          groupBodyHtml = `<div class="space-y-4 mt-4">` + group.questions.map(q => {
+            const currentVal = state.answers[q.id] || "";
+            const isFlagged = !!state.flags[q.id];
+            const optionsHtml = q.options.map(opt => {
+              const checked = currentVal === opt;
+              let optStyle = "border-slate-200 hover:border-blue-400 hover:bg-blue-50/40";
+              if (checked) {
+                optStyle = "border-blue-600 bg-blue-50 text-blue-950 font-semibold";
+              }
+              if (state.isSubmitted) {
+                const official = formatOfficialAnswer(q.answer);
+                if (opt === official) {
+                  optStyle = "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold";
+                } else if (checked && opt !== official) {
+                  optStyle = "border-rose-600 bg-rose-50 text-rose-950 font-semibold";
+                } else {
+                  optStyle = "border-slate-200 opacity-70";
+                }
+              }
+              return `
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border cursor-pointer transition ${optStyle}">
+                  <input
+                    type="radio"
+                    name="q_${q.id}"
+                    data-qid="${q.id}"
+                    value="${escapeHtml(opt)}"
+                    ${checked ? "checked" : ""}
+                    ${state.isSubmitted ? "disabled" : ""}
+                    class="w-4 h-4 text-blue-600 focus:ring-blue-500"
+                  />
+                  <span class="text-xs sm:text-sm">${escapeHtml(opt)}</span>
+                </label>
+              `;
+            }).join("");
+
+            return `
+              <div id="q-card-${q.id}" class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-2xs transition">
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <div class="flex items-start gap-3">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex-shrink-0 mt-0.5">
+                      ${q.id}
+                    </span>
+                    <p class="font-medium text-slate-900 leading-snug">${escapeHtml(q.prompt)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    data-flag-qid="${q.id}"
+                    title="Flag Question ${q.id} for review"
+                    class="btn-flag-toggle flex items-center gap-1 px-2 py-1 rounded-lg border text-xs font-medium transition flex-shrink-0 ${
+                      isFlagged
+                        ? "bg-amber-50 border-amber-300 text-amber-600"
+                        : "bg-slate-50 border-slate-200 text-slate-400 hover:text-slate-600"
+                    }"
+                  >
+                    <span>★</span>
+                    <span class="hidden sm:inline">${isFlagged ? "Flagged" : "Flag"}</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pl-0 sm:pl-10">
+                  ${optionsHtml}
+                </div>
+                <div class="pl-0 sm:pl-10">
+                  ${renderReviewFeedbackBox(q)}
+                </div>
+              </div>
+            `;
+          }).join("") + `</div>`;
+        }
+
+        return `
+          <div class="bg-white/60 rounded-2xl p-4 sm:p-6 border border-slate-200/90 shadow-2xs">
+            <div class="border-b border-slate-200 pb-3">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(group.title)}</h3>
+              <div class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed">
+                ${group.instructionHtml}
+              </div>
+            </div>
+            ${groupBodyHtml}
+          </div>
+        `;
+      }).join("");
+
+      elQuestionsWrapper.innerHTML = groupsHtml;
+    }
+
+    function renderBottomNav() {
+      // Render Part Tabs
+      elPartTabs.innerHTML = TEST_DATA.passages.map((part, idx) => {
+        const partQuestions = part.questionGroups.flatMap(g => g.questions);
+        const answeredCount = partQuestions.filter(q => {
+          const val = state.answers[q.id];
+          return val !== undefined && String(val).trim() !== "";
+        }).length;
+        const isActive = idx === state.activePartIndex;
+
+        return `
+          <button
+            type="button"
+            data-part-idx="${idx}"
+            class="btn-part-tab flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex-shrink-0 ${
+              isActive
+                ? "bg-slate-900 text-white shadow-xs"
+                : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+            }"
+          >
+            <span>${escapeHtml(part.label)}</span>
+            <span class="px-1.5 py-0.5 rounded-md text-[11px] ${
+              isActive ? "bg-slate-700 text-blue-300" : "bg-white text-slate-600 border border-slate-300"
+            }">
+              ${answeredCount}/${partQuestions.length}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      // Render Question Palette
+      elQuestionPalette.innerHTML = allQuestions.map(q => {
+        const val = state.answers[q.id];
+        const isAnswered = val !== undefined && String(val).trim() !== "";
+        const isFlagged = !!state.flags[q.id];
+
+        let pillClass = "bg-white border-slate-300 text-slate-700 hover:border-blue-500";
+        if (state.isSubmitted) {
+          const correct = isAnswerCorrect(q, val);
+          pillClass = correct
+            ? "bg-emerald-600 border-emerald-700 text-white"
+            : "bg-rose-600 border-rose-700 text-white";
+        } else if (isAnswered) {
+          pillClass = "bg-blue-600 border-blue-700 text-white";
+        }
+
+        return `
+          <button
+            type="button"
+            data-jump-qid="${q.id}"
+            data-jump-part="${q.passageId}"
+            title="Question ${q.id}${isFlagged ? " (Flagged)" : ""}"
+            class="btn-palette-q relative w-7 h-7 sm:w-8 sm:h-8 rounded-lg border text-xs font-bold flex items-center justify-center transition flex-shrink-0 ${pillClass}"
+          >
+            ${q.id}
+            ${isFlagged ? `<span class="absolute -top-1.5 -right-1 text-[11px] text-amber-400 drop-shadow">★</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateReviewModeUI() {
+      elHistoryCountBadge.textContent = String(state.scoreHistory.length);
+      if (state.isSubmitted && state.lastResult) {
+        elReviewBanner.classList.remove("hidden");
+        elReviewScoreSummary.textContent = `Score: ${state.lastResult.rawScore} / ${state.lastResult.totalQuestions} (${state.lastResult.accuracy}%) • Time: ${state.lastResult.timeTakenFormatted}`;
+        btnSubmitTest.textContent = "Submitted";
+        btnSubmitTest.disabled = true;
+        btnSubmitTest.classList.remove("bg-emerald-600", "hover:bg-emerald-500");
+        btnSubmitTest.classList.add("bg-slate-700", "text-slate-400", "cursor-not-allowed");
+      } else {
+        elReviewBanner.classList.add("hidden");
+        btnSubmitTest.textContent = "Submit Test";
+        btnSubmitTest.disabled = false;
+        btnSubmitTest.classList.add("bg-emerald-600", "hover:bg-emerald-500");
+        btnSubmitTest.classList.remove("bg-slate-700", "text-slate-400", "cursor-not-allowed");
+      }
+    }
+
+    function renderAll() {
+      elHeaderTitle.textContent = `${TEST_DATA.title} — ${TEST_DATA.subtitle}`;
+      elHeaderSubtitle.textContent = `${totalPassages} Passage${totalPassages > 1 ? "s" : ""} • ${totalQuestionsCount} Questions`;
+      updateTimerUI();
+      updateReviewModeUI();
+      renderPassage();
+      renderQuestions();
+      renderBottomNav();
+    }
+
+    /**
+     * =========================================================================
+     * 5. DUAL-PANE TEXT HIGHLIGHTING (WITH INTERACTIVE CONTROL EXCLUSION)
+     * =========================================================================
+     */
+    function isInteractiveElement(node) {
+      if (!node) return false;
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return false;
+      return !!el.closest("input, select, textarea, button, label, .btn-locate-evidence, .btn-flag-toggle");
+    }
+
+    function handlePaneMouseUp(paneType) {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+      const selectedText = selection.toString().trim();
+      if (!selectedText) return;
+
+      const range = selection.getRangeAt(0);
+      if (isInteractiveElement(range.startContainer) || isInteractiveElement(range.endContainer)) {
+        return;
+      }
+
+      const container = paneType === "passage"
+        ? document.getElementById("passage-body-text")
+        : elQuestionsWrapper;
+
+      if (!container || !container.contains(range.commonAncestorContainer)) return;
+
+      try {
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        const fragment = range.extractContents();
+        mark.appendChild(fragment);
+        range.insertNode(mark);
+        selection.removeAllRanges();
+
+        if (paneType === "passage") {
+          persistCurrentPassageHighlights();
+        }
+      } catch (e) {
+        // Fallback if selection crosses complex block boundaries
+        selection.removeAllRanges();
+      }
+    }
+
+    function persistCurrentPassageHighlights() {
+      const part = TEST_DATA.passages[state.activePartIndex];
+      const bodyEl = document.getElementById("passage-body-text");
+      if (!part || !bodyEl) return;
+      if (!state.highlights[part.id]) state.highlights[part.id] = {};
+      // Clone and remove any evidence spotlight before saving user highlights
+      const clone = bodyEl.cloneNode(true);
+      clone.querySelectorAll("mark.evidence-spotlight").forEach(m => {
+        m.replaceWith(document.createTextNode(m.textContent));
+      });
+      state.highlights[part.id].passageBodyHtml = clone.innerHTML;
+      scheduleCloudSave();
+    }
+
+    elLeftPane.addEventListener("mouseup", () => handlePaneMouseUp("passage"));
+    elRightPane.addEventListener("mouseup", () => handlePaneMouseUp("questions"));
+
+    // Click existing <mark class="user-highlight"> to remove it
+    document.addEventListener("click", (e) => {
+      const mark = e.target.closest("mark.user-highlight");
+      if (mark) {
+        const parent = mark.parentNode;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+        if (elLeftPane.contains(parent)) {
+          persistCurrentPassageHighlights();
+        }
+      }
+    });
+
+    document.getElementById("btn-clear-highlights").addEventListener("click", () => {
+      const part = TEST_DATA.passages[state.activePartIndex];
+      if (state.highlights[part.id]) {
+        delete state.highlights[part.id];
+      }
+      state.activeSpotlightQuote = null;
+      renderPassage();
+      renderQuestions();
+      scheduleCloudSave();
+      showToast("Highlights cleared for current passage.");
+    });
+
+    /**
+     * =========================================================================
+     * 6. QUESTION INTERACTIONS, NAVIGATION & RESIZABLE DIVIDER
+     * =========================================================================
+     */
+    // Answer inputs & radio changes
+    elQuestionsWrapper.addEventListener("change", (e) => {
+      const target = e.target;
+      if (target.matches("input[type='radio'][data-qid]")) {
+        const qId = Number(target.dataset.qid);
+        state.answers[qId] = target.value;
+        renderBottomNav();
+        // Update radio highlight styling without losing scroll position
+        const card = document.getElementById(`q-card-${qId}`);
+        if (card) {
+          card.querySelectorAll("label").forEach(lbl => {
+            const inp = lbl.querySelector("input");
+            if (inp && inp.checked) {
+              lbl.classList.add("border-blue-600", "bg-blue-50", "text-blue-950", "font-semibold");
+              lbl.classList.remove("border-slate-200");
+            } else {
+              lbl.classList.remove("border-blue-600", "bg-blue-50", "text-blue-950", "font-semibold");
+              lbl.classList.add("border-slate-200");
+            }
+          });
+        }
+        scheduleCloudSave();
+      }
+    });
+
+    elQuestionsWrapper.addEventListener("input", (e) => {
+      const target = e.target;
+      if (target.matches("input[type='text'][data-qid]")) {
+        const qId = Number(target.dataset.qid);
+        state.answers[qId] = target.value;
+        renderBottomNav();
+        scheduleCloudSave();
+      }
+    });
+
+    // Flag toggle & Locate in Passage button clicks
+    elQuestionsWrapper.addEventListener("click", (e) => {
+      const flagBtn = e.target.closest(".btn-flag-toggle");
+      if (flagBtn) {
+        const qId = Number(flagBtn.dataset.flagQid);
+        state.flags[qId] = !state.flags[qId];
+        renderQuestions();
+        renderBottomNav();
+        scheduleCloudSave();
+        return;
+      }
+
+      const locateBtn = e.target.closest(".btn-locate-evidence");
+      if (locateBtn) {
+        const qId = Number(locateBtn.dataset.locateQid);
+        const qObj = allQuestions.find(item => item.id === qId);
+        if (!qObj) return;
+
+        const targetPartIdx = TEST_DATA.passages.findIndex(p => p.id === qObj.passageId);
+        if (targetPartIdx !== -1 && targetPartIdx !== state.activePartIndex) {
+          state.activePartIndex = targetPartIdx;
+        }
+        state.activeSpotlightQuote = qObj.evidence;
+        renderPassage();
+        renderBottomNav();
+
+        setTimeout(() => {
+          const markEl = document.getElementById("active-evidence-mark");
+          if (markEl) {
+            markEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }, 60);
+      }
+    });
+
+    // Bottom Navigation: Switch Part Tabs & Question Palette Jump
+    elPartTabs.addEventListener("click", (e) => {
+      const tabBtn = e.target.closest(".btn-part-tab");
+      if (!tabBtn) return;
+      const idx = Number(tabBtn.dataset.partIdx);
+      if (idx !== state.activePartIndex) {
+        state.activePartIndex = idx;
+        state.activeSpotlightQuote = null;
+        renderAll();
+        elLeftPane.scrollTop = 0;
+        elRightPane.scrollTop = 0;
+        scheduleCloudSave();
+      }
+    });
+
+    elQuestionPalette.addEventListener("click", (e) => {
+      const pillBtn = e.target.closest(".btn-palette-q");
+      if (!pillBtn) return;
+      const qId = Number(pillBtn.dataset.jumpQid);
+      const partId = pillBtn.dataset.jumpPart;
+      const partIdx = TEST_DATA.passages.findIndex(p => p.id === partId);
+
+      if (partIdx !== -1 && partIdx !== state.activePartIndex) {
+        state.activePartIndex = partIdx;
+        state.activeSpotlightQuote = null;
+        renderAll();
+      }
+
+      setTimeout(() => {
+        const targetEl = document.getElementById(`q-card-${qId}`);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+          targetEl.classList.add("ring-2", "ring-blue-500");
+          setTimeout(() => targetEl.classList.remove("ring-2", "ring-blue-500"), 1400);
+        }
+      }, 40);
+    });
+
+    // Text Size Toggle
+    function applyTextSize() {
+      document.body.classList.remove("font-scale-normal", "font-scale-large");
+      document.body.classList.add(state.textSize === "large" ? "font-scale-large" : "font-scale-normal");
+    }
+
+    document.getElementById("btn-text-size").addEventListener("click", () => {
+      state.textSize = state.textSize === "normal" ? "large" : "normal";
+      applyTextSize();
+      scheduleCloudSave();
+      showToast(`Text size set to ${state.textSize}.`);
+    });
+
+    // Draggable Split-Screen Divider
+    const resizer = document.getElementById("pane-resizer");
+    const workspace = document.getElementById("workspace-container");
+    let isDraggingDivider = false;
+
+    resizer.addEventListener("mousedown", () => {
+      isDraggingDivider = true;
+      resizer.classList.add("dragging");
+      document.body.style.cursor = "col-resize";
+      document.body.style.userSelect = "none";
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isDraggingDivider) return;
+      const rect = workspace.getBoundingClientRect();
+      const offsetX = e.clientX - rect.left;
+      const pct = Math.min(75, Math.max(25, (offsetX / rect.width) * 100));
+      elLeftPane.style.width = `${pct}%`;
+      elRightPane.style.width = `${100 - pct}%`;
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (isDraggingDivider) {
+        isDraggingDivider = false;
+        resizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. SCORING, SUBMISSION, REVIEW MODE & SCORE HISTORY
+     * =========================================================================
+     */
+    const confirmModal = document.getElementById("confirm-submit-modal");
+    const resultsModal = document.getElementById("results-modal");
+    const historyModal = document.getElementById("history-modal");
+
+    btnSubmitTest.addEventListener("click", () => {
+      if (state.isSubmitted) return;
+      const unansweredCount = allQuestions.filter(q => {
+        const val = state.answers[q.id];
+        return val === undefined || String(val).trim() === "";
+      }).length;
+
+      if (unansweredCount > 0) {
+        document.getElementById("confirm-submit-message").textContent =
+          `You have ${unansweredCount} unanswered question${unansweredCount > 1 ? "s" : ""} out of ${totalQuestionsCount}. Are you sure you want to submit your test now?`;
+        confirmModal.classList.remove("hidden");
+      } else {
+        gradeAndSubmitTest();
+      }
+    });
+
+    document.getElementById("btn-cancel-submit").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-submit").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      gradeAndSubmitTest();
+    });
+
+    function gradeAndSubmitTest() {
+      state.isSubmitted = true;
+      state.timerRunning = false;
+
+      let rawScore = 0;
+      const perPassage = TEST_DATA.passages.map(part => {
+        const pQs = part.questionGroups.flatMap(g => g.questions);
+        let pScore = 0;
+        pQs.forEach(q => {
+          if (isAnswerCorrect(q, state.answers[q.id])) {
+            pScore++;
+            rawScore++;
+          }
+        });
+        return {
+          label: part.label,
+          title: part.title,
+          score: pScore,
+          total: pQs.length
+        };
+      });
+
+      const accuracy = Math.round((rawScore / totalQuestionsCount) * 100);
+      const timeTakenSeconds = Math.max(0, defaultTotalSeconds - state.remainingSeconds);
+      const timeTakenFormatted = formatTime(timeTakenSeconds);
+
+      const attemptRecord = {
+        id: Date.now(),
+        completedAt: new Date().toLocaleString(),
+        rawScore,
+        totalQuestions: totalQuestionsCount,
+        accuracy,
+        timeTakenFormatted,
+        perPassage
+      };
+
+      state.lastResult = attemptRecord;
+      state.scoreHistory.unshift(attemptRecord);
+
+      renderAll();
+      populateResultsModal(attemptRecord);
+      resultsModal.classList.remove("hidden");
+      scheduleCloudSave(true);
+    }
+
+    function populateResultsModal(res) {
+      document.getElementById("results-test-title").textContent = `${TEST_DATA.title} (${TEST_DATA.subtitle})`;
+      document.getElementById("res-raw-score").textContent = `${res.rawScore} / ${res.totalQuestions}`;
+      document.getElementById("res-accuracy").textContent = `${res.accuracy}%`;
+      document.getElementById("res-time-taken").textContent = res.timeTakenFormatted;
+
+      document.getElementById("res-passage-breakdown").innerHTML = res.perPassage.map(p => `
+        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm">
+          <div>
+            <span class="font-bold text-slate-900">${escapeHtml(p.label)}</span>
+            <span class="text-slate-500 ml-1.5">(${escapeHtml(p.title)})</span>
+          </div>
+          <span class="font-extrabold text-blue-700">${p.score} / ${p.total}</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("btn-close-results").addEventListener("click", () => {
+      resultsModal.classList.add("hidden");
+    });
+
+    document.getElementById("btn-enter-review").addEventListener("click", () => {
+      resultsModal.classList.add("hidden");
+    });
+
+    document.getElementById("btn-open-results-modal").addEventListener("click", () => {
+      if (state.lastResult) {
+        populateResultsModal(state.lastResult);
+        resultsModal.classList.remove("hidden");
+      }
+    });
+
+    // Restart / Try Again (Preserves scoreHistory!)
+    function restartTest() {
+      resultsModal.classList.add("hidden");
+      state.answers = {};
+      state.flags = {};
+      state.highlights = {};
+      state.activePartIndex = 0;
+      state.remainingSeconds = defaultTotalSeconds;
+      state.timerRunning = true;
+      state.isSubmitted = false;
+      state.lastResult = null;
+      state.activeSpotlightQuote = null;
+
+      renderAll();
+      elLeftPane.scrollTop = 0;
+      elRightPane.scrollTop = 0;
+      scheduleCloudSave(true);
+      showToast("Test restarted. Previous scores kept in Score History.");
+    }
+
+    document.getElementById("btn-restart-test").addEventListener("click", restartTest);
+    document.getElementById("btn-modal-restart").addEventListener("click", restartTest);
+
+    // Scores History Modal
+    document.getElementById("btn-history").addEventListener("click", () => {
+      const listEl = document.getElementById("history-list");
+      if (state.scoreHistory.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 text-slate-500 text-sm">
+            No completed attempts yet. Submit the test to record your first score!
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = state.scoreHistory.map((item, index) => `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold bg-slate-800 text-white px-2 py-0.5 rounded">Attempt #${state.scoreHistory.length - index}</span>
+                <span class="text-xs text-slate-500">${escapeHtml(item.completedAt)}</span>
+              </div>
+              <div class="text-xs text-slate-600 mt-1.5">
+                Time Taken: <strong>${escapeHtml(item.timeTakenFormatted)}</strong>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-extrabold text-blue-700">${item.rawScore} / ${item.totalQuestions}</div>
+              <div class="text-xs font-semibold text-emerald-700">${item.accuracy}% Accuracy</div>
+            </div>
+          </div>
+        `).join("");
+      }
+      historyModal.classList.remove("hidden");
+    });
+
+    document.getElementById("btn-close-history").addEventListener("click", () => {
+      historyModal.classList.add("hidden");
+    });
+
+    /**
+     * =========================================================================
+     * 8. BOOTSTRAP APPLICATION
+     * =========================================================================
+     */
+    renderAll();
+    startTimer();
+    initCloudSync();
+  </script>
+</body>
+</html>
