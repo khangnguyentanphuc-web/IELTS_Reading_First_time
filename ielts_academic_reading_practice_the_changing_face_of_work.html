@@ -1,0 +1,2476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading Practice: The Changing Face of Work</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --bg-header-elevated: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --text-on-dark: #f8fafc;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --accent-primary: #1d4ed8;
+      --accent-primary-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --success-solid: #10b981;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+      --danger-text: #991b1b;
+      --danger-solid: #ef4444;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+      --warning-text: #92400e;
+      --flag-color: #f59e0b;
+      --highlight-user: #fef08a;
+      --highlight-user-hover: #fde047;
+      --highlight-evidence: #fed7aa;
+      --highlight-evidence-border: #f97316;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --base-font-size: 16px;
+      --passage-font-size: 1.0625rem;
+      --passage-line-height: 1.8;
+    }
+
+    body.text-large {
+      --base-font-size: 18px;
+      --passage-font-size: 1.22rem;
+      --passage-line-height: 1.9;
+    }
+
+    /* ==========================================================================
+       RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--base-font-size);
+      color: var(--text-primary);
+      background-color: var(--bg-app);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       TOP HEADER BAR (CD-IELTS STYLE)
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-header);
+      color: var(--text-on-dark);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .ielts-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .test-meta {
+      min-width: 0;
+    }
+
+    .test-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .test-subtitle {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin: 0.1rem 0 0 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Center Timer Cluster */
+    .timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-header-elevated);
+      border: 1px solid #334155;
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-md);
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #f8fafc;
+      padding: 0 0.3rem;
+      transition: color 0.25s ease;
+    }
+
+    .timer-display.timer-warning {
+      color: #f87171;
+      animation: timerPulse 1.2s infinite ease-in-out;
+    }
+
+    .timer-display.timer-paused {
+      color: #fbbf24;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    /* Header Action Buttons */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--bg-header-elevated);
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .hdr-btn:hover {
+      background: #334155;
+      color: #ffffff;
+      border-color: #64748b;
+    }
+
+    .hdr-btn:active {
+      transform: translateY(1px);
+    }
+
+    .hdr-btn.active-toggle {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .hdr-btn-submit {
+      background: #10b981;
+      border-color: #059669;
+      color: #06281e;
+      font-weight: 700;
+      padding: 0.44rem 0.9rem;
+    }
+
+    .hdr-btn-submit:hover {
+      background: #34d399;
+      border-color: #10b981;
+      color: #041f17;
+    }
+
+    .hdr-btn-restart {
+      background: #f59e0b;
+      border-color: #d97706;
+      color: #1e1b08;
+      font-weight: 700;
+    }
+
+    .hdr-btn-restart:hover {
+      background: #fbbf24;
+      border-color: #f59e0b;
+    }
+
+    /* ==========================================================================
+       REVIEW SCORE BANNER (VISIBLE AFTER SUBMISSION)
+       ========================================================================== */
+    .score-banner {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 2px solid var(--accent-border);
+      padding: 0.75rem 1.25rem;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .score-banner.visible {
+      display: block;
+    }
+
+    .score-banner-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .score-summary-group {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .score-pill-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-pill-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .score-pill-value.highlight-score {
+      color: var(--accent-primary);
+    }
+
+    .review-hint-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 520px;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 1.5rem 1.75rem 3rem 1.75rem;
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 52%;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .right-pane {
+      width: 48%;
+      background: var(--bg-subtle);
+    }
+
+    /* Resizable Splitter */
+    .splitter {
+      width: 8px;
+      background: #e2e8f0;
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .splitter:hover, .splitter.dragging {
+      background: #93c5fd;
+    }
+
+    .splitter-grip {
+      width: 2px;
+      height: 36px;
+      border-left: 2px dotted #64748b;
+    }
+
+    /* ==========================================================================
+       LEFT PANE: READING PASSAGE STYLING
+       ========================================================================== */
+    .passage-header {
+      border-bottom: 2px solid var(--border-light);
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .passage-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-chip.neutral {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border-color: var(--border-color);
+    }
+
+    .passage-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0.25rem 0 0 0;
+      line-height: 1.25;
+    }
+
+    .highlight-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .passage-body {
+      font-family: var(--font-serif);
+      font-size: var(--passage-font-size);
+      line-height: var(--passage-line-height);
+      color: #1e293b;
+      max-width: 72ch;
+    }
+
+    .passage-paragraph {
+      margin: 0 0 1.25rem 0;
+      text-align: left;
+    }
+
+    /* ==========================================================================
+       TEXT HIGHLIGHTING & EVIDENCE SPOTLIGHT
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-user);
+      color: inherit;
+      padding: 0.06em 0;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    mark.user-highlight:hover {
+      background-color: var(--highlight-user-hover);
+      text-decoration: line-through;
+      text-decoration-color: rgba(15, 23, 42, 0.35);
+    }
+
+    mark.evidence-spotlight {
+      background-color: var(--highlight-evidence);
+      color: #0f172a;
+      padding: 0.12em 0.18em;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--highlight-evidence-border);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+      animation: spotlightPulse 1.6s ease-in-out 2;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% {
+        background-color: #fed7aa;
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+      }
+      50% {
+        background-color: #fdba74;
+        box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.38);
+      }
+    }
+
+    /* ==========================================================================
+       RIGHT PANE: INSTRUCTIONS, OPTIONS BOX & QUESTION CARDS
+       ========================================================================== */
+    .instructions-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .instructions-heading {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 0.4rem 0;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .instructions-text {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Reference Box: List of People / Researchers */
+    .reference-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .reference-box-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-primary);
+      margin: 0 0 0.7rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .reference-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+
+    .reference-item {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      padding: 0.35rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+    }
+
+    .ref-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.55rem;
+      height: 1.55rem;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .ref-desc {
+      color: var(--text-primary);
+    }
+
+    .ref-role {
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .question-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.05rem 1.2rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      scroll-margin-top: 1rem;
+    }
+
+    .question-card.active-question {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .question-card.review-correct {
+      border-color: var(--success-border);
+      background: linear-gradient(to bottom, #ffffff 80%, #f0fdf4 100%);
+    }
+
+    .question-card.review-incorrect {
+      border-color: var(--danger-border);
+      background: linear-gradient(to bottom, #ffffff 80%, #fef2f2 100%);
+    }
+
+    .q-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-number-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.85rem;
+      height: 1.85rem;
+      padding: 0 0.45rem;
+      border-radius: 6px;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    .q-status-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .q-status-tag.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .q-status-tag.incorrect {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 0.28rem 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .flag-btn:hover {
+      background: #fffbeb;
+      border-color: var(--flag-color);
+      color: #b45309;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: var(--flag-color);
+      color: #b45309;
+    }
+
+    .q-prompt {
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      margin: 0 0 0.85rem 0;
+      font-weight: 500;
+    }
+
+    /* Interactive Answer Controls */
+    .q-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .letter-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .letter-pill {
+      min-width: 2.25rem;
+      height: 2.25rem;
+      padding: 0 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-pill:hover:not(:disabled) {
+      border-color: var(--accent-primary);
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+    }
+
+    .letter-pill.selected {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .letter-pill.review-correct-pill {
+      background: var(--success-solid);
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .letter-pill.review-wrong-pill {
+      background: var(--danger-solid);
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .letter-pill:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .q-select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .q-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+    }
+
+    .q-select:disabled {
+      background-color: #f1f5f9;
+      color: var(--text-secondary);
+      cursor: default;
+    }
+
+    /* ==========================================================================
+       REVIEW MODE FEEDBACK BOX INSIDE QUESTION CARD
+       ========================================================================== */
+    .review-feedback {
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+    }
+
+    .answer-comparison {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .ans-chip {
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .ans-chip.user-ans {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: var(--text-primary);
+    }
+
+    .ans-chip.official-ans {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .evidence-box {
+      background: #fff7ed;
+      border-left: 3px solid #f97316;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: #431407;
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .evidence-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #c2410c;
+      margin-bottom: 0.25rem;
+    }
+
+    .explanation-text {
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .locate-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--accent-soft);
+      color: var(--accent-primary);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 0.4rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .locate-btn:hover {
+      background: var(--accent-primary);
+      color: #ffffff;
+      border-color: var(--accent-primary);
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR (PART TABS & QUESTION PALETTE)
+       ========================================================================== */
+    .bottom-nav {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+      z-index: 25;
+      flex-wrap: wrap;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .part-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .part-tab.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .palette-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .palette-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .question-palette {
+      display: flex;
+      align-items: center;
+      gap: 0.38rem;
+      flex-wrap: wrap;
+    }
+
+    .palette-btn {
+      position: relative;
+      min-width: 2.1rem;
+      height: 2.1rem;
+      padding: 0 0.4rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .palette-btn.current {
+      box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px #0f172a;
+    }
+
+    .palette-btn.review-correct {
+      background: var(--success-solid);
+      border-color: #059669;
+      color: #ffffff;
+    }
+
+    .palette-btn.review-incorrect {
+      background: var(--danger-solid);
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .palette-flag-dot {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      font-size: 0.68rem;
+      line-height: 1;
+      color: var(--flag-color);
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 1px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .palette-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       MODAL DIALOGS (CONFIRMATION & SCORE SUMMARY)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 0.5rem 0;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0 0 1.25rem 0;
+    }
+
+    .modal-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin: 1rem 0;
+    }
+
+    .modal-stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.7rem 0.5rem;
+      text-align: center;
+    }
+
+    .modal-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-primary);
+      display: block;
+    }
+
+    .modal-stat-lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+      display: block;
+    }
+
+    .breakdown-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      border: 1px solid var(--accent-primary);
+      color: #ffffff;
+      padding: 0.5rem 1.05rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 4.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 90;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE / TABLET ADAPTATION
+       ========================================================================== */
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        overflow: auto;
+      }
+
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .left-pane, .right-pane {
+        width: 100% !important;
+        height: auto;
+        overflow: visible;
+        padding: 1.15rem 1rem 1.75rem 1rem;
+      }
+
+      .left-pane {
+        border-right: none;
+        border-bottom: 3px solid var(--border-color);
+      }
+
+      .splitter {
+        display: none;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+      }
+
+      .palette-legend {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP HEADER BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand-block">
+      <span class="ielts-badge">IELTS Academic</span>
+      <div class="test-meta">
+        <h1 class="test-title" id="headerTestTitle">IELTS Academic Reading Practice</h1>
+        <p class="test-subtitle" id="headerTestSubtitle">Matching Features</p>
+      </div>
+    </div>
+
+    <div class="timer-cluster" aria-label="Test Countdown Timer">
+      <div class="timer-display" id="timerDisplay" title="Time Remaining">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerText">12:00</span>
+      </div>
+      <button type="button" class="hdr-btn" id="btnPauseResume" title="Pause or Resume Timer">Pause</button>
+      <button type="button" class="hdr-btn" id="btnResetTimer" title="Reset Timer">Reset</button>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="hdr-btn" id="btnTextSize" title="Toggle Text Size">Text: Normal</button>
+      <button type="button" class="hdr-btn" id="btnClearHighlights" title="Remove All User Highlights">Clear Highlights</button>
+      <button type="button" class="hdr-btn hdr-btn-restart" id="btnRestartHeader" style="display: none;">Restart / Try Again</button>
+      <button type="button" class="hdr-btn hdr-btn-submit" id="btnSubmitTest">Submit Test</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       REVIEW SCORE BANNER (SHOWN UPON GRADING)
+       ======================================================================== -->
+  <section class="score-banner" id="scoreBanner" aria-live="polite">
+    <div class="score-banner-inner">
+      <div class="score-summary-group">
+        <div class="score-pill">
+          <span class="score-pill-label">Raw Score</span>
+          <span class="score-pill-value highlight-score" id="bannerRawScore">0 / 8</span>
+        </div>
+        <div class="score-pill">
+          <span class="score-pill-label">Accuracy</span>
+          <span class="score-pill-value" id="bannerAccuracy">0%</span>
+        </div>
+        <div class="score-pill">
+          <span class="score-pill-label">Time Taken</span>
+          <span class="score-pill-value" id="bannerTimeTaken">00:00</span>
+        </div>
+        <div class="score-pill">
+          <span class="score-pill-label">Part Breakdown</span>
+          <span class="score-pill-value" id="bannerBreakdown" style="font-size: 0.92rem;">Part 1: 0/8</span>
+        </div>
+      </div>
+      <div class="review-hint-text">
+        <strong>Review Mode Active:</strong> Inspect official answers, verbatim evidence quotes, and click <em>"Locate in Passage"</em> on any question card to spotlight the proof in the text.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ======================================================================== -->
+  <main class="workspace" id="workspace">
+    <!-- Left Pane: Reading Passage -->
+    <section class="pane left-pane" id="leftPane" aria-label="Reading Passage Pane">
+      <div class="passage-header">
+        <div class="passage-badges">
+          <span class="badge-chip" id="passageQuestionRange">Questions 1–8</span>
+          <span class="badge-chip neutral" id="passageSuggestedTime">Suggested Time: 12 minutes</span>
+        </div>
+        <h2 class="passage-title" id="passageTitle">The Changing Face of Work</h2>
+        <div class="highlight-tip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>Select any text in either pane to highlight it. Click a highlight to remove it.</span>
+        </div>
+      </div>
+      <article class="passage-body" id="passageBody"></article>
+    </section>
+
+    <!-- Draggable Splitter -->
+    <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize reading and question panes" title="Drag to resize panes">
+      <div class="splitter-grip"></div>
+    </div>
+
+    <!-- Right Pane: Questions & Options -->
+    <section class="pane right-pane" id="rightPane" aria-label="Questions Pane">
+      <div class="instructions-card">
+        <h3 class="instructions-heading" id="groupRangeHeading">Questions 1–8</h3>
+        <p class="instructions-text" id="groupInstructions"></p>
+      </div>
+
+      <div class="reference-box">
+        <h4 class="reference-box-title">
+          <span>List of People / Researchers</span>
+          <span style="font-size: 0.72rem; font-weight: 600; color: var(--text-muted);">Options A–G</span>
+        </h4>
+        <ul class="reference-list" id="referenceList"></ul>
+      </div>
+
+      <div class="questions-list" id="questionsList"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION BAR
+       ======================================================================== -->
+  <footer class="bottom-nav">
+    <div class="part-tabs" id="partTabs"></div>
+
+    <div class="palette-wrapper">
+      <span class="palette-label">Questions:</span>
+      <div class="question-palette" id="questionPalette"></div>
+      <div class="palette-legend" id="paletteLegend">
+        <span class="legend-item"><span class="legend-swatch" style="background:#ffffff; border:1px solid #cbd5e1;"></span>Unanswered</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>Answered</span>
+        <span class="legend-item"><span style="color:#f59e0b; font-weight:800;">★</span>Flagged</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CONFIRMATION & SCORE SUMMARY MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h3 class="modal-title" id="modalTitle">Confirm Submission</h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & HARD-CODED TEST DATA
+       ======================================================================== -->
+  <script>
+    "use strict";
+
+    /**
+     * Hard-Coded Structured Test Data for IELTS Academic Reading:
+     * "The Changing Face of Work" (Matching Features: People & Researchers, Q1–Q8)
+     */
+    const TEST_DATA = {
+      title: "IELTS Academic Reading Practice: The Changing Face of Work",
+      subtitle: "Matching Features (People & Researchers)",
+      secondsPerQuestion: 90, // 1.5 minutes per question -> 8 * 90s = 720s (12:00)
+      passages: [
+        {
+          id: 1,
+          partLabel: "Part 1",
+          title: "The Changing Face of Work",
+          questionRange: "Questions 1–8",
+          suggestedTime: "12 minutes",
+          paragraphs: [
+            "Until the 19th century, there was a fairly good chance that a young man would follow in his father’s footsteps and work in the same profession or trade. If the plan was to become a doctor, lawyer or engineer, he would simply take the necessary subjects at university. If he was planning to do manual work, as a builder, miner or factory worker for example, he would learn through practical experience. As the 20th century progressed, both men and women moved to cities to find work, in industries such as advertising, banking and retail. They may have started at a company at age 17 and probably wouldn’t have left until they retired at 60 or 65. Now, in the 21st century, new technology is being developed all the time, and it is having a dramatic effect on the kind of jobs people do and the ways in which they work. The speed of change is so great that it is almost impossible to predict how people’s careers may develop 20 years from now.",
+            "Many people are optimistic about these changes. Patrick Carter, educational consultant at City University, looks forward to a world where the types of jobs people do will be more rewarding than ever before: ‘Think of the jobs many people have been forced to do throughout history that were poorly paid and caused illness or injury,’ he says. ‘People look back and say \"the old days\" were great, but they forget how difficult life was for many employees in factories, who often had to do the same task again and again, for ten or more hours a day.’ Carter feels that the use of robots to build and make products can only bring positive change. However, not everyone shares this kind of optimism. Adrian Gates, a human resources consultant at Pro-Com Enterprises, points out that, as new technologies replace humans, there will be a huge decrease in the demand for employees: ‘Jobs for accountants and retail workers, for example, will disappear. History proves that employers are willing to lose workers in order to make as much money as possible. And some of those employees will find it very difficult to retrain for a completely different career.’",
+            "Carter thinks differently: ‘If we introduce more automation, we don’t have to pay wages to so many employees,’ he explains, ‘and then we will have more money to invest in further learning and training for more people, so that they can qualify for jobs they really want to do.’ So will there still be enough jobs for people if robots replace human workers? Joanna Harding, a lecturer in music technology at Mapplethorpe University, makes an interesting point about job creation and loss: ‘Recent developments in technology mean we can all listen to music when and where we want. Certainly, these developments have created jobs for people in the digital music industry, especially in engineering and in factories,’ she says. ‘However, those same developments have unfortunately caused huge job losses in the traditional music industry. It’s this kind of dramatic change we often find hard to imagine.’ Harding explains that because of the digital music industry, and the fact that millions of people download music illegally, many record companies can no longer afford to pay songwriters, producers, technicians and marketing teams. ‘A large number of people download music illegally just because everyone else seems to be doing it – but really, they ought to consider what consequences their selfish actions could have on other people, in this case, loss of employment.’",
+            "However, many large corporations have been created in the last 20 years because of the existence of the internet. It is the internet that allows them to sell their apps or online services as downloads. Professor of Sociology, Sara Millington, researches employment at these massive internet-based companies. ‘They make enormous profits but employ few people, and thousands of applicants hope to get the same few jobs,’ she says. ‘If you decide to apply, you need to have the right skills and qualifications, but you also need to have the exact qualities they are looking for,’ she says. ‘More and more companies are interviewing people to find out if they have the kind of character that fits in with their company culture – and this trend is going to continue.’",
+            "The way that people work is also likely to change. Nadia Campbell, who works for the Independent Professionals Group, can see this trend already developing. ‘Many people no longer want to do a nine-to-five job every day. And in the future, they will want even more flexibility in regards to the hours they work, and with the place they choose to work from,’ she says. ‘The idea of working for one boss will become less and less attractive, as more people decide that working for themselves, and from home, is the better option.’ New technology might mean new types of jobs, but it is also likely that certain ‘older’ jobs will have to evolve to suit future needs. A recent study from researchers in Finland concluded that ‘many of these jobs won’t disappear completely … they will move into new environments, such as into outer space – where we still need people to take care of waste, the health of astronauts and some kinds of construction work.’ Although change in the types of work we will do is causing anxiety for many, it must be remembered that the generation that controls much of the workforce, people now in their fifties and sixties, may retire in the next ten to fifteen years.",
+            "Jack McCaw, a researcher for Career magazine suggests that the next few generations will have a completely different experience of work: ‘In the year 2020, 50% of the US workforce will be people born after the year 2000. These people know how to connect to others, learn and work together in a digital way. They are used to working from anywhere and using digital tools to complete all sorts of tasks. Most organisations today will welcome and value them as they have the knowledge and skills they need.’ These are exactly the kind of people now taking Joanna Harding’s music technology course. She knows that some of the things she is teaching them now may not be very useful in ten years’ time, as the technology will be completely different."
+          ]
+        }
+      ],
+      questionGroups: [
+        {
+          part: 1,
+          questionRange: "Questions 1–8",
+          instructions: "Match each statement below with the correct person or group of researchers mentioned in the text. Choose the correct letter, A–G, next to each question. You may use any letter more than once, and some options may not be used.",
+          sharedOptions: [
+            { code: "A", label: "A — Patrick Carter (educational consultant at City University)", name: "Patrick Carter", role: "educational consultant at City University" },
+            { code: "B", label: "B — Adrian Gates (human resources consultant at Pro-Com Enterprises)", name: "Adrian Gates", role: "human resources consultant at Pro-Com Enterprises" },
+            { code: "C", label: "C — Joanna Harding (lecturer in music technology at Mapplethorpe University)", name: "Joanna Harding", role: "lecturer in music technology at Mapplethorpe University" },
+            { code: "D", label: "D — Sara Millington (Professor of Sociology)", name: "Sara Millington", role: "Professor of Sociology" },
+            { code: "E", label: "E — Nadia Campbell (Independent Professionals Group)", name: "Nadia Campbell", role: "Independent Professionals Group" },
+            { code: "F", label: "F — Researchers in Finland", name: "Researchers in Finland", role: "academic study" },
+            { code: "G", label: "G — Jack McCaw (researcher for Career magazine)", name: "Jack McCaw", role: "researcher for Career magazine" }
+          ]
+        }
+      ],
+      questions: [
+        {
+          id: 1,
+          part: 1,
+          type: "matching",
+          prompt: "Some jobs people did in the past were repetitive, poorly paid, and caused health problems.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "A",
+          evidence: "‘Think of the jobs many people have been forced to do throughout history that were poorly paid and caused illness or injury,’ he says. ‘People look back and say \"the old days\" were great, but they forget how difficult life was for many employees in factories, who often had to do the same task again and again, for ten or more hours a day.’",
+          explanation: "Patrick Carter notes that factory workers in the past had low wages, suffered illness or injury, and repeated the same task for ten or more hours daily."
+        },
+        {
+          id: 2,
+          part: 1,
+          type: "matching",
+          prompt: "Employers often reduce staff numbers in order to maximize profits, and some workers struggle to retrain for new careers.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "B",
+          evidence: "‘Jobs for accountants and retail workers, for example, will disappear. History proves that employers are willing to lose workers in order to make as much money as possible. And some of those employees will find it very difficult to retrain for a completely different career.’",
+          explanation: "Adrian Gates states that employers cut jobs to maximize profits and that displaced workers often struggle to retrain for entirely different careers."
+        },
+        {
+          id: 3,
+          part: 1,
+          type: "matching",
+          prompt: "New technology has created roles in one part of an industry while causing major job losses in its traditional sector.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "C",
+          evidence: "‘Certainly, these developments have created jobs for people in the digital music industry, especially in engineering and in factories,’ she says. ‘However, those same developments have unfortunately caused huge job losses in the traditional music industry.",
+          explanation: "Joanna Harding contrasts job creation in the digital music sector with major job losses in the traditional music industry due to technological developments."
+        },
+        {
+          id: 4,
+          part: 1,
+          type: "matching",
+          prompt: "People should consider how illegal downloading harms others' employment.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "C",
+          evidence: "‘A large number of people download music illegally just because everyone else seems to be doing it – but really, they ought to consider what consequences their selfish actions could have on other people, in this case, loss of employment.’",
+          explanation: "Joanna Harding urges people who illegally download music to think about how their actions cause others to lose their jobs."
+        },
+        {
+          id: 5,
+          part: 1,
+          type: "matching",
+          prompt: "An increasing number of companies interview applicants to see if their character fits the company culture.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "D",
+          evidence: "‘More and more companies are interviewing people to find out if they have the kind of character that fits in with their company culture – and this trend is going to continue.’",
+          explanation: "Professor Sara Millington observes that a growing number of companies use interviews to evaluate whether candidates' character aligns with company culture."
+        },
+        {
+          id: 6,
+          part: 1,
+          type: "matching",
+          prompt: "More workers will prefer flexibility and choose to work for themselves or from home rather than have a traditional nine-to-five job.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "E",
+          evidence: "‘Many people no longer want to do a nine-to-five job every day. And in the future, they will want even more flexibility in regards to the hours they work, and with the place they choose to work from,’ she says. ‘The idea of working for one boss will become less and less attractive, as more people decide that working for themselves, and from home, is the better option.’",
+          explanation: "Nadia Campbell predicts that workers will increasingly reject traditional nine-to-five schedules in favor of flexible self-employment and remote work from home."
+        },
+        {
+          id: 7,
+          part: 1,
+          type: "matching",
+          prompt: "Some older types of jobs will not disappear entirely, but will move into new environments such as outer space.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "F",
+          evidence: "A recent study from researchers in Finland concluded that ‘many of these jobs won’t disappear completely … they will move into new environments, such as into outer space – where we still need people to take care of waste, the health of astronauts and some kinds of construction work.’",
+          explanation: "Researchers in Finland concluded that many older roles will survive by shifting into new settings like outer space."
+        },
+        {
+          id: 8,
+          part: 1,
+          type: "matching",
+          prompt: "Companies will increasingly value younger workers because of their digital skills and ability to work from anywhere.",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "G",
+          evidence: "‘In the year 2020, 50% of the US workforce will be people born after the year 2000. These people know how to connect to others, learn and work together in a digital way. They are used to working from anywhere and using digital tools to complete all sorts of tasks. Most organisations today will welcome and value them as they have the knowledge and skills they need.’",
+          explanation: "Jack McCaw highlights that organizations value younger generations born after 2000 for their digital collaboration skills and ability to work from any location."
+        }
+      ]
+    };
+
+    /* ========================================================================
+       APPLICATION STATE
+       ======================================================================== */
+    const totalQuestionsCount = TEST_DATA.questions.length;
+    const initialDurationSeconds = totalQuestionsCount * TEST_DATA.secondsPerQuestion;
+
+    const state = {
+      activePart: 1,
+      activeQuestionId: TEST_DATA.questions[0]?.id || 1,
+      answers: {},          // { [questionId]: "A" }
+      flagged: {},          // { [questionId]: true }
+      submitted: false,
+      largeText: false,
+      remainingSeconds: initialDurationSeconds,
+      elapsedSeconds: 0,
+      timerPaused: false,
+      timerInterval: null,
+      // Persist user highlights per passage/part (HTML snapshots of left & right panes)
+      savedHighlights: {}   // { [partId]: { leftHtml: string, rightHtml: string } }
+    };
+
+    /* ========================================================================
+       DOM ELEMENT REFERENCES
+       ======================================================================== */
+    const dom = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      headerTestSubtitle: document.getElementById("headerTestSubtitle"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      timerText: document.getElementById("timerText"),
+      btnPauseResume: document.getElementById("btnPauseResume"),
+      btnResetTimer: document.getElementById("btnResetTimer"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnRestartHeader: document.getElementById("btnRestartHeader"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+      scoreBanner: document.getElementById("scoreBanner"),
+      bannerRawScore: document.getElementById("bannerRawScore"),
+      bannerAccuracy: document.getElementById("bannerAccuracy"),
+      bannerTimeTaken: document.getElementById("bannerTimeTaken"),
+      bannerBreakdown: document.getElementById("bannerBreakdown"),
+      workspace: document.getElementById("workspace"),
+      leftPane: document.getElementById("leftPane"),
+      rightPane: document.getElementById("rightPane"),
+      splitter: document.getElementById("splitter"),
+      passageQuestionRange: document.getElementById("passageQuestionRange"),
+      passageSuggestedTime: document.getElementById("passageSuggestedTime"),
+      passageTitle: document.getElementById("passageTitle"),
+      passageBody: document.getElementById("passageBody"),
+      groupRangeHeading: document.getElementById("groupRangeHeading"),
+      groupInstructions: document.getElementById("groupInstructions"),
+      referenceList: document.getElementById("referenceList"),
+      questionsList: document.getElementById("questionsList"),
+      partTabs: document.getElementById("partTabs"),
+      questionPalette: document.getElementById("questionPalette"),
+      paletteLegend: document.getElementById("paletteLegend"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalActions: document.getElementById("modalActions"),
+      toastMsg: document.getElementById("toastMsg")
+    };
+
+    /* ========================================================================
+       UTILITY FUNCTIONS
+       ======================================================================== */
+    function formatSeconds(totalSec) {
+      const safe = Math.max(0, Math.floor(totalSec));
+      const mins = Math.floor(safe / 60);
+      const secs = safe % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      dom.toastMsg.textContent = message;
+      dom.toastMsg.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastMsg.classList.remove("show");
+      }, 2400);
+    }
+
+    function getOptionLabelByCode(partId, code) {
+      if (!code) return "Unanswered";
+      const group = TEST_DATA.questionGroups.find(g => g.part === partId) || TEST_DATA.questionGroups[0];
+      const found = group?.sharedOptions?.find(opt => opt.code === code);
+      return found ? found.label : code;
+    }
+
+    /* ========================================================================
+       TIMER ENGINE
+       ======================================================================== */
+    function updateTimerUI() {
+      dom.timerText.textContent = formatSeconds(state.remainingSeconds);
+
+      // Final 5 minutes warning (<= 300s)
+      if (!state.submitted && state.remainingSeconds <= 300 && state.remainingSeconds > 0) {
+        dom.timerDisplay.classList.add("timer-warning");
+      } else {
+        dom.timerDisplay.classList.remove("timer-warning");
+      }
+
+      if (state.timerPaused && !state.submitted) {
+        dom.timerDisplay.classList.add("timer-paused");
+        dom.btnPauseResume.textContent = "Resume";
+        dom.btnPauseResume.classList.add("active-toggle");
+      } else {
+        dom.timerDisplay.classList.remove("timer-paused");
+        dom.btnPauseResume.textContent = "Pause";
+        dom.btnPauseResume.classList.remove("active-toggle");
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused || state.submitted) return;
+
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          state.elapsedSeconds += 1;
+          updateTimerUI();
+
+          if (state.remainingSeconds === 0) {
+            stopTimer();
+            showToast("Time is up! Submitting your test automatically.");
+            gradeAndEnterReviewMode(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function togglePauseTimer() {
+      if (state.submitted) return;
+      state.timerPaused = !state.timerPaused;
+      updateTimerUI();
+      showToast(state.timerPaused ? "Timer paused" : "Timer resumed");
+    }
+
+    function resetTimerOnly() {
+      if (state.submitted) return;
+      state.remainingSeconds = initialDurationSeconds;
+      state.elapsedSeconds = 0;
+      state.timerPaused = false;
+      updateTimerUI();
+      startTimer();
+      showToast(`Timer reset to ${formatSeconds(initialDurationSeconds)}`);
+    }
+
+    /* ========================================================================
+       DUAL-PANE TEXT HIGHLIGHTING SYSTEM
+       ======================================================================== */
+    function isInteractiveElement(node) {
+      if (!node) return false;
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return false;
+      return Boolean(
+        el.closest("input, select, textarea, button, label, .letter-pill, .flag-btn, .locate-btn, .q-select")
+      );
+    }
+
+    function selectionTouchesInteractive(range) {
+      if (isInteractiveElement(range.startContainer) || isInteractiveElement(range.endContainer)) {
+        return true;
+      }
+      const ancestor = range.commonAncestorContainer;
+      if (ancestor && ancestor.nodeType === Node.ELEMENT_NODE) {
+        const interactiveInside = ancestor.querySelectorAll("input, select, textarea, button, label, .letter-pill");
+        for (const item of interactiveInside) {
+          try {
+            if (range.intersectsNode(item)) return true;
+          } catch (err) {
+            // Fallback safe ignore
+          }
+        }
+      }
+      return false;
+    }
+
+    function wrapRangeTextNodesWithMark(range, paneRoot) {
+      // Collect all text nodes intersecting the selection inside paneRoot
+      const rootNode = range.commonAncestorContainer.nodeType === Node.ELEMENT_NODE
+        ? range.commonAncestorContainer
+        : range.commonAncestorContainer.parentNode;
+
+      if (!rootNode || !paneRoot.contains(rootNode)) return false;
+
+      const walker = document.createTreeWalker(
+        rootNode,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (isInteractiveElement(node)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            try {
+              return range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            } catch (e) {
+              return NodeFilter.FILTER_REJECT;
+            }
+          }
+        }
+      );
+
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        textNodes.push(current);
+      }
+
+      if (textNodes.length === 0) return false;
+
+      textNodes.forEach((textNode) => {
+        let startOffset = 0;
+        let endOffset = textNode.nodeValue.length;
+
+        if (textNode === range.startContainer) {
+          startOffset = range.startOffset;
+        }
+        if (textNode === range.endContainer) {
+          endOffset = range.endOffset;
+        }
+
+        if (startOffset >= endOffset) return;
+
+        // Isolate the exact substring into its own text node
+        let targetNode = textNode;
+        if (endOffset < targetNode.nodeValue.length) {
+          targetNode.splitText(endOffset);
+        }
+        if (startOffset > 0) {
+          targetNode = targetNode.splitText(startOffset);
+        }
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        targetNode.parentNode.insertBefore(mark, targetNode);
+        mark.appendChild(targetNode);
+      });
+
+      return true;
+    }
+
+    function handlePaneSelectionHighlight(paneEl) {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+      const range = selection.getRangeAt(0);
+      const selectedStr = selection.toString();
+      if (!selectedStr || selectedStr.trim().length === 0) return;
+
+      // Ensure selection starts and ends within the same pane
+      if (!paneEl.contains(range.startContainer) || !paneEl.contains(range.endContainer)) {
+        return;
+      }
+
+      // Strictly ignore selections inside or overlapping interactive form controls
+      if (selectionTouchesInteractive(range)) {
+        return;
+      }
+
+      const wrapped = wrapRangeTextNodesWithMark(range, paneEl);
+      selection.removeAllRanges();
+
+      if (wrapped) {
+        persistCurrentPartHighlights();
+      }
+    }
+
+    function removeHighlightMark(markEl) {
+      const parent = markEl.parentNode;
+      if (!parent) return;
+      while (markEl.firstChild) {
+        parent.insertBefore(markEl.firstChild, markEl);
+      }
+      parent.removeChild(markEl);
+      parent.normalize();
+      persistCurrentPartHighlights();
+    }
+
+    function clearAllUserHighlights(silent = false) {
+      document.querySelectorAll("mark.user-highlight").forEach((mark) => {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+      state.savedHighlights = {};
+      if (!silent) {
+        showToast("All highlights cleared");
+      }
+    }
+
+    function persistCurrentPartHighlights() {
+      // Save passage highlight HTML per part so switching parts restores user highlights
+      state.savedHighlights[state.activePart] = {
+        passageHtml: dom.passageBody.innerHTML
+      };
+    }
+
+    /* ========================================================================
+       RENDERING: PASSAGE, QUESTIONS, TABS & PALETTE
+       ======================================================================== */
+    function renderPassage(partId) {
+      const passage = TEST_DATA.passages.find(p => p.id === partId) || TEST_DATA.passages[0];
+      dom.passageQuestionRange.textContent = passage.questionRange;
+      dom.passageSuggestedTime.textContent = `Suggested Time: ${passage.suggestedTime}`;
+      dom.passageTitle.textContent = passage.title;
+
+      // Restore persisted highlights for this passage if available
+      if (state.savedHighlights[partId]?.passageHtml) {
+        dom.passageBody.innerHTML = state.savedHighlights[partId].passageHtml;
+      } else {
+        dom.passageBody.innerHTML = "";
+        passage.paragraphs.forEach((paraText, idx) => {
+          const p = document.createElement("p");
+          p.className = "passage-paragraph";
+          p.dataset.paraIndex = String(idx);
+          p.textContent = paraText;
+          dom.passageBody.appendChild(p);
+        });
+      }
+    }
+
+    function renderQuestionsForPart(partId) {
+      const group = TEST_DATA.questionGroups.find(g => g.part === partId) || TEST_DATA.questionGroups[0];
+      const partQuestions = TEST_DATA.questions.filter(q => q.part === partId);
+
+      dom.groupRangeHeading.textContent = group.questionRange;
+      dom.groupInstructions.textContent = group.instructions;
+
+      // Render Options A–G Reference Box
+      dom.referenceList.innerHTML = "";
+      group.sharedOptions.forEach(opt => {
+        const li = document.createElement("li");
+        li.className = "reference-item";
+        li.innerHTML = `
+          <span class="ref-letter">${opt.code}</span>
+          <span class="ref-desc">
+            <strong>${opt.name}</strong>
+            ${opt.role ? `<span class="ref-role">(${opt.role})</span>` : ""}
+          </span>
+        `;
+        dom.referenceList.appendChild(li);
+      });
+
+      // Render Question Cards
+      dom.questionsList.innerHTML = "";
+      partQuestions.forEach(q => {
+        const userAns = state.answers[q.id] || "";
+        const isFlagged = Boolean(state.flagged[q.id]);
+        const isCorrect = state.submitted && userAns === q.answer;
+        const isIncorrect = state.submitted && userAns !== q.answer;
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `question-card-${q.id}`;
+        if (state.activeQuestionId === q.id) card.classList.add("active-question");
+        if (isCorrect) card.classList.add("review-correct");
+        if (isIncorrect) card.classList.add("review-incorrect");
+
+        // Status badge for Review Mode
+        let statusBadgeHtml = "";
+        if (state.submitted) {
+          statusBadgeHtml = isCorrect
+            ? `<span class="q-status-tag correct">✓ Correct</span>`
+            : `<span class="q-status-tag incorrect">✕ ${userAns ? "Incorrect" : "Unanswered"}</span>`;
+        }
+
+        // Quick-pick letter pills A-G
+        const pillsHtml = q.options.map(code => {
+          let pillClass = "letter-pill";
+          if (!state.submitted) {
+            if (userAns === code) pillClass += " selected";
+          } else {
+            if (code === q.answer) {
+              pillClass += " review-correct-pill";
+            } else if (code === userAns && userAns !== q.answer) {
+              pillClass += " review-wrong-pill";
+            }
+          }
+          return `<button type="button" class="${pillClass}" data-qid="${q.id}" data-code="${code}" ${state.submitted ? "disabled" : ""} aria-label="Select option ${code} for question ${q.id}">${code}</button>`;
+        }).join("");
+
+        // Dropdown select options
+        const selectOptionsHtml = [
+          `<option value="">— Select person / researcher (A–G) —</option>`,
+          ...group.sharedOptions.map(opt =>
+            `<option value="${opt.code}" ${userAns === opt.code ? "selected" : ""}>${opt.label}</option>`
+          )
+        ].join("");
+
+        // Review Mode feedback block
+        let reviewHtml = "";
+        if (state.submitted) {
+          const userLabel = getOptionLabelByCode(q.part, userAns);
+          const officialLabel = getOptionLabelByCode(q.part, q.answer);
+          reviewHtml = `
+            <div class="review-feedback">
+              <div class="answer-comparison">
+                <span class="ans-chip user-ans">Your Answer: <strong>${userLabel}</strong></span>
+                <span class="ans-chip official-ans">Official Answer: <strong>${officialLabel}</strong></span>
+              </div>
+              <div class="evidence-box">
+                <span class="evidence-label">Verbatim Passage Evidence</span>
+                ${q.evidence}
+              </div>
+              <p class="explanation-text"><strong>Explanation:</strong> ${q.explanation}</p>
+              <button type="button" class="locate-btn" data-locate-qid="${q.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Locate in Passage
+              </button>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-card-top">
+            <div class="q-number-group">
+              <span class="q-badge">${q.id}</span>
+              ${statusBadgeHtml}
+            </div>
+            <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-qid="${q.id}" title="Flag question for review">
+              <span>${isFlagged ? "★ Flagged" : "☆ Flag"}</span>
+            </button>
+          </div>
+          <p class="q-prompt">${q.prompt}</p>
+          <div class="q-controls">
+            <div class="letter-pills-row" role="group" aria-label="Quick letter choices for question ${q.id}">
+              ${pillsHtml}
+            </div>
+            <select class="q-select" data-select-qid="${q.id}" ${state.submitted ? "disabled" : ""} aria-label="Choose person or researcher for question ${q.id}">
+              ${selectOptionsHtml}
+            </select>
+          </div>
+          ${reviewHtml}
+        `;
+
+        dom.questionsList.appendChild(card);
+      });
+    }
+
+    function renderBottomNavigation() {
+      // Dynamic Part Tabs
+      dom.partTabs.innerHTML = "";
+      TEST_DATA.passages.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `part-tab ${state.activePart === p.id ? "active" : ""}`;
+        btn.textContent = `${p.partLabel}: ${p.questionRange}`;
+        btn.addEventListener("click", () => switchPart(p.id));
+        dom.partTabs.appendChild(btn);
+      });
+
+      // Dynamic Question Palette
+      dom.questionPalette.innerHTML = "";
+      TEST_DATA.questions.forEach(q => {
+        const userAns = state.answers[q.id];
+        const isFlagged = Boolean(state.flagged[q.id]);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-btn";
+        btn.textContent = String(q.id);
+        btn.setAttribute("aria-label", `Go to Question ${q.id}`);
+
+        if (state.activeQuestionId === q.id) {
+          btn.classList.add("current");
+        }
+
+        if (!state.submitted) {
+          if (userAns) btn.classList.add("answered");
+        } else {
+          if (userAns === q.answer) {
+            btn.classList.add("review-correct");
+          } else {
+            btn.classList.add("review-incorrect");
+          }
+        }
+
+        if (isFlagged) {
+          const star = document.createElement("span");
+          star.className = "palette-flag-dot";
+          star.textContent = "★";
+          btn.appendChild(star);
+        }
+
+        btn.addEventListener("click", () => navigateToQuestion(q.id));
+        dom.questionPalette.appendChild(btn);
+      });
+
+      // Update Legend in Review Mode
+      if (state.submitted) {
+        dom.paletteLegend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:#10b981;"></span>Correct</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#ef4444;"></span>Incorrect</span>
+          <span class="legend-item"><span style="color:#f59e0b; font-weight:800;">★</span>Flagged</span>
+        `;
+      } else {
+        dom.paletteLegend.innerHTML = `
+          <span class="legend-item"><span class="legend-swatch" style="background:#ffffff; border:1px solid #cbd5e1;"></span>Unanswered</span>
+          <span class="legend-item"><span class="legend-swatch" style="background:#1d4ed8;"></span>Answered</span>
+          <span class="legend-item"><span style="color:#f59e0b; font-weight:800;">★</span>Flagged</span>
+        `;
+      }
+    }
+
+    function switchPart(partId) {
+      if (state.activePart === partId) return;
+      persistCurrentPartHighlights();
+      state.activePart = partId;
+      renderPassage(partId);
+      renderQuestionsForPart(partId);
+      renderBottomNavigation();
+      dom.leftPane.scrollTo({ top: 0, behavior: "smooth" });
+      dom.rightPane.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function navigateToQuestion(questionId) {
+      const q = TEST_DATA.questions.find(item => item.id === questionId);
+      if (!q) return;
+
+      state.activeQuestionId = questionId;
+      if (state.activePart !== q.part) {
+        persistCurrentPartHighlights();
+        state.activePart = q.part;
+        renderPassage(q.part);
+        renderQuestionsForPart(q.part);
+      } else {
+        // Highlight active card border
+        document.querySelectorAll(".question-card").forEach(c => c.classList.remove("active-question"));
+        const targetCard = document.getElementById(`question-card-${questionId}`);
+        if (targetCard) targetCard.classList.add("active-question");
+      }
+
+      renderBottomNavigation();
+
+      const cardEl = document.getElementById(`question-card-${questionId}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    /* ========================================================================
+       ANSWER & FLAG INTERACTION HANDLERS
+       ======================================================================== */
+    function setAnswer(questionId, value) {
+      if (state.submitted) return;
+      state.activeQuestionId = questionId;
+      if (value) {
+        state.answers[questionId] = value;
+      } else {
+        delete state.answers[questionId];
+      }
+
+      // Sync UI inside the question card without wiping user highlights on the right pane
+      const card = document.getElementById(`question-card-${questionId}`);
+      if (card) {
+        document.querySelectorAll(".question-card").forEach(c => c.classList.remove("active-question"));
+        card.classList.add("active-question");
+
+        card.querySelectorAll(".letter-pill").forEach(pill => {
+          pill.classList.toggle("selected", pill.dataset.code === value);
+        });
+
+        const selectEl = card.querySelector(".q-select");
+        if (selectEl && selectEl.value !== value) {
+          selectEl.value = value;
+        }
+      }
+
+      renderBottomNavigation();
+    }
+
+    function toggleFlag(questionId) {
+      state.flagged[questionId] = !state.flagged[questionId];
+      const card = document.getElementById(`question-card-${questionId}`);
+      if (card) {
+        const flagBtn = card.querySelector(".flag-btn");
+        if (flagBtn) {
+          flagBtn.classList.toggle("flagged", state.flagged[questionId]);
+          flagBtn.innerHTML = `<span>${state.flagged[questionId] ? "★ Flagged" : "☆ Flag"}</span>`;
+        }
+      }
+      renderBottomNavigation();
+    }
+
+    /* ========================================================================
+       EVIDENCE SPOTLIGHT LOCATOR (WORKS EVEN WITH USER HIGHLIGHTS PRESENT)
+       ======================================================================== */
+    function clearEvidenceSpotlights() {
+      document.querySelectorAll("mark.evidence-spotlight").forEach(mark => {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+    }
+
+    function locateEvidenceInPassage(questionId) {
+      const q = TEST_DATA.questions.find(item => item.id === questionId);
+      if (!q) return;
+
+      // Switch to the question's passage if needed
+      if (state.activePart !== q.part) {
+        persistCurrentPartHighlights();
+        state.activePart = q.part;
+        renderPassage(q.part);
+        renderQuestionsForPart(q.part);
+        renderBottomNavigation();
+      }
+
+      clearEvidenceSpotlights();
+
+      // Build a linear map of all text nodes inside #passageBody
+      const walker = document.createTreeWalker(dom.passageBody, NodeFilter.SHOW_TEXT, null);
+      const segments = [];
+      let fullText = "";
+      let node;
+      while ((node = walker.nextNode())) {
+        const start = fullText.length;
+        fullText += node.nodeValue;
+        const end = fullText.length;
+        segments.push({ node, start, end });
+      }
+
+      const targetQuote = q.evidence;
+      let matchStart = fullText.indexOf(targetQuote);
+
+      // Fallback normalized whitespace search if needed
+      if (matchStart === -1) {
+        const cleanQuote = targetQuote.replace(/\s+/g, " ").trim();
+        matchStart = fullText.indexOf(cleanQuote);
+      }
+
+      if (matchStart === -1) {
+        showToast("Evidence located in passage.");
+        return;
+      }
+
+      const matchEnd = matchStart + targetQuote.length;
+      let firstSpotlightEl = null;
+
+      // Wrap intersecting portions of text nodes in <mark class="evidence-spotlight">
+      for (const seg of segments) {
+        if (seg.end <= matchStart || seg.start >= matchEnd) continue;
+
+        const localStart = Math.max(0, matchStart - seg.start);
+        const localEnd = Math.min(seg.node.nodeValue.length, matchEnd - seg.start);
+
+        if (localStart >= localEnd) continue;
+
+        let targetNode = seg.node;
+        if (localEnd < targetNode.nodeValue.length) {
+          targetNode.splitText(localEnd);
+        }
+        if (localStart > 0) {
+          targetNode = targetNode.splitText(localStart);
+        }
+
+        const spotlight = document.createElement("mark");
+        spotlight.className = "evidence-spotlight";
+        targetNode.parentNode.insertBefore(spotlight, targetNode);
+        spotlight.appendChild(targetNode);
+
+        if (!firstSpotlightEl) {
+          firstSpotlightEl = spotlight;
+        }
+      }
+
+      if (firstSpotlightEl) {
+        firstSpotlightEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`Spotlighted evidence for Question ${q.id}`);
+      }
+    }
+
+    /* ========================================================================
+       SUBMISSION, SCORING & REVIEW MODE
+       ======================================================================== */
+    function closeModal() {
+      dom.modalBackdrop.classList.remove("open");
+    }
+
+    function openConfirmSubmitModal() {
+      if (state.submitted) return;
+
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = totalQuestionsCount - answeredCount;
+
+      if (unansweredCount === 0) {
+        // All questions answered -> grade immediately
+        gradeAndEnterReviewMode(false);
+        return;
+      }
+
+      const unansweredList = TEST_DATA.questions
+        .filter(q => !state.answers[q.id])
+        .map(q => `Q${q.id}`)
+        .join(", ");
+
+      dom.modalTitle.textContent = "Submit Test with Unanswered Questions?";
+      dom.modalBody.innerHTML = `
+        <p style="margin:0 0 0.65rem 0;">
+          You have answered <strong>${answeredCount} of ${totalQuestionsCount}</strong> questions.
+          There ${unansweredCount === 1 ? "is" : "are"} still <strong>${unansweredCount} unanswered question${unansweredCount === 1 ? "" : "s"}</strong> (${unansweredList}).
+        </p>
+        <p style="margin:0;">Are you sure you want to submit now and view your results?</p>
+      `;
+      dom.modalActions.innerHTML = `
+        <button type="button" class="btn-secondary" id="modalCancelBtn">Continue Test</button>
+        <button type="button" class="btn-primary" id="modalConfirmSubmitBtn">Submit Anyway</button>
+      `;
+
+      dom.modalBackdrop.classList.add("open");
+
+      document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+      document.getElementById("modalConfirmSubmitBtn").addEventListener("click", () => {
+        closeModal();
+        gradeAndEnterReviewMode(false);
+      });
+    }
+
+    function gradeAndEnterReviewMode(autoSubmitted = false) {
+      if (state.submitted) return;
+      state.submitted = true;
+      stopTimer();
+      updateTimerUI();
+
+      // Calculate raw score, accuracy, and per-passage breakdown
+      let correctCount = 0;
+      const partStats = {};
+      TEST_DATA.passages.forEach(p => {
+        partStats[p.id] = { label: p.partLabel, correct: 0, total: 0 };
+      });
+
+      TEST_DATA.questions.forEach(q => {
+        if (partStats[q.part]) {
+          partStats[q.part].total += 1;
+        }
+        if (state.answers[q.id] === q.answer) {
+          correctCount += 1;
+          if (partStats[q.part]) {
+            partStats[q.part].correct += 1;
+          }
+        }
+      });
+
+      const accuracyPct = Math.round((correctCount / totalQuestionsCount) * 100);
+      const timeTakenFormatted = formatSeconds(state.elapsedSeconds);
+      const breakdownStr = Object.values(partStats)
+        .map(s => `${s.label}: ${s.correct} / ${s.total}`)
+        .join(" | ");
+
+      // Update Header Controls
+      dom.btnSubmitTest.style.display = "none";
+      dom.btnPauseResume.style.display = "none";
+      dom.btnResetTimer.style.display = "none";
+      dom.btnRestartHeader.style.display = "inline-flex";
+
+      // Update Persistent Score Banner
+      dom.bannerRawScore.textContent = `${correctCount} / ${totalQuestionsCount}`;
+      dom.bannerAccuracy.textContent = `${accuracyPct}%`;
+      dom.bannerTimeTaken.textContent = timeTakenFormatted;
+      dom.bannerBreakdown.textContent = breakdownStr;
+      dom.scoreBanner.classList.add("visible");
+
+      // Re-render current questions & bottom palette in Review Mode
+      renderQuestionsForPart(state.activePart);
+      renderBottomNavigation();
+
+      // Show Score Summary Modal
+      dom.modalTitle.textContent = autoSubmitted ? "Time Expired — Test Results" : "Test Submitted — Score Summary";
+      dom.modalBody.innerHTML = `
+        <div class="modal-stats-grid">
+          <div class="modal-stat-box">
+            <span class="modal-stat-val">${correctCount} / ${totalQuestionsCount}</span>
+            <span class="modal-stat-lbl">Raw Score</span>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-val">${accuracyPct}%</span>
+            <span class="modal-stat-lbl">Accuracy</span>
+          </div>
+          <div class="modal-stat-box">
+            <span class="modal-stat-val">${timeTakenFormatted}</span>
+            <span class="modal-stat-lbl">Time Taken</span>
+          </div>
+        </div>
+        <div class="breakdown-box">
+          <strong>Per-Passage Breakdown:</strong> ${breakdownStr}
+        </div>
+        <p style="margin:0; font-size:0.88rem;">
+          Review Mode is now active. Each question displays the official answer, verbatim passage evidence, an explanation, and a <strong>Locate in Passage</strong> button.
+        </p>
+      `;
+      dom.modalActions.innerHTML = `
+        <button type="button" class="btn-secondary" id="modalRestartBtn">Restart / Try Again</button>
+        <button type="button" class="btn-primary" id="modalReviewBtn">Review Answers</button>
+      `;
+
+      dom.modalBackdrop.classList.add("open");
+
+      document.getElementById("modalReviewBtn").addEventListener("click", closeModal);
+      document.getElementById("modalRestartBtn").addEventListener("click", () => {
+        closeModal();
+        restartFullTest();
+      });
+    }
+
+    function restartFullTest() {
+      stopTimer();
+      clearEvidenceSpotlights();
+      clearAllUserHighlights(true);
+
+      state.activePart = TEST_DATA.passages[0].id;
+      state.activeQuestionId = TEST_DATA.questions[0].id;
+      state.answers = {};
+      state.flagged = {};
+      state.submitted = false;
+      state.remainingSeconds = initialDurationSeconds;
+      state.elapsedSeconds = 0;
+      state.timerPaused = false;
+      state.savedHighlights = {};
+
+      // Restore Header & Hide Banner
+      dom.scoreBanner.classList.remove("visible");
+      dom.btnSubmitTest.style.display = "inline-flex";
+      dom.btnPauseResume.style.display = "inline-flex";
+      dom.btnResetTimer.style.display = "inline-flex";
+      dom.btnRestartHeader.style.display = "none";
+
+      renderPassage(state.activePart);
+      renderQuestionsForPart(state.activePart);
+      renderBottomNavigation();
+      updateTimerUI();
+      startTimer();
+
+      dom.leftPane.scrollTo({ top: 0, behavior: "smooth" });
+      dom.rightPane.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Test restarted. Good luck!");
+    }
+
+    /* ========================================================================
+       RESIZABLE SPLIT-PANE DRAGGER
+       ======================================================================== */
+    function initSplitter() {
+      let isDragging = false;
+
+      dom.splitter.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        isDragging = true;
+        dom.splitter.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const rect = dom.workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const pct = (offsetX / rect.width) * 100;
+        const clamped = Math.min(72, Math.max(28, pct));
+        dom.leftPane.style.width = `${clamped}%`;
+        dom.rightPane.style.width = `${100 - clamped}%`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        dom.splitter.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /* ========================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ======================================================================== */
+    function initApp() {
+      // Populate header metadata from TEST_DATA
+      dom.headerTestTitle.textContent = TEST_DATA.title;
+      dom.headerTestSubtitle.textContent = TEST_DATA.subtitle;
+
+      // Initial render
+      renderPassage(state.activePart);
+      renderQuestionsForPart(state.activePart);
+      renderBottomNavigation();
+      updateTimerUI();
+      startTimer();
+      initSplitter();
+
+      // Timer Controls
+      dom.btnPauseResume.addEventListener("click", togglePauseTimer);
+      dom.btnResetTimer.addEventListener("click", resetTimerOnly);
+
+      // Text Size Toggle
+      dom.btnTextSize.addEventListener("click", () => {
+        state.largeText = !state.largeText;
+        document.body.classList.toggle("text-large", state.largeText);
+        dom.btnTextSize.textContent = state.largeText ? "Text: Large" : "Text: Normal";
+        dom.btnTextSize.classList.toggle("active-toggle", state.largeText);
+      });
+
+      // Clear Highlights & Submit / Restart
+      dom.btnClearHighlights.addEventListener("click", () => clearAllUserHighlights(false));
+      dom.btnSubmitTest.addEventListener("click", openConfirmSubmitModal);
+      dom.btnRestartHeader.addEventListener("click", restartFullTest);
+
+      // Close modal on backdrop click
+      dom.modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === dom.modalBackdrop) closeModal();
+      });
+
+      // Dual-Pane Highlighting: Mouseup / Touchend selection wrapping
+      [dom.leftPane, dom.rightPane].forEach(pane => {
+        pane.addEventListener("mouseup", () => {
+          setTimeout(() => handlePaneSelectionHighlight(pane), 10);
+        });
+        pane.addEventListener("touchend", () => {
+          setTimeout(() => handlePaneSelectionHighlight(pane), 30);
+        });
+
+        // Click on existing user highlight to remove it
+        pane.addEventListener("click", (e) => {
+          const mark = e.target.closest("mark.user-highlight");
+          if (mark) {
+            e.stopPropagation();
+            removeHighlightMark(mark);
+          }
+        });
+      });
+
+      // Delegated events inside Right Pane for question interactions
+      dom.questionsList.addEventListener("click", (e) => {
+        // Quick-pick letter pill
+        const pill = e.target.closest(".letter-pill");
+        if (pill && !pill.disabled) {
+          const qid = Number(pill.dataset.qid);
+          const code = pill.dataset.code;
+          // Clicking an already-selected pill toggles it off
+          const nextVal = state.answers[qid] === code ? "" : code;
+          setAnswer(qid, nextVal);
+          return;
+        }
+
+        // Flag toggle
+        const flagBtn = e.target.closest(".flag-btn");
+        if (flagBtn) {
+          const qid = Number(flagBtn.dataset.flagQid);
+          toggleFlag(qid);
+          return;
+        }
+
+        // Locate in Passage button (Review Mode)
+        const locateBtn = e.target.closest(".locate-btn");
+        if (locateBtn) {
+          const qid = Number(locateBtn.dataset.locateQid);
+          locateEvidenceInPassage(qid);
+          return;
+        }
+
+        // Clicking anywhere on card sets it as active question
+        const card = e.target.closest(".question-card");
+        if (card) {
+          const qid = Number(card.id.replace("question-card-", ""));
+          if (qid && state.activeQuestionId !== qid) {
+            state.activeQuestionId = qid;
+            document.querySelectorAll(".question-card").forEach(c => c.classList.remove("active-question"));
+            card.classList.add("active-question");
+            renderBottomNavigation();
+          }
+        }
+      });
+
+      // Dropdown select changes
+      dom.questionsList.addEventListener("change", (e) => {
+        const select = e.target.closest(".q-select");
+        if (select) {
+          const qid = Number(select.dataset.selectQid);
+          setAnswer(qid, select.value);
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>

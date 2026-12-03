@@ -1,0 +1,2841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading Practice Test — The Rain Makers</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & AUTHENTIC COMPUTER-DELIVERED IELTS (CDI) DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-app: #eef1f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f7f9fc;
+      --bg-header: #1d2633;
+      --bg-header-hover: #2c384a;
+      --text-primary: #1a202c;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --text-inverse: #ffffff;
+      --border-color: #cbd5e0;
+      --border-strong: #94a3b8;
+      --accent-blue: #005eb8;
+      --accent-blue-hover: #00468b;
+      --accent-blue-light: #e6f0fa;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fef3c7;
+      --accent-green: #15803d;
+      --accent-green-bg: #dcfce7;
+      --accent-red: #b91c1c;
+      --accent-red-bg: #fee2e2;
+      --highlight-user: #fef08a;
+      --highlight-user-hover: #fde047;
+      --highlight-evidence: #fed7aa;
+      --highlight-evidence-border: #ea580c;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.16);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-reading: Georgia, "Times New Roman", Times, serif;
+      --base-font-size: 16px;
+      --reading-font-size: 17px;
+      --header-height: 58px;
+      --footer-height: 68px;
+    }
+
+    body.large-text {
+      --base-font-size: 18px;
+      --reading-font-size: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--base-font-size);
+      color: var(--text-primary);
+      background-color: var(--bg-app);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       TOP HEADER BAR
+       ========================================================================== */
+    .cdi-header {
+      height: var(--header-height);
+      background-color: var(--bg-header);
+      color: var(--text-inverse);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 2px solid #0f172a;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .cdi-badge {
+      background-color: #e11d48;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .test-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f8fafc;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #f8fafc;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .timer-display.warning {
+      background-color: #dc2626;
+      color: #ffffff;
+      animation: pulseTimer 1.2s infinite ease-in-out;
+    }
+
+    .timer-display.paused {
+      color: #fbbf24;
+    }
+
+    @keyframes pulseTimer {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hdr-btn {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .hdr-btn:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .hdr-btn:active {
+      transform: translateY(1px);
+    }
+
+    .hdr-btn.active {
+      background-color: var(--accent-blue);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .hdr-btn-submit {
+      background-color: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .hdr-btn-submit:hover {
+      background-color: #15803d;
+    }
+
+    .hdr-btn-restart {
+      background-color: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .hdr-btn-restart:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* ==========================================================================
+       REVIEW SUMMARY BANNER (SHOWN IN REVIEW MODE)
+       ========================================================================== */
+    .review-banner {
+      display: none;
+      background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 2px solid var(--accent-blue);
+      padding: 10px 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .review-banner.visible {
+      display: flex;
+    }
+
+    .review-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-pill strong {
+      color: var(--accent-blue);
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      height: calc(100vh - var(--header-height) - var(--footer-height));
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .workspace.has-banner {
+      height: calc(100vh - var(--header-height) - var(--footer-height) - 52px);
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      background-color: var(--bg-surface);
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 50%;
+      min-width: 280px;
+      background-color: #fcfcfd;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .right-pane {
+      width: 50%;
+      min-width: 300px;
+      background-color: #f4f6f9;
+    }
+
+    /* Draggable Resizer Handle */
+    .resizer {
+      width: 8px;
+      background-color: #e2e8f0;
+      border-left: 1px solid var(--border-color);
+      border-right: 1px solid var(--border-color);
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s;
+      user-select: none;
+    }
+
+    .resizer:hover,
+    .resizer.dragging {
+      background-color: var(--accent-blue);
+    }
+
+    .resizer::after {
+      content: "⋮";
+      color: #64748b;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .resizer:hover::after,
+    .resizer.dragging::after {
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       LEFT PANE: READING PASSAGE TYPOGRAPHY & STRUCTURE
+       ========================================================================== */
+    .passage-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #e2e8f0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .passage-part-tag {
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .highlight-tip {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .passage-title {
+      font-family: var(--font-sans);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .passage-subtitle {
+      font-family: var(--font-reading);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      line-height: 1.45;
+    }
+
+    .passage-body {
+      font-family: var(--font-reading);
+      font-size: var(--reading-font-size);
+      line-height: 1.78;
+      color: #1e293b;
+    }
+
+    .passage-paragraph {
+      margin-bottom: 20px;
+    }
+
+    .para-label {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.92em;
+      color: #0f172a;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       USER HIGHLIGHTING & EVIDENCE SPOTLIGHT STYLES
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-user);
+      color: inherit;
+      padding: 1px 0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    mark.user-highlight:hover {
+      background-color: var(--highlight-user-hover);
+      text-decoration: line-through;
+      text-decoration-color: rgba(180, 83, 9, 0.55);
+    }
+
+    mark.evidence-spotlight {
+      background-color: var(--highlight-evidence);
+      color: #0f172a;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--highlight-evidence-border);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25);
+      animation: spotlightPulse 1.8s ease-in-out 2;
+    }
+
+    @keyframes spotlightPulse {
+      0% { background-color: #fdba74; box-shadow: 0 0 0 5px rgba(234, 88, 12, 0.4); }
+      50% { background-color: #fed7aa; box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15); }
+      100% { background-color: #fed7aa; box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.25); }
+    }
+
+    /* ==========================================================================
+       RIGHT PANE: QUESTION GROUPS, CARDS & CONTROLS
+       ========================================================================== */
+    .question-group {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .group-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .group-instructions {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Headings Reference Box for Q1-6 */
+    .headings-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .headings-box-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .headings-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+      font-size: 0.92rem;
+    }
+
+    .headings-list li {
+      display: flex;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .heading-numeral {
+      font-weight: 700;
+      color: var(--accent-blue);
+      min-width: 24px;
+    }
+
+    /* Individual Question Card */
+    .question-card {
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      scroll-margin-top: 20px;
+    }
+
+    .question-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-card:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 2px rgba(0, 94, 184, 0.12);
+    }
+
+    .question-card.graded-correct {
+      border-color: #22c55e;
+      background-color: #f0fdf4;
+    }
+
+    .question-card.graded-incorrect {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+    }
+
+    .q-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .q-main-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      background-color: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .q-prompt-text {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: #1e293b;
+      display: inline;
+    }
+
+    /* Flag Button */
+    .flag-btn {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #94a3b8;
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .flag-btn:hover {
+      border-color: var(--accent-amber);
+      color: var(--accent-amber);
+    }
+
+    .flag-btn.flagged {
+      background-color: var(--accent-amber-bg);
+      border-color: var(--accent-amber);
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    /* Matching Dropdown Control */
+    .q-control-row {
+      margin-top: 10px;
+      padding-left: 36px;
+    }
+
+    .cdi-select {
+      width: 100%;
+      max-width: 440px;
+      padding: 8px 12px;
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .cdi-select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.15);
+    }
+
+    .cdi-select:disabled {
+      background-color: #f1f5f9;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    /* Inline Fill-in-the-Blank Input */
+    .cdi-inline-input {
+      display: inline-block;
+      width: 185px;
+      max-width: 100%;
+      padding: 4px 10px;
+      margin: 0 4px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: var(--font-sans);
+      color: #0f172a;
+      background-color: #ffffff;
+      border: 1.5px solid #64748b;
+      border-radius: var(--radius-sm);
+      vertical-align: baseline;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .cdi-inline-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.16);
+    }
+
+    .cdi-inline-input:disabled {
+      background-color: #f1f5f9;
+      cursor: not-allowed;
+    }
+
+    /* Multi-Select Options (Q13-14) */
+    .multi-select-container {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .multi-option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      background-color: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .multi-option-card:hover:not(.disabled) {
+      border-color: var(--accent-blue);
+      background-color: #f8fafc;
+    }
+
+    .multi-option-card.selected {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-light);
+    }
+
+    .multi-option-card.disabled {
+      cursor: not-allowed;
+      opacity: 0.92;
+    }
+
+    .multi-option-checkbox {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .multi-option-letter {
+      font-weight: 700;
+      color: var(--accent-blue);
+      min-width: 20px;
+    }
+
+    .multi-option-text {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      color: #1e293b;
+    }
+
+    .multi-selection-hint {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       REVIEW FEEDBACK & EVIDENCE BOX INSIDE QUESTION CARDS
+       ========================================================================== */
+    .review-feedback {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 0.9rem;
+    }
+
+    .answer-comparison {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .status-badge {
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+    }
+
+    .status-badge.correct {
+      background-color: var(--accent-green-bg);
+      color: var(--accent-green);
+    }
+
+    .status-badge.incorrect {
+      background-color: var(--accent-red-bg);
+      color: var(--accent-red);
+    }
+
+    .ans-detail {
+      color: #334155;
+    }
+
+    .ans-detail strong {
+      color: #0f172a;
+    }
+
+    .evidence-box {
+      background-color: #ffffff;
+      border-left: 3px solid var(--highlight-evidence-border);
+      padding: 8px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 8px;
+    }
+
+    .evidence-quote {
+      font-family: var(--font-reading);
+      font-style: italic;
+      color: #1e293b;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .explanation-text {
+      color: #475569;
+      font-size: 0.87rem;
+      line-height: 1.45;
+    }
+
+    .locate-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fdba74;
+      border-radius: var(--radius-sm);
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .locate-btn:hover {
+      background-color: #ffedd5;
+      border-color: #f97316;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR & QUESTION PALETTE
+       ========================================================================== */
+    .cdi-footer {
+      height: var(--footer-height);
+      background-color: #ffffff;
+      border-top: 2px solid var(--border-color);
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      bottom: 0;
+      z-index: 45;
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .part-tab {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: #f8fafc;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .part-tab.active {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .palette-scroll-wrapper {
+      flex: 1;
+      overflow-x: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 0;
+    }
+
+    .question-palette {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .palette-btn {
+      position: relative;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 6px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #94a3b8;
+      background-color: #ffffff;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background-color: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .palette-btn.current {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .palette-btn.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 11px;
+      color: #f59e0b;
+      text-shadow: 0 0 2px #000;
+    }
+
+    .palette-btn.graded-correct {
+      background-color: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .palette-btn.graded-incorrect {
+      background-color: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-arrow-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #94a3b8;
+      background-color: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .nav-arrow-btn:hover:not(:disabled) {
+      background-color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .nav-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
+       CUSTOM MODALS & TOAST NOTIFICATIONS (NO ALERT / CONFIRM)
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.62);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      background-color: var(--bg-header);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close-x {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 20px;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .score-box {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .score-box-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      display: block;
+    }
+
+    .score-box-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .breakdown-table th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-modal {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-modal-secondary {
+      background-color: #ffffff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+
+    .btn-modal-secondary:hover {
+      background-color: #f1f5f9;
+    }
+
+    .btn-modal-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-modal-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-modal-success {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    .btn-modal-success:hover {
+      background-color: #15803d;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 120;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (TABLET & MOBILE STACKED LAYOUT)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .cdi-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+      }
+
+      .header-left {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .header-center, .header-right {
+        flex-wrap: wrap;
+      }
+
+      .workspace,
+      .workspace.has-banner {
+        flex-direction: column;
+        height: auto;
+        min-height: calc(100vh - 160px);
+        overflow: visible;
+      }
+
+      .pane {
+        width: 100% !important;
+        height: auto;
+        max-height: 55vh;
+        padding: 18px 16px 28px;
+      }
+
+      .left-pane {
+        border-right: none;
+        border-bottom: 3px solid var(--border-color);
+      }
+
+      .right-pane {
+        max-height: none;
+      }
+
+      .resizer {
+        display: none;
+      }
+
+      .cdi-footer {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+      }
+
+      .palette-scroll-wrapper {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .q-control-row {
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP HEADER BAR
+       ======================================================================== -->
+  <header class="cdi-header">
+    <div class="header-left">
+      <span class="cdi-badge">IELTS Academic</span>
+      <h1 class="test-title" id="headerTestTitle">Reading Practice Test</h1>
+    </div>
+
+    <div class="header-center" aria-label="Timer Controls">
+      <div class="timer-display" id="timerDisplay" title="Time Remaining">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span id="timerText">20:00</span>
+      </div>
+      <button type="button" class="hdr-btn" id="btnToggleTimer" title="Pause or Resume Timer">Pause</button>
+      <button type="button" class="hdr-btn" id="btnResetTimer" title="Reset Timer">Reset</button>
+    </div>
+
+    <div class="header-right">
+      <button type="button" class="hdr-btn" id="btnTextSize" title="Toggle Text Size">Text Size: Normal</button>
+      <button type="button" class="hdr-btn" id="btnClearHighlights" title="Remove all text highlights">Clear Highlights</button>
+      <button type="button" class="hdr-btn hdr-btn-submit" id="btnSubmitTest">Submit Test</button>
+      <button type="button" class="hdr-btn hdr-btn-restart" id="btnRestartTop" style="display: none;">Restart / Try Again</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       REVIEW SUMMARY BANNER (ACTIVE AFTER SUBMISSION)
+       ======================================================================== -->
+  <div class="review-banner" id="reviewBanner" role="region" aria-label="Test Results Summary">
+    <div class="review-stats" id="reviewStatsContainer"></div>
+    <div style="display: flex; gap: 8px;">
+      <button type="button" class="btn-modal btn-modal-secondary" id="btnViewScoreModal">Score Breakdown</button>
+      <button type="button" class="btn-modal btn-modal-primary" id="btnRestartBanner">Restart / Try Again</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ======================================================================== -->
+  <main class="workspace" id="workspace">
+    <!-- Left Pane: Reading Passage -->
+    <section class="pane left-pane" id="leftPane" aria-label="Reading Passage">
+      <div class="passage-meta-bar">
+        <span class="passage-part-tag" id="passageMetaTag">Reading Passage 1</span>
+        <span class="highlight-tip">Tip: Select text in either pane to highlight; click highlight to remove</span>
+      </div>
+      <div id="passageContainer"></div>
+    </section>
+
+    <!-- Draggable Split Resizer -->
+    <div class="resizer" id="paneResizer" title="Drag to resize panes" role="separator" aria-orientation="vertical"></div>
+
+    <!-- Right Pane: Questions & Answer Inputs -->
+    <section class="pane right-pane" id="rightPane" aria-label="Questions">
+      <div id="questionsContainer"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION BAR & DYNAMIC QUESTION PALETTE
+       ======================================================================== -->
+  <footer class="cdi-footer">
+    <div class="part-tabs" id="partTabsContainer" role="tablist"></div>
+
+    <div class="palette-scroll-wrapper">
+      <div class="question-palette" id="questionPalette" aria-label="Question Navigation Palette"></div>
+    </div>
+
+    <div class="nav-arrows">
+      <button type="button" class="nav-arrow-btn" id="btnPrevQ" title="Previous Question" aria-label="Previous Question">&larr;</button>
+      <button type="button" class="nav-arrow-btn" id="btnNextQ" title="Next Question" aria-label="Next Question">&rarr;</button>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CONFIRMATION MODAL (UNANSWERED QUESTIONS)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Submit Test?</h3>
+        <button type="button" class="modal-close-x" id="btnCloseConfirmX" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalMessage">Are you sure you want to submit your answers now?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-modal-secondary" id="btnCancelSubmit">Return to Test</button>
+        <button type="button" class="btn-modal btn-modal-success" id="btnConfirmSubmit">Submit Answers</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SCORE RESULTS MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="scoreModal" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="scoreModalTitle">Test Completed — Performance Summary</h3>
+        <button type="button" class="modal-close-x" id="btnCloseScoreX" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="scoreModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-modal-secondary" id="btnRestartModal">Restart / Try Again</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="btnEnterReview">Review Answers &amp; Evidence</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       RESTART CONFIRMATION MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="restartModal" role="dialog" aria-modal="true" aria-labelledby="restartModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="restartModalTitle">Restart Test?</h3>
+        <button type="button" class="modal-close-x" id="btnCloseRestartX" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>This will clear all your answers, flags, highlights, and reset the timer back to the beginning. Do you wish to continue?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-modal-secondary" id="btnCancelRestart">Cancel</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="btnConfirmRestart">Yes, Restart Test</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * HARD-CODED TEST DATA (`TEST_DATA`)
+     * Contains complete passage text, question groups, options, official answers,
+     * verbatim passage evidence quotes, and concise explanations.
+     */
+    const TEST_DATA = {
+      title: "IELTS Academic Reading Practice Test — The Rain Makers",
+      secondsPerPassage: 1200, // 20 minutes per passage (dynamically scaled)
+      passages: [
+        {
+          part: 1,
+          label: "Part 1",
+          title: "The Rain Makers",
+          subtitle: "Science and technology work with nature to bring rain when and where it is needed",
+          questionRange: "Questions 1–14",
+          paragraphs: [
+            {
+              id: "A",
+              heading: "Paragraph A",
+              text: "Wheat farmer Gang Liu is a worried man. The annual rains have not arrived, and there is a danger that unless there is substantial rainfall soon, his annual wheat crop will fail. As he looks anxiously at the clouds which promise rain but are failing to deliver it, there is a sudden loud roar, and from fields for miles around, hundreds of small rockets are fired into the clouds. Within twenty minutes, the farms around the eastern Chinese city of Luohe are experiencing their first rain for many weeks. Gang Liu's valuable wheat has been saved, thanks to a technique known as 'cloud seeding,' in which the chemical silver iodide (AgI) is introduced into clouds. This causes the tiny drops of moisture in the clouds to turn to ice. These tiny ice particles join until they become heavy enough to fall from the sky, turning into rain as they melt."
+            },
+            {
+              id: "B",
+              heading: "Paragraph B",
+              text: "But did cloud seeding really cause the rain in Luohe to fall, or was it just a coincidence? Experts often question whether cloud seeding actually works. It is hard to tell how effective cloud seeding actually is, they say, as it might have rained anyway, without human intervention. But this has not stopped many governments and organisations from trying. There are currently 150 weather-modifying projects taking place in more than 40 countries. Not all of them are aimed at creating rain. The Eastlund Scientific Enterprises Corporation in the USA, for example, is experimenting with firing microwaves into clouds to prevent the tornadoes which cause enormous damage to the country every year. In Russia, experiments have been carried out to make sure the sun shines during important national events."
+            },
+            {
+              id: "C",
+              heading: "Paragraph C",
+              text: "However, it is rainmaking that dominates the research programmes. In many of these, researchers are using trials in which some clouds are 'seeded' while others are not, and both groups are monitored. Arlen Huggins of the Desert Research Institute is leading a research project in Australia. Weather-monitoring technology is so good nowadays, he says, that we can measure clouds much more effectively, even from the inside. As a result, we now know much more about the effect humans can have on the weather. What Huggins' team has discovered so far is promising. They believe that cloud seeding does work, although there are still two years of the six-year project left to go."
+            },
+            {
+              id: "D",
+              heading: "Paragraph D",
+              text: "In China, where the majority of cloud-seeding operations take place, weather-modification authorities use army rockets to fire silver-iodide particles into the clouds. 39,000 staff working for the China Meteorological Administration (CMA) are equipped with 7,113 army cannons which, in 2006, were used to fire a million silver-iodide rockets into the atmosphere. This costs over $100 million a year, although the CMA claims the results are worth the expense. Between 1999 and 2006, they say, cloud seeding produced 250 billion metric tonnes of rain and prevented thousands of farmers from losing their crops."
+            },
+            {
+              id: "E",
+              heading: "Paragraph E",
+              text: "\"We want to understand what makes clouds rain,\" says Philip Brown of the UK Meteorological office, explaining why so much time, effort and money are being invested. \"But there is a more powerful economic reason. A lot of countries around the world are at risk from drought, and governments will try anything to make sure that doesn't happen, even if the scientific evidence is weak. The potential economic value is greater than the scientific value. Making it rain might allow you to keep agriculture going where, without human intervention, it might fail.\""
+            },
+            {
+              id: "F",
+              heading: "Paragraph F",
+              text: "Some people are concerned, however, that altering the weather can have negative consequences. Leonard Barrie, director of the research department at the World Meteorological Organisation in Geneva, explains why. \"All areas of weather modification are still very controversial. Some people think that diverting water for irrigation benefits some people, but is a disadvantage to others. Someone in one area will get more water, but as a result, someone somewhere else could get less.\" His fears may be justified. Recently, the town of Zhoukou in China's Henan province accused neighbouring town Pingdingshang of 'stealing' rain from clouds that were due to pass over its own farms, prompting what may be the world's very first documented incident of 'rain rage'."
+            }
+          ]
+        }
+      ],
+      questionGroups: [
+        {
+          id: "group-1",
+          part: 1,
+          title: "Questions 1–6",
+          instructions: "The reading passage has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+          headingsList: [
+            { value: "i", label: "Making peaceful use of a military weapon" },
+            { value: "ii", label: "How modifying the weather has changed the world" },
+            { value: "iii", label: "What is prompting this research?" },
+            { value: "iv", label: "A period of drought comes to an end" },
+            { value: "v", label: "An old solution to a new problem" },
+            { value: "vi", label: "Winners and losers" },
+            { value: "vii", label: "Tests provide encouraging results" },
+            { value: "viii", label: "A waste of money" },
+            { value: "ix", label: "Global attempts to change the weather" }
+          ],
+          questionIds: [1, 2, 3, 4, 5, 6]
+        },
+        {
+          id: "group-2",
+          part: 1,
+          title: "Questions 7–12",
+          instructions: "Complete the sentences below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer.",
+          questionIds: [7, 8, 9, 10, 11, 12]
+        },
+        {
+          id: "group-3",
+          part: 1,
+          title: "Questions 13–14",
+          instructions: "Choose TWO letters, A–E. Which TWO of these sentences are true about cloud seeding, according to the passage?",
+          questionIds: [13, 14]
+        }
+      ],
+      questions: [
+        {
+          id: 1,
+          part: 1,
+          type: "matching",
+          prompt: "Paragraph A",
+          options: [
+            { value: "i", label: "i. Making peaceful use of a military weapon" },
+            { value: "ii", label: "ii. How modifying the weather has changed the world" },
+            { value: "iii", label: "iii. What is prompting this research?" },
+            { value: "iv", label: "iv. A period of drought comes to an end" },
+            { value: "v", label: "v. An old solution to a new problem" },
+            { value: "vi", label: "vi. Winners and losers" },
+            { value: "vii", label: "vii. Tests provide encouraging results" },
+            { value: "viii", label: "viii. A waste of money" },
+            { value: "ix", label: "ix. Global attempts to change the weather" }
+          ],
+          answer: "iv",
+          answerDisplay: "iv. A period of drought comes to an end",
+          evidence: "Within twenty minutes, the farms around the eastern Chinese city of Luohe are experiencing their first rain for many weeks.",
+          explanation: "Paragraph A describes how cloud seeding ended a weeks-long dry spell in Luohe, saving Gang Liu's wheat crop."
+        },
+        {
+          id: 2,
+          part: 1,
+          type: "matching",
+          prompt: "Paragraph B",
+          options: [
+            { value: "i", label: "i. Making peaceful use of a military weapon" },
+            { value: "ii", label: "ii. How modifying the weather has changed the world" },
+            { value: "iii", label: "iii. What is prompting this research?" },
+            { value: "iv", label: "iv. A period of drought comes to an end" },
+            { value: "v", label: "v. An old solution to a new problem" },
+            { value: "vi", label: "vi. Winners and losers" },
+            { value: "vii", label: "vii. Tests provide encouraging results" },
+            { value: "viii", label: "viii. A waste of money" },
+            { value: "ix", label: "ix. Global attempts to change the weather" }
+          ],
+          answer: "ix",
+          answerDisplay: "ix. Global attempts to change the weather",
+          evidence: "There are currently 150 weather-modifying projects taking place in more than 40 countries.",
+          explanation: "Paragraph B highlights weather-modification efforts around the world, including projects in over 40 countries such as the USA and Russia."
+        },
+        {
+          id: 3,
+          part: 1,
+          type: "matching",
+          prompt: "Paragraph C",
+          options: [
+            { value: "i", label: "i. Making peaceful use of a military weapon" },
+            { value: "ii", label: "ii. How modifying the weather has changed the world" },
+            { value: "iii", label: "iii. What is prompting this research?" },
+            { value: "iv", label: "iv. A period of drought comes to an end" },
+            { value: "v", label: "v. An old solution to a new problem" },
+            { value: "vi", label: "vi. Winners and losers" },
+            { value: "vii", label: "vii. Tests provide encouraging results" },
+            { value: "viii", label: "viii. A waste of money" },
+            { value: "ix", label: "ix. Global attempts to change the weather" }
+          ],
+          answer: "vii",
+          answerDisplay: "vii. Tests provide encouraging results",
+          evidence: "What Huggins' team has discovered so far is promising.",
+          explanation: "Trials comparing seeded and unseeded clouds in Australia have yielded promising initial findings."
+        },
+        {
+          id: 4,
+          part: 1,
+          type: "matching",
+          prompt: "Paragraph D",
+          options: [
+            { value: "i", label: "i. Making peaceful use of a military weapon" },
+            { value: "ii", label: "ii. How modifying the weather has changed the world" },
+            { value: "iii", label: "iii. What is prompting this research?" },
+            { value: "iv", label: "iv. A period of drought comes to an end" },
+            { value: "v", label: "v. An old solution to a new problem" },
+            { value: "vi", label: "vi. Winners and losers" },
+            { value: "vii", label: "vii. Tests provide encouraging results" },
+            { value: "viii", label: "viii. A waste of money" },
+            { value: "ix", label: "ix. Global attempts to change the weather" }
+          ],
+          answer: "i",
+          answerDisplay: "i. Making peaceful use of a military weapon",
+          evidence: "39,000 staff working for the China Meteorological Administration (CMA) are equipped with 7,113 army cannons which, in 2006, were used to fire a million silver-iodide rockets into the atmosphere.",
+          explanation: "The CMA repurposes military army cannons and rockets to produce rain and protect crops."
+        },
+        {
+          id: 5,
+          part: 1,
+          type: "matching",
+          prompt: "Paragraph E",
+          options: [
+            { value: "i", label: "i. Making peaceful use of a military weapon" },
+            { value: "ii", label: "ii. How modifying the weather has changed the world" },
+            { value: "iii", label: "iii. What is prompting this research?" },
+            { value: "iv", label: "iv. A period of drought comes to an end" },
+            { value: "v", label: "v. An old solution to a new problem" },
+            { value: "vi", label: "vi. Winners and losers" },
+            { value: "vii", label: "vii. Tests provide encouraging results" },
+            { value: "viii", label: "viii. A waste of money" },
+            { value: "ix", label: "ix. Global attempts to change the weather" }
+          ],
+          answer: "iii",
+          answerDisplay: "iii. What is prompting this research?",
+          evidence: "But there is a more powerful economic reason. A lot of countries around the world are at risk from drought, and governments will try anything to make sure that doesn't happen, even if the scientific evidence is weak.",
+          explanation: "Paragraph E explains the scientific curiosity and powerful economic incentives driving investment in rainmaking."
+        },
+        {
+          id: 6,
+          part: 1,
+          type: "matching",
+          prompt: "Paragraph F",
+          options: [
+            { value: "i", label: "i. Making peaceful use of a military weapon" },
+            { value: "ii", label: "ii. How modifying the weather has changed the world" },
+            { value: "iii", label: "iii. What is prompting this research?" },
+            { value: "iv", label: "iv. A period of drought comes to an end" },
+            { value: "v", label: "v. An old solution to a new problem" },
+            { value: "vi", label: "vi. Winners and losers" },
+            { value: "vii", label: "vii. Tests provide encouraging results" },
+            { value: "viii", label: "viii. A waste of money" },
+            { value: "ix", label: "ix. Global attempts to change the weather" }
+          ],
+          answer: "vi",
+          answerDisplay: "vi. Winners and losers",
+          evidence: "Some people think that diverting water for irrigation benefits some people, but is a disadvantage to others. Someone in one area will get more water, but as a result, someone somewhere else could get less.",
+          explanation: "Paragraph F discusses how cloud seeding benefits one community while potentially depriving neighbouring areas of rainfall."
+        },
+        {
+          id: 7,
+          part: 1,
+          type: "fill",
+          promptBefore: "Experts are unsure if cloud seeding is",
+          promptAfter: "or not.",
+          prompt: "Experts are unsure if cloud seeding is ________ or not.",
+          answer: ["effective"],
+          answerDisplay: "effective",
+          evidence: "It is hard to tell how effective cloud seeding actually is, they say, as it might have rained anyway, without human intervention.",
+          explanation: "Experts question how effective cloud seeding really is because rain might have fallen naturally without human help."
+        },
+        {
+          id: 8,
+          part: 1,
+          type: "fill",
+          promptBefore: "At the moment, there are over",
+          promptAfter: "projects being carried out to modify the weather.",
+          prompt: "At the moment, there are over ________ projects being carried out to modify the weather.",
+          answer: ["40 countries", "150"],
+          answerDisplay: "40 countries",
+          evidence: "There are currently 150 weather-modifying projects taking place in more than 40 countries.",
+          explanation: "The official answer key lists '40 countries' taken directly from 'in more than 40 countries' in Paragraph B."
+        },
+        {
+          id: 9,
+          part: 1,
+          type: "fill",
+          promptBefore: "Thanks to modern",
+          promptAfter: ", it is now possible to get better results when clouds are monitored.",
+          prompt: "Thanks to modern ________, it is now possible to get better results when clouds are monitored.",
+          answer: ["technology", "weather-monitoring technology"],
+          answerDisplay: "technology",
+          evidence: "Weather-monitoring technology is so good nowadays, he says, that we can measure clouds much more effectively, even from the inside.",
+          explanation: "Modern weather-monitoring technology allows scientists to measure clouds far more effectively."
+        },
+        {
+          id: 10,
+          part: 1,
+          type: "fill",
+          promptBefore: "The Desert Research Institute project will finish in a couple of",
+          promptAfter: ".",
+          prompt: "The Desert Research Institute project will finish in a couple of ________.",
+          answer: ["years"],
+          answerDisplay: "years",
+          evidence: "They believe that cloud seeding does work, although there are still two years of the six-year project left to go.",
+          explanation: "'Two years ... left to go' matches 'a couple of years'."
+        },
+        {
+          id: 11,
+          part: 1,
+          type: "fill",
+          promptBefore: "The CMA gets the equipment they need from the",
+          promptAfter: ".",
+          prompt: "The CMA gets the equipment they need from the ________.",
+          answer: ["army"],
+          answerDisplay: "army",
+          evidence: "39,000 staff working for the China Meteorological Administration (CMA) are equipped with 7,113 army cannons which, in 2006, were used to fire a million silver-iodide rockets into the atmosphere.",
+          explanation: "CMA staff are equipped with cannons and rockets from the army."
+        },
+        {
+          id: 12,
+          part: 1,
+          type: "fill",
+          promptBefore: "A large number of",
+          promptAfter: "benefited from cloud seeding carried out by the CMA.",
+          prompt: "A large number of ________ benefited from cloud seeding carried out by the CMA.",
+          answer: ["farmers"],
+          answerDisplay: "farmers",
+          evidence: "Between 1999 and 2006, they say, cloud seeding produced 250 billion metric tonnes of rain and prevented thousands of farmers from losing their crops.",
+          explanation: "Thousands of farmers were saved from losing their crops due to CMA cloud seeding."
+        },
+        {
+          id: 13,
+          part: 1,
+          type: "mcq_multi",
+          groupPair: [13, 14],
+          prompt: "Which TWO of these sentences are true about cloud seeding, according to the passage? (Selection 1 of 2)",
+          options: [
+            { value: "A", label: "China carries out more cloud seeding than anywhere else." },
+            { value: "B", label: "Cloud seeding is too expensive for most countries." },
+            { value: "C", label: "Cloud seeding is mostly done for scientific rather than economic reasons." },
+            { value: "D", label: "Cloud seeding helps turn dry areas of land into agricultural areas." },
+            { value: "E", label: "Cloud seeding may affect the distribution of rainfall." }
+          ],
+          validSet: ["A", "E"],
+          answerDisplay: "A or E (in either order with Q14)",
+          evidence: "In China, where the majority of cloud-seeding operations take place, weather-modification authorities use army rockets to fire silver-iodide particles into the clouds.",
+          explanation: "Paragraph D states that 'the majority of cloud-seeding operations take place' in China, confirming Statement A (while B, C, and D contradict or go beyond the passage)."
+        },
+        {
+          id: 14,
+          part: 1,
+          type: "mcq_multi",
+          groupPair: [13, 14],
+          prompt: "Which TWO of these sentences are true about cloud seeding, according to the passage? (Selection 2 of 2)",
+          options: [
+            { value: "A", label: "China carries out more cloud seeding than anywhere else." },
+            { value: "B", label: "Cloud seeding is too expensive for most countries." },
+            { value: "C", label: "Cloud seeding is mostly done for scientific rather than economic reasons." },
+            { value: "D", label: "Cloud seeding helps turn dry areas of land into agricultural areas." },
+            { value: "E", label: "Cloud seeding may affect the distribution of rainfall." }
+          ],
+          validSet: ["A", "E"],
+          answerDisplay: "E or A (in either order with Q13)",
+          evidence: "Someone in one area will get more water, but as a result, someone somewhere else could get less.",
+          explanation: "Paragraph F explains that diverting water to give one region more rain can leave another region with less rain, confirming Statement E."
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       APPLICATION STATE
+       ========================================================================== */
+    const state = {
+      currentPart: 1,
+      currentQuestionId: 1,
+      answers: {}, // { [questionId]: string }
+      multiSelections: [], // holds up to 2 selected letters for paired Q13-14
+      flagged: new Set(),
+      highlightsByPart: {}, // { [part]: { passageHTML: string, questionsHTML: string } }
+      isSubmitted: false,
+      gradingResults: null,
+      largeText: false,
+      totalSeconds: TEST_DATA.passages.length * (TEST_DATA.secondsPerPassage || 1200),
+      remainingSeconds: TEST_DATA.passages.length * (TEST_DATA.secondsPerPassage || 1200),
+      timerPaused: false,
+      timerInterval: null
+    };
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const dom = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      timerText: document.getElementById("timerText"),
+      btnToggleTimer: document.getElementById("btnToggleTimer"),
+      btnResetTimer: document.getElementById("btnResetTimer"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+      btnRestartTop: document.getElementById("btnRestartTop"),
+      reviewBanner: document.getElementById("reviewBanner"),
+      reviewStatsContainer: document.getElementById("reviewStatsContainer"),
+      btnViewScoreModal: document.getElementById("btnViewScoreModal"),
+      btnRestartBanner: document.getElementById("btnRestartBanner"),
+      workspace: document.getElementById("workspace"),
+      leftPane: document.getElementById("leftPane"),
+      rightPane: document.getElementById("rightPane"),
+      paneResizer: document.getElementById("paneResizer"),
+      passageMetaTag: document.getElementById("passageMetaTag"),
+      passageContainer: document.getElementById("passageContainer"),
+      questionsContainer: document.getElementById("questionsContainer"),
+      partTabsContainer: document.getElementById("partTabsContainer"),
+      questionPalette: document.getElementById("questionPalette"),
+      btnPrevQ: document.getElementById("btnPrevQ"),
+      btnNextQ: document.getElementById("btnNextQ"),
+      confirmModal: document.getElementById("confirmModal"),
+      confirmModalMessage: document.getElementById("confirmModalMessage"),
+      btnCloseConfirmX: document.getElementById("btnCloseConfirmX"),
+      btnCancelSubmit: document.getElementById("btnCancelSubmit"),
+      btnConfirmSubmit: document.getElementById("btnConfirmSubmit"),
+      scoreModal: document.getElementById("scoreModal"),
+      scoreModalBody: document.getElementById("scoreModalBody"),
+      btnCloseScoreX: document.getElementById("btnCloseScoreX"),
+      btnRestartModal: document.getElementById("btnRestartModal"),
+      btnEnterReview: document.getElementById("btnEnterReview"),
+      restartModal: document.getElementById("restartModal"),
+      btnCloseRestartX: document.getElementById("btnCloseRestartX"),
+      btnCancelRestart: document.getElementById("btnCancelRestart"),
+      btnConfirmRestart: document.getElementById("btnConfirmRestart"),
+      toastMsg: document.getElementById("toastMsg")
+    };
+
+    /* ==========================================================================
+       UTILITY FUNCTIONS
+       ========================================================================== */
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      dom.toastMsg.textContent = message;
+      dom.toastMsg.classList.add("show");
+      clearTimeout(dom.toastMsg._timeout);
+      dom.toastMsg._timeout = setTimeout(() => {
+        dom.toastMsg.classList.remove("show");
+      }, 2400);
+    }
+
+    function formatTime(secs) {
+      const m = Math.floor(Math.max(0, secs) / 60);
+      const s = Math.max(0, secs) % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function normalizeAnswer(val) {
+      return String(val || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function isQuestionAnswered(qId) {
+      const val = state.answers[qId];
+      return val !== undefined && String(val).trim() !== "";
+    }
+
+    /* ==========================================================================
+       TIMER MANAGEMENT
+       ========================================================================== */
+    function updateTimerUI() {
+      dom.timerText.textContent = formatTime(state.remainingSeconds);
+
+      if (state.remainingSeconds <= 300 && !state.isSubmitted) {
+        dom.timerDisplay.classList.add("warning");
+      } else {
+        dom.timerDisplay.classList.remove("warning");
+      }
+
+      if (state.timerPaused && !state.isSubmitted) {
+        dom.timerDisplay.classList.add("paused");
+        dom.btnToggleTimer.textContent = "Resume";
+      } else {
+        dom.timerDisplay.classList.remove("paused");
+        dom.btnToggleTimer.textContent = "Pause";
+      }
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused || state.isSubmitted) return;
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+          if (state.remainingSeconds === 0) {
+            clearInterval(state.timerInterval);
+            showToast("Time is up! Submitting your test automatically...");
+            gradeAndSubmitTest();
+          }
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (state.isSubmitted) return;
+      state.timerPaused = !state.timerPaused;
+      updateTimerUI();
+      showToast(state.timerPaused ? "Timer paused" : "Timer resumed");
+    }
+
+    function resetTimer() {
+      if (state.isSubmitted) return;
+      state.remainingSeconds = state.totalSeconds;
+      state.timerPaused = false;
+      updateTimerUI();
+      showToast("Timer reset to " + formatTime(state.totalSeconds));
+    }
+
+    /* ==========================================================================
+       HIGHLIGHT PERSISTENCE & MULTI-NODE RANGE HIGHLIGHTING ENGINE
+       ========================================================================== */
+    function saveCurrentPartHighlights() {
+      state.highlightsByPart[state.currentPart] = {
+        passageHTML: dom.passageContainer.innerHTML,
+        questionsHTML: dom.questionsContainer.innerHTML
+      };
+    }
+
+    function restoreInputValuesIntoDOM() {
+      const partQuestions = TEST_DATA.questions.filter(q => q.part === state.currentPart);
+      partQuestions.forEach(q => {
+        if (q.type === "matching") {
+          const sel = document.getElementById(`input-q-${q.id}`);
+          if (sel) {
+            sel.value = state.answers[q.id] || "";
+            sel.disabled = state.isSubmitted;
+          }
+        } else if (q.type === "fill") {
+          const inp = document.getElementById(`input-q-${q.id}`);
+          if (inp) {
+            inp.value = state.answers[q.id] || "";
+            inp.disabled = state.isSubmitted;
+          }
+        }
+      });
+
+      // Sync multi-select checkboxes
+      const checkboxes = dom.questionsContainer.querySelectorAll(".multi-option-checkbox");
+      checkboxes.forEach(cb => {
+        const letter = cb.dataset.letter;
+        const checked = state.multiSelections.includes(letter);
+        cb.checked = checked;
+        cb.disabled = state.isSubmitted;
+        const card = cb.closest(".multi-option-card");
+        if (card) {
+          card.classList.toggle("selected", checked);
+          card.classList.toggle("disabled", state.isSubmitted);
+        }
+      });
+    }
+
+    function isInteractiveTarget(node) {
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return true;
+      return Boolean(
+        el.closest("input, select, textarea, button, label[data-interactive='true'], .multi-option-card, .locate-btn, .flag-btn")
+      );
+    }
+
+    function handlePaneSelection(paneContainer) {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+      const range = selection.getRangeAt(0);
+      if (!range.toString().trim()) {
+        selection.removeAllRanges();
+        return;
+      }
+
+      // Ensure selection lies completely inside this pane and not inside form controls
+      if (
+        !paneContainer.contains(range.commonAncestorContainer) ||
+        isInteractiveTarget(range.startContainer) ||
+        isInteractiveTarget(range.endContainer)
+      ) {
+        selection.removeAllRanges();
+        return;
+      }
+
+      wrapRangeInHighlight(range, paneContainer);
+      selection.removeAllRanges();
+      saveCurrentPartHighlights();
+    }
+
+    function wrapRangeInHighlight(range, rootContainer) {
+      // Collect all text nodes intersecting the selection range
+      const textNodes = [];
+      const walker = document.createTreeWalker(
+        rootContainer,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (isInteractiveTarget(node)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (range.intersectsNode(node)) {
+              return NodeFilter.FILTER_ACCEPT;
+            }
+            return NodeFilter.FILTER_REJECT;
+          }
+        }
+      );
+
+      let currentNode;
+      while ((currentNode = walker.nextNode())) {
+        textNodes.push(currentNode);
+      }
+
+      if (textNodes.length === 0) return;
+
+      textNodes.forEach((textNode, idx) => {
+        let startOffset = 0;
+        let endOffset = textNode.nodeValue.length;
+
+        if (textNode === range.startContainer) {
+          startOffset = range.startOffset;
+        }
+        if (textNode === range.endContainer) {
+          endOffset = range.endOffset;
+        }
+
+        if (startOffset >= endOffset) return;
+
+        // Split text node cleanly to isolate the exact selected substring
+        const targetNode = startOffset > 0 ? textNode.splitText(startOffset) : textNode;
+        const lengthToWrap = endOffset - startOffset;
+        if (lengthToWrap < targetNode.nodeValue.length) {
+          targetNode.splitText(lengthToWrap);
+        }
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        targetNode.parentNode.insertBefore(mark, targetNode);
+        mark.appendChild(targetNode);
+      });
+    }
+
+    function removeHighlightMark(markEl) {
+      const parent = markEl.parentNode;
+      if (!parent) return;
+      while (markEl.firstChild) {
+        parent.insertBefore(markEl.firstChild, markEl);
+      }
+      parent.removeChild(markEl);
+      parent.normalize();
+      saveCurrentPartHighlights();
+    }
+
+    function clearAllHighlights() {
+      document.querySelectorAll("mark.user-highlight").forEach(mark => {
+        const parent = mark.parentNode;
+        if (parent) {
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+        }
+      });
+      state.highlightsByPart = {};
+      saveCurrentPartHighlights();
+      showToast("All highlights cleared");
+    }
+
+    /* ==========================================================================
+       EVIDENCE SPOTLIGHTING IN PASSAGE ("LOCATE IN PASSAGE")
+       ========================================================================== */
+    function clearEvidenceSpotlights() {
+      dom.passageContainer.querySelectorAll("mark.evidence-spotlight").forEach(mark => {
+        const parent = mark.parentNode;
+        if (parent) {
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+        }
+      });
+    }
+
+    function locateEvidenceInPassage(questionId) {
+      const question = TEST_DATA.questions.find(q => q.id === questionId);
+      if (!question || !question.evidence) return;
+
+      // Switch to the question's passage part if needed
+      if (state.currentPart !== question.part) {
+        switchPart(question.part);
+      }
+
+      clearEvidenceSpotlights();
+
+      const targetQuote = question.evidence.trim();
+      const paragraphs = dom.passageContainer.querySelectorAll(".passage-paragraph-text");
+      let foundMark = null;
+
+      for (const pEl of paragraphs) {
+        // Build a map of flat text characters -> text nodes so we can highlight across existing <mark> tags
+        const textNodes = [];
+        const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT, null);
+        let n;
+        while ((n = walker.nextNode())) {
+          textNodes.push(n);
+        }
+
+        let fullText = "";
+        const nodeRanges = [];
+        textNodes.forEach(tn => {
+          const start = fullText.length;
+          fullText += tn.nodeValue;
+          nodeRanges.push({ node: tn, start, end: fullText.length });
+        });
+
+        const matchIndex = fullText.indexOf(targetQuote);
+        if (matchIndex !== -1) {
+          const matchEnd = matchIndex + targetQuote.length;
+
+          // Wrap matching segments in reverse order so offsets remain valid
+          for (let i = nodeRanges.length - 1; i >= 0; i--) {
+            const nr = nodeRanges[i];
+            if (nr.end <= matchIndex || nr.start >= matchEnd) continue;
+
+            const localStart = Math.max(0, matchIndex - nr.start);
+            const localEnd = Math.min(nr.node.nodeValue.length, matchEnd - nr.start);
+
+            const targetNode = localStart > 0 ? nr.node.splitText(localStart) : nr.node;
+            const len = localEnd - localStart;
+            if (len < targetNode.nodeValue.length) {
+              targetNode.splitText(len);
+            }
+
+            const spotlight = document.createElement("mark");
+            spotlight.className = "evidence-spotlight";
+            targetNode.parentNode.insertBefore(spotlight, targetNode);
+            spotlight.appendChild(targetNode);
+            foundMark = spotlight;
+          }
+          break;
+        }
+      }
+
+      if (foundMark) {
+        foundMark.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`Located evidence for Question ${questionId}`);
+      } else {
+        showToast("Evidence paragraph highlighted");
+      }
+    }
+
+    /* ==========================================================================
+       RENDERING PASSAGE & QUESTIONS
+       ========================================================================== */
+    function renderPassage(partNumber) {
+      const passage = TEST_DATA.passages.find(p => p.part === partNumber);
+      if (!passage) return;
+
+      dom.passageMetaTag.textContent = `Reading Passage ${passage.part} (${passage.questionRange})`;
+
+      // Restore cached HTML with user highlights if present
+      if (state.highlightsByPart[partNumber] && state.highlightsByPart[partNumber].passageHTML) {
+        dom.passageContainer.innerHTML = state.highlightsByPart[partNumber].passageHTML;
+        return;
+      }
+
+      const paragraphsHTML = passage.paragraphs
+        .map(
+          para => `
+          <div class="passage-paragraph" data-para-id="${escapeHTML(para.id)}">
+            <span class="para-label">${escapeHTML(para.heading)}</span>
+            <p class="passage-paragraph-text">${escapeHTML(para.text)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      dom.passageContainer.innerHTML = `
+        <h2 class="passage-title">${escapeHTML(passage.title)}</h2>
+        ${passage.subtitle ? `<p class="passage-subtitle">${escapeHTML(passage.subtitle)}</p>` : ""}
+        <div class="passage-body">${paragraphsHTML}</div>
+      `;
+    }
+
+    function renderQuestions(partNumber) {
+      // Restore cached HTML if present (for user highlights) and re-bind values
+      if (state.highlightsByPart[partNumber] && state.highlightsByPart[partNumber].questionsHTML) {
+        dom.questionsContainer.innerHTML = state.highlightsByPart[partNumber].questionsHTML;
+        restoreInputValuesIntoDOM();
+        if (state.isSubmitted) {
+          applyReviewStateToDOM();
+        }
+        return;
+      }
+
+      const groups = TEST_DATA.questionGroups.filter(g => g.part === partNumber);
+      let html = "";
+
+      groups.forEach(group => {
+        html += `<section class="question-group" id="${escapeHTML(group.id)}">`;
+        html += `
+          <div class="group-header">
+            <h2 class="group-title">${escapeHTML(group.title)}</h2>
+            <p class="group-instructions">${escapeHTML(group.instructions)}</p>
+          </div>
+        `;
+
+        // Render List of Headings reference box if present
+        if (group.headingsList && group.headingsList.length > 0) {
+          html += `
+            <div class="headings-box">
+              <div class="headings-box-title">List of Headings</div>
+              <ul class="headings-list">
+                ${group.headingsList
+                  .map(
+                    h => `
+                  <li>
+                    <span class="heading-numeral">${escapeHTML(h.value)}.</span>
+                    <span>${escapeHTML(h.label)}</span>
+                  </li>
+                `
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          `;
+        }
+
+        // Handle Paired Multi-Select Group (e.g., Questions 13–14)
+        const groupQuestions = group.questionIds.map(id => TEST_DATA.questions.find(q => q.id === id));
+        const isMultiGroup = groupQuestions.length > 0 && groupQuestions[0].type === "mcq_multi";
+
+        if (isMultiGroup) {
+          const primaryQ = groupQuestions[0];
+          const qIds = groupQuestions.map(q => q.id);
+
+          html += `
+            <div class="question-card" id="q-card-${qIds[0]}" data-q-ids="${qIds.join(",")}">
+              <div class="q-top-row">
+                <div class="q-main-content">
+                  <span class="q-number-badge">${qIds[0]}&ndash;${qIds[qIds.length - 1]}</span>
+                  <span class="q-prompt-text">Choose <strong>TWO</strong> letters, <strong>A–E</strong>.</span>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  ${qIds
+                    .map(
+                      id => `
+                    <button type="button" class="flag-btn ${state.flagged.has(id) ? "flagged" : ""}" data-flag-q="${id}" title="Flag Question ${id}">
+                      &#9733; Q${id}
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+
+              <div class="multi-select-container" data-multi-group="${qIds.join(",")}">
+                ${primaryQ.options
+                  .map(opt => {
+                    const isChecked = state.multiSelections.includes(opt.value);
+                    return `
+                      <label class="multi-option-card ${isChecked ? "selected" : ""}" data-interactive="true">
+                        <input
+                          type="checkbox"
+                          class="multi-option-checkbox"
+                          data-letter="${escapeHTML(opt.value)}"
+                          ${isChecked ? "checked" : ""}
+                        />
+                        <span class="multi-option-letter">${escapeHTML(opt.value)}.</span>
+                        <span class="multi-option-text">${escapeHTML(opt.label)}</span>
+                      </label>
+                    `;
+                  })
+                  .join("")}
+              </div>
+
+              <div class="multi-selection-hint">
+                <span id="multiStatusText">Selected: ${state.multiSelections.length} of 2</span>
+                <span>Maps to Question ${qIds[0]} and Question ${qIds[1]}</span>
+              </div>
+
+              <!-- Individual Review Containers for Q13 and Q14 -->
+              <div id="review-slot-${qIds[0]}"></div>
+              <div id="review-slot-${qIds[1]}" style="margin-top:8px;"></div>
+            </div>
+          `;
+        } else {
+          // Standard Single-Question Cards (Matching Headings & Sentence Completion)
+          groupQuestions.forEach(q => {
+            const isFlagged = state.flagged.has(q.id);
+            html += `<div class="question-card" id="q-card-${q.id}">`;
+
+            if (q.type === "matching") {
+              const currentVal = state.answers[q.id] || "";
+              html += `
+                <div class="q-top-row">
+                  <div class="q-main-content">
+                    <span class="q-number-badge">${q.id}</span>
+                    <span class="q-prompt-text"><strong>${escapeHTML(q.prompt)}</strong></span>
+                  </div>
+                  <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-q="${q.id}" title="Flag Question ${q.id}">
+                    &#9733; Flag
+                  </button>
+                </div>
+                <div class="q-control-row">
+                  <select id="input-q-${q.id}" class="cdi-select" data-q-id="${q.id}" aria-label="Heading for ${escapeHTML(q.prompt)}">
+                    <option value="">-- Select Heading --</option>
+                    ${q.options
+                      .map(
+                        opt => `
+                      <option value="${escapeHTML(opt.value)}" ${currentVal === opt.value ? "selected" : ""}>
+                        ${escapeHTML(opt.label)}
+                      </option>
+                    `
+                      )
+                      .join("")}
+                  </select>
+                </div>
+              `;
+            } else if (q.type === "fill") {
+              const currentVal = state.answers[q.id] || "";
+              html += `
+                <div class="q-top-row">
+                  <div class="q-main-content">
+                    <span class="q-number-badge">${q.id}</span>
+                    <span class="q-prompt-text">
+                      ${escapeHTML(q.promptBefore)}
+                      <input
+                        type="text"
+                        id="input-q-${q.id}"
+                        class="cdi-inline-input"
+                        data-q-id="${q.id}"
+                        value="${escapeHTML(currentVal)}"
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Answer for Question ${q.id}"
+                        placeholder="Type answer..."
+                      />
+                      ${escapeHTML(q.promptAfter)}
+                    </span>
+                  </div>
+                  <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-q="${q.id}" title="Flag Question ${q.id}">
+                    &#9733; Flag
+                  </button>
+                </div>
+              `;
+            }
+
+            html += `<div id="review-slot-${q.id}"></div>`;
+            html += `</div>`;
+          });
+        }
+
+        html += `</section>`;
+      });
+
+      dom.questionsContainer.innerHTML = html;
+
+      if (state.isSubmitted) {
+        applyReviewStateToDOM();
+      }
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION: PART TABS & DYNAMIC QUESTION PALETTE
+       ========================================================================== */
+    function renderBottomNavigation() {
+      // Render Part Tabs dynamically based on TEST_DATA.passages
+      dom.partTabsContainer.innerHTML = TEST_DATA.passages
+        .map(
+          p => `
+          <button
+            type="button"
+            class="part-tab ${p.part === state.currentPart ? "active" : ""}"
+            data-part="${p.part}"
+            role="tab"
+            aria-selected="${p.part === state.currentPart}"
+          >
+            ${escapeHTML(p.label)}: ${escapeHTML(p.questionRange)}
+          </button>
+        `
+        )
+        .join("");
+
+      // Render Question Palette dynamically for all questions
+      dom.questionPalette.innerHTML = TEST_DATA.questions
+        .map(q => {
+          const classes = ["palette-btn"];
+          if (q.id === state.currentQuestionId) classes.push("current");
+          if (state.flagged.has(q.id)) classes.push("flagged");
+
+          if (state.isSubmitted && state.gradingResults) {
+            const res = state.gradingResults.perQuestion[q.id];
+            classes.push(res && res.isCorrect ? "graded-correct" : "graded-incorrect");
+          } else if (isQuestionAnswered(q.id)) {
+            classes.push("answered");
+          }
+
+          return `
+            <button
+              type="button"
+              class="${classes.join(" ")}"
+              data-jump-q="${q.id}"
+              title="Question ${q.id}${state.flagged.has(q.id) ? " (Flagged)" : ""}"
+            >
+              ${q.id}
+            </button>
+          `;
+        })
+        .join("");
+
+      // Update Prev/Next button disabled states
+      const idx = TEST_DATA.questions.findIndex(q => q.id === state.currentQuestionId);
+      dom.btnPrevQ.disabled = idx <= 0;
+      dom.btnNextQ.disabled = idx >= TEST_DATA.questions.length - 1;
+    }
+
+    function switchPart(partNumber) {
+      if (state.currentPart === partNumber) return;
+      saveCurrentPartHighlights();
+      state.currentPart = partNumber;
+      renderPassage(partNumber);
+      renderQuestions(partNumber);
+      renderBottomNavigation();
+    }
+
+    function jumpToQuestion(qId) {
+      const question = TEST_DATA.questions.find(q => q.id === qId);
+      if (!question) return;
+
+      state.currentQuestionId = qId;
+      if (state.currentPart !== question.part) {
+        saveCurrentPartHighlights();
+        state.currentPart = question.part;
+        renderPassage(state.currentPart);
+        renderQuestions(state.currentPart);
+      }
+
+      renderBottomNavigation();
+
+      // Scroll right pane smoothly to the target question card
+      const card =
+        document.getElementById(`q-card-${qId}`) ||
+        document.querySelector(`[data-q-ids*="${qId}"]`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        const inputEl = document.getElementById(`input-q-${qId}`);
+        if (inputEl && !state.isSubmitted) {
+          setTimeout(() => inputEl.focus({ preventScroll: true }), 250);
+        }
+      }
+    }
+
+    /* ==========================================================================
+       ANSWER INPUT & FLAG EVENT HANDLERS
+       ========================================================================== */
+    function handleAnswerChange(qId, value) {
+      if (state.isSubmitted) return;
+      state.answers[qId] = value;
+      state.currentQuestionId = qId;
+      saveCurrentPartHighlights();
+      renderBottomNavigation();
+    }
+
+    function handleMultiSelectToggle(checkboxEl) {
+      if (state.isSubmitted) return;
+      const letter = checkboxEl.dataset.letter;
+      const container = checkboxEl.closest("[data-multi-group]");
+      const qIds = container.dataset.multiGroup.split(",").map(Number);
+
+      if (checkboxEl.checked) {
+        if (state.multiSelections.length >= 2) {
+          checkboxEl.checked = false;
+          showToast("You can only choose TWO letters (A–E). Deselect one first.");
+          return;
+        }
+        if (!state.multiSelections.includes(letter)) {
+          state.multiSelections.push(letter);
+        }
+      } else {
+        state.multiSelections = state.multiSelections.filter(item => item !== letter);
+      }
+
+      // Map the selections to Q13 and Q14 individually
+      state.answers[qIds[0]] = state.multiSelections[0] || "";
+      state.answers[qIds[1]] = state.multiSelections[1] || "";
+      state.currentQuestionId = state.multiSelections.length === 2 ? qIds[1] : qIds[0];
+
+      // Update UI styling & status hint
+      container.querySelectorAll(".multi-option-card").forEach(card => {
+        const cb = card.querySelector(".multi-option-checkbox");
+        card.classList.toggle("selected", cb.checked);
+      });
+      const hintEl = document.getElementById("multiStatusText");
+      if (hintEl) {
+        hintEl.textContent = `Selected: ${state.multiSelections.length} of 2${
+          state.multiSelections.length > 0 ? ` (${state.multiSelections.join(", ")})` : ""
+        }`;
+      }
+
+      saveCurrentPartHighlights();
+      renderBottomNavigation();
+    }
+
+    function toggleFlag(qId) {
+      if (state.flagged.has(qId)) {
+        state.flagged.delete(qId);
+      } else {
+        state.flagged.add(qId);
+      }
+
+      document.querySelectorAll(`[data-flag-q="${qId}"]`).forEach(btn => {
+        btn.classList.toggle("flagged", state.flagged.has(qId));
+      });
+
+      saveCurrentPartHighlights();
+      renderBottomNavigation();
+    }
+
+    /* ==========================================================================
+       GRADING, SCORING & EVIDENCE-LINKED REVIEW MODE
+       ========================================================================== */
+    function initiateSubmitFlow() {
+      if (state.isSubmitted) return;
+      const totalQ = TEST_DATA.questions.length;
+      const answeredCount = TEST_DATA.questions.filter(q => isQuestionAnswered(q.id)).length;
+      const unansweredCount = totalQ - answeredCount;
+
+      if (unansweredCount > 0) {
+        dom.confirmModalMessage.innerHTML = `You have answered <strong>${answeredCount} of ${totalQ}</strong> questions. There ${
+          unansweredCount === 1 ? "is" : "are"
+        } still <strong>${unansweredCount} unanswered question${
+          unansweredCount === 1 ? "" : "s"
+        }</strong>.<br><br>Are you sure you want to submit your test now?`;
+        dom.confirmModal.classList.add("open");
+      } else {
+        gradeAndSubmitTest();
+      }
+    }
+
+    function gradeAndSubmitTest() {
+      dom.confirmModal.classList.remove("open");
+      state.isSubmitted = true;
+      state.timerPaused = true;
+      clearInterval(state.timerInterval);
+      updateTimerUI();
+
+      let correctCount = 0;
+      const perQuestion = {};
+      const perPassage = {};
+
+      TEST_DATA.passages.forEach(p => {
+        perPassage[p.part] = {
+          part: p.part,
+          title: p.title,
+          correct: 0,
+          total: 0
+        };
+      });
+
+      // Track paired multi-select credit accurately so A & E in either order earn 2 points
+      const remainingValidMulti = new Set(["A", "E"]);
+
+      TEST_DATA.questions.forEach(q => {
+        const userRaw = state.answers[q.id] || "";
+        let isCorrect = false;
+
+        if (q.type === "matching") {
+          isCorrect = normalizeAnswer(userRaw) === normalizeAnswer(q.answer);
+        } else if (q.type === "fill") {
+          const normUser = normalizeAnswer(userRaw);
+          const accepted = Array.isArray(q.answer) ? q.answer : [q.answer];
+          isCorrect = accepted.some(ans => normalizeAnswer(ans) === normUser);
+        } else if (q.type === "mcq_multi") {
+          const upperUser = String(userRaw).trim().toUpperCase();
+          if (upperUser && remainingValidMulti.has(upperUser)) {
+            isCorrect = true;
+            remainingValidMulti.delete(upperUser);
+          }
+        }
+
+        if (isCorrect) {
+          correctCount++;
+          if (perPassage[q.part]) perPassage[q.part].correct++;
+        }
+        if (perPassage[q.part]) perPassage[q.part].total++;
+
+        perQuestion[q.id] = {
+          id: q.id,
+          userAnswer: userRaw,
+          isCorrect
+        };
+      });
+
+      const totalQuestions = TEST_DATA.questions.length;
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+      const timeTakenSeconds = state.totalSeconds - state.remainingSeconds;
+
+      state.gradingResults = {
+        correctCount,
+        totalQuestions,
+        percentage,
+        timeTakenSeconds,
+        perQuestion,
+        perPassage
+      };
+
+      // Update Header Controls
+      dom.btnSubmitTest.style.display = "none";
+      dom.btnToggleTimer.disabled = true;
+      dom.btnResetTimer.disabled = true;
+      dom.btnRestartTop.style.display = "inline-flex";
+
+      // Show Review Banner
+      dom.reviewStatsContainer.innerHTML = `
+        <span class="stat-pill">Raw Score: <strong>${correctCount} / ${totalQuestions}</strong></span>
+        <span class="stat-pill">Accuracy: <strong>${percentage}%</strong></span>
+        <span class="stat-pill">Time Taken: <strong>${formatTime(timeTakenSeconds)}</strong></span>
+      `;
+      dom.reviewBanner.classList.add("visible");
+      dom.workspace.classList.add("has-banner");
+
+      // Populate Score Modal
+      const breakdownRows = Object.values(perPassage)
+        .map(
+          p => `
+          <tr>
+            <td>Part ${p.part}: ${escapeHTML(p.title)}</td>
+            <td><strong>${p.correct} / ${p.total}</strong></td>
+            <td>${Math.round((p.correct / p.total) * 100)}%</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      dom.scoreModalBody.innerHTML = `
+        <p>Your answers have been graded. Review detailed explanations and locate exact evidence quotes directly in the reading passage.</p>
+        <div class="score-grid">
+          <div class="score-box">
+            <span class="score-box-value">${correctCount} / ${totalQuestions}</span>
+            <span class="score-box-label">Raw Score</span>
+          </div>
+          <div class="score-box">
+            <span class="score-box-value">${percentage}%</span>
+            <span class="score-box-label">Accuracy</span>
+          </div>
+          <div class="score-box">
+            <span class="score-box-value">${formatTime(timeTakenSeconds)}</span>
+            <span class="score-box-label">Time Taken</span>
+          </div>
+        </div>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Passage</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${breakdownRows}
+          </tbody>
+        </table>
+      `;
+
+      // Apply Review Mode UI to current questions and palette
+      applyReviewStateToDOM();
+      renderBottomNavigation();
+      dom.scoreModal.classList.add("open");
+    }
+
+    function applyReviewStateToDOM() {
+      if (!state.isSubmitted || !state.gradingResults) return;
+
+      // Disable all inputs
+      dom.questionsContainer.querySelectorAll("input, select").forEach(el => {
+        el.disabled = true;
+      });
+      dom.questionsContainer.querySelectorAll(".multi-option-card").forEach(card => {
+        card.classList.add("disabled");
+      });
+
+      const partQuestions = TEST_DATA.questions.filter(q => q.part === state.currentPart);
+
+      partQuestions.forEach(q => {
+        const res = state.gradingResults.perQuestion[q.id];
+        const slot = document.getElementById(`review-slot-${q.id}`);
+        const card = document.getElementById(`q-card-${q.id}`);
+
+        if (card && q.type !== "mcq_multi") {
+          card.classList.remove("graded-correct", "graded-incorrect");
+          card.classList.add(res.isCorrect ? "graded-correct" : "graded-incorrect");
+        }
+
+        if (slot) {
+          const userDisplay = res.userAnswer
+            ? escapeHTML(res.userAnswer)
+            : "<em>No answer provided</em>";
+
+          slot.innerHTML = `
+            <div class="review-feedback">
+              <div class="answer-comparison">
+                <span class="status-badge ${res.isCorrect ? "correct" : "incorrect"}">
+                  ${res.isCorrect ? "&#10003; Correct" : "&#10007; Incorrect"}
+                </span>
+                <span class="ans-detail">Q${q.id} Your Answer: <strong>${userDisplay}</strong></span>
+                <span class="ans-detail">| Official Answer: <strong>${escapeHTML(q.answerDisplay)}</strong></span>
+              </div>
+              <div class="evidence-box">
+                <span class="evidence-quote">&ldquo;${escapeHTML(q.evidence)}&rdquo;</span>
+                <p class="explanation-text">${escapeHTML(q.explanation)}</p>
+              </div>
+              <button type="button" class="locate-btn" data-locate-q="${q.id}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                Locate in Passage
+              </button>
+            </div>
+          `;
+        }
+      });
+
+      saveCurrentPartHighlights();
+    }
+
+    /* ==========================================================================
+       RESTART / RESET ENTIRE TEST
+       ========================================================================== */
+    function restartEntireTest() {
+      dom.restartModal.classList.remove("open");
+      dom.scoreModal.classList.remove("open");
+      dom.confirmModal.classList.remove("open");
+
+      clearInterval(state.timerInterval);
+      state.currentPart = 1;
+      state.currentQuestionId = 1;
+      state.answers = {};
+      state.multiSelections = [];
+      state.flagged.clear();
+      state.highlightsByPart = {};
+      state.isSubmitted = false;
+      state.gradingResults = null;
+      state.remainingSeconds = state.totalSeconds;
+      state.timerPaused = false;
+
+      // Reset Header & Banner UI
+      dom.btnSubmitTest.style.display = "inline-flex";
+      dom.btnToggleTimer.disabled = false;
+      dom.btnResetTimer.disabled = false;
+      dom.btnRestartTop.style.display = "none";
+      dom.reviewBanner.classList.remove("visible");
+      dom.workspace.classList.remove("has-banner");
+
+      // Re-render fresh passage, questions, palette, and restart timer
+      renderPassage(1);
+      renderQuestions(1);
+      renderBottomNavigation();
+      updateTimerUI();
+      startTimer();
+
+      dom.leftPane.scrollTop = 0;
+      dom.rightPane.scrollTop = 0;
+      showToast("Test restarted cleanly");
+    }
+
+    /* ==========================================================================
+       DRAGGABLE SPLIT-PANE RESIZER
+       ========================================================================== */
+    function initPaneResizer() {
+      let isDragging = false;
+
+      dom.paneResizer.addEventListener("mousedown", e => {
+        e.preventDefault();
+        isDragging = true;
+        dom.paneResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+      });
+
+      window.addEventListener("mousemove", e => {
+        if (!isDragging) return;
+        const rect = dom.workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const minPx = 280;
+        const maxPx = rect.width - 300;
+        if (offsetX >= minPx && offsetX <= maxPx) {
+          const leftPercent = (offsetX / rect.width) * 100;
+          dom.leftPane.style.width = `${leftPercent}%`;
+          dom.rightPane.style.width = `${100 - leftPercent}%`;
+        }
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        dom.paneResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS & INITIALIZATION
+       ========================================================================== */
+    function bindEvents() {
+      // Header buttons
+      dom.btnToggleTimer.addEventListener("click", toggleTimerPause);
+      dom.btnResetTimer.addEventListener("click", resetTimer);
+
+      dom.btnTextSize.addEventListener("click", () => {
+        state.largeText = !state.largeText;
+        document.body.classList.toggle("large-text", state.largeText);
+        dom.btnTextSize.textContent = state.largeText ? "Text Size: Large" : "Text Size: Normal";
+        dom.btnTextSize.classList.toggle("active", state.largeText);
+      });
+
+      dom.btnClearHighlights.addEventListener("click", clearAllHighlights);
+      dom.btnSubmitTest.addEventListener("click", initiateSubmitFlow);
+      dom.btnRestartTop.addEventListener("click", () => dom.restartModal.classList.add("open"));
+      dom.btnRestartBanner.addEventListener("click", () => dom.restartModal.classList.add("open"));
+      dom.btnViewScoreModal.addEventListener("click", () => dom.scoreModal.classList.add("open"));
+
+      // Confirmation Modal
+      dom.btnCloseConfirmX.addEventListener("click", () => dom.confirmModal.classList.remove("open"));
+      dom.btnCancelSubmit.addEventListener("click", () => dom.confirmModal.classList.remove("open"));
+      dom.btnConfirmSubmit.addEventListener("click", gradeAndSubmitTest);
+
+      // Score Modal
+      dom.btnCloseScoreX.addEventListener("click", () => dom.scoreModal.classList.remove("open"));
+      dom.btnEnterReview.addEventListener("click", () => dom.scoreModal.classList.remove("open"));
+      dom.btnRestartModal.addEventListener("click", () => {
+        dom.scoreModal.classList.remove("open");
+        dom.restartModal.classList.add("open");
+      });
+
+      // Restart Modal
+      dom.btnCloseRestartX.addEventListener("click", () => dom.restartModal.classList.remove("open"));
+      dom.btnCancelRestart.addEventListener("click", () => dom.restartModal.classList.remove("open"));
+      dom.btnConfirmRestart.addEventListener("click", restartEntireTest);
+
+      // Dual-Pane Text Highlighting (Selection to highlight, Click to remove)
+      dom.leftPane.addEventListener("mouseup", () => handlePaneSelection(dom.passageContainer));
+      dom.rightPane.addEventListener("mouseup", () => handlePaneSelection(dom.questionsContainer));
+
+      [dom.passageContainer, dom.questionsContainer].forEach(container => {
+        container.addEventListener("click", e => {
+          const mark = e.target.closest("mark.user-highlight");
+          if (mark) {
+            e.stopPropagation();
+            removeHighlightMark(mark);
+          }
+        });
+      });
+
+      // Right Pane Delegated Controls (Selects, Text Inputs, Checkboxes, Flags, Locate Buttons)
+      dom.questionsContainer.addEventListener("change", e => {
+        const target = e.target;
+        if (target.matches("select[data-q-id]")) {
+          handleAnswerChange(Number(target.dataset.qId), target.value);
+        } else if (target.matches(".multi-option-checkbox")) {
+          handleMultiSelectToggle(target);
+        }
+      });
+
+      dom.questionsContainer.addEventListener("input", e => {
+        const target = e.target;
+        if (target.matches("input[data-q-id]")) {
+          handleAnswerChange(Number(target.dataset.qId), target.value);
+        }
+      });
+
+      dom.questionsContainer.addEventListener("click", e => {
+        const flagBtn = e.target.closest("[data-flag-q]");
+        if (flagBtn) {
+          e.preventDefault();
+          toggleFlag(Number(flagBtn.dataset.flagQ));
+          return;
+        }
+
+        const locateBtn = e.target.closest("[data-locate-q]");
+        if (locateBtn) {
+          e.preventDefault();
+          locateEvidenceInPassage(Number(locateBtn.dataset.locateQ));
+        }
+      });
+
+      // Bottom Navigation Events
+      dom.partTabsContainer.addEventListener("click", e => {
+        const tab = e.target.closest("[data-part]");
+        if (tab) {
+          switchPart(Number(tab.dataset.part));
+        }
+      });
+
+      dom.questionPalette.addEventListener("click", e => {
+        const btn = e.target.closest("[data-jump-q]");
+        if (btn) {
+          jumpToQuestion(Number(btn.dataset.jumpQ));
+        }
+      });
+
+      dom.btnPrevQ.addEventListener("click", () => {
+        const idx = TEST_DATA.questions.findIndex(q => q.id === state.currentQuestionId);
+        if (idx > 0) {
+          jumpToQuestion(TEST_DATA.questions[idx - 1].id);
+        }
+      });
+
+      dom.btnNextQ.addEventListener("click", () => {
+        const idx = TEST_DATA.questions.findIndex(q => q.id === state.currentQuestionId);
+        if (idx < TEST_DATA.questions.length - 1) {
+          jumpToQuestion(TEST_DATA.questions[idx + 1].id);
+        }
+      });
+    }
+
+    function initApp() {
+      dom.headerTestTitle.textContent = TEST_DATA.title;
+      renderPassage(state.currentPart);
+      renderQuestions(state.currentPart);
+      renderBottomNavigation();
+      updateTimerUI();
+      initPaneResizer();
+      bindEvents();
+      startTimer();
+    }
+
+    document.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>

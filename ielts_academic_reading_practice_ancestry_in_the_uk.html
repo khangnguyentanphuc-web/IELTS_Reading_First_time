@@ -1,0 +1,2398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading Practice: Ancestry in the UK</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Self-contained, zero external dependencies)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --bg-header-accent: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --accent-primary: #0284c7;
+      --accent-primary-hover: #0369a1;
+      --accent-soft: #e0f2fe;
+      --accent-navy: #1e3a8a;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --danger-bg: #fee2e2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --warning-bg: #fef3c7;
+      --warning-border: #d97706;
+      --warning-text: #78350f;
+      --highlight-bg: #fef08a;
+      --highlight-hover: #fde047;
+      --spotlight-bg: #fed7aa;
+      --spotlight-border: #ea580c;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.18);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --passage-font-size: 16.5px;
+      --question-font-size: 15px;
+      --header-height: 62px;
+      --footer-height: 64px;
+    }
+
+    body.text-large {
+      --passage-font-size: 19.5px;
+      --question-font-size: 17.5px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       APP SHELL LAYOUT (Desktop Fixed Viewport Split + Mobile Stacked)
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER BAR */
+    .top-header {
+      min-height: var(--header-height);
+      background: var(--bg-header);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+      z-index: 30;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ielts-badge {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      padding: 5px 9px;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .test-meta {
+      min-width: 0;
+    }
+
+    .test-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .test-subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* TIMER WIDGET */
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-header-accent);
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      transition: all 0.25s ease;
+    }
+
+    .timer-box.warning {
+      background: #450a0a;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+      animation: pulseWarning 1.5s infinite;
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0.45); }
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 15px;
+      color: #38bdf8;
+      min-width: 52px;
+      text-align: center;
+    }
+
+    .timer-box.warning .timer-display {
+      color: #fca5a5;
+    }
+
+    .timer-box.paused .timer-display {
+      color: #fbbf24;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .btn-header:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    .btn-header:active {
+      transform: translateY(1px);
+    }
+
+    .btn-header.btn-tiny {
+      padding: 3px 7px;
+      font-size: 11.5px;
+    }
+
+    .btn-submit {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+      padding: 7px 14px;
+      font-weight: 700;
+    }
+
+    .btn-submit:hover {
+      background: #0369a1;
+    }
+
+    .btn-restart-header {
+      background: #0f766e;
+      border-color: #2dd4bf;
+      color: #ffffff;
+    }
+
+    .btn-restart-header:hover {
+      background: #115e59;
+    }
+
+    /* ==========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      background: var(--bg-app);
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 22px 26px 44px 26px;
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 50%;
+      min-width: 300px;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .right-pane {
+      width: 50%;
+      min-width: 300px;
+      background: var(--bg-subtle);
+    }
+
+    /* RESIZER HANDLE */
+    .resizer {
+      width: 8px;
+      background: #e2e8f0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .resizer:hover,
+    .resizer.dragging {
+      background: #93c5fd;
+    }
+
+    .resizer::after {
+      content: "";
+      width: 2px;
+      height: 36px;
+      border-left: 2px dotted #64748b;
+    }
+
+    /* ==========================================================================
+       LEFT PANE: READING PASSAGE STYLING
+       ========================================================================== */
+    .passage-header-card {
+      background: linear-gradient(to right, #f8fafc, #f1f5f9);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .passage-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .passage-badge {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .passage-time-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .passage-main-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .highlight-tip {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .passage-body {
+      font-family: var(--font-serif);
+      font-size: var(--passage-font-size);
+      line-height: 1.78;
+      color: #1e293b;
+    }
+
+    .paragraph-block {
+      margin-bottom: 20px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .paragraph-block.active-paragraph {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .paragraph-label {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-navy);
+      margin-bottom: 6px;
+      display: inline-block;
+      background: #eff6ff;
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .paragraph-text {
+      color: #1e293b;
+    }
+
+    /* ==========================================================================
+       RIGHT PANE: INSTRUCTIONS, HEADINGS REFERENCE & QUESTIONS
+       ========================================================================== */
+    .review-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-left: 4px solid #1d4ed8;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .review-banner-info h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .review-banner-info p {
+      font-size: 13px;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .instructions-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      font-size: var(--question-font-size);
+    }
+
+    .instructions-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .instructions-text {
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .headings-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .headings-box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-navy);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .headings-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+
+    .heading-item {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1.45;
+      color: var(--text-primary);
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+
+    .heading-item.used-heading {
+      color: var(--text-muted);
+    }
+
+    .heading-numeral {
+      font-weight: 800;
+      color: var(--accent-primary);
+      min-width: 28px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .heading-item.used-heading .heading-numeral {
+      color: #94a3b8;
+    }
+
+    /* QUESTION CARDS */
+    .questions-container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      font-size: var(--question-font-size);
+    }
+
+    .question-card.active-card {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .question-card.review-correct {
+      border-color: var(--success-border);
+      background: #f0fdf4;
+    }
+
+    .question-card.review-incorrect {
+      border-color: var(--danger-border);
+      background: #fef2f2;
+    }
+
+    .question-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .question-prompt-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-header);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .question-card.review-correct .q-number-badge {
+      background: var(--success-border);
+    }
+
+    .question-card.review-incorrect .q-number-badge {
+      background: var(--danger-border);
+    }
+
+    .q-prompt-text {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text-primary);
+    }
+
+    .question-actions-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .flag-btn:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .answer-control-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .answer-select-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .heading-select {
+      flex: 1;
+      min-width: 240px;
+      max-width: 100%;
+      padding: 10px 12px;
+      font-size: var(--question-font-size);
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .heading-select:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    .heading-select:disabled {
+      background-color: #f1f5f9;
+      color: #475569;
+      cursor: not-allowed;
+      opacity: 0.9;
+    }
+
+    /* REVIEW MODE DETAILS INSIDE QUESTION CARD */
+    .review-details {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .review-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill.correct {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #86efac;
+    }
+
+    .status-pill.incorrect {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fca5a5;
+    }
+
+    .answer-comparison {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .answer-comparison div strong {
+      display: inline-block;
+      min-width: 125px;
+    }
+
+    .evidence-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 3px solid #d97706;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+
+    .evidence-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+
+    .evidence-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #451a03;
+      line-height: 1.55;
+    }
+
+    .explanation-box {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .locate-btn {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-navy);
+      color: #ffffff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.08s;
+    }
+
+    .locate-btn:hover {
+      background: #1e40af;
+    }
+
+    .locate-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* ==========================================================================
+       TEXT HIGHLIGHTING & EVIDENCE SPOTLIGHT
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-bg);
+      color: inherit;
+      padding: 1px 0;
+      border-radius: 2px;
+      cursor: pointer;
+      border-bottom: 1.5px solid #eab308;
+      transition: background-color 0.15s;
+    }
+
+    mark.user-highlight:hover {
+      background-color: var(--highlight-hover);
+    }
+
+    .evidence-spotlight {
+      background-color: var(--spotlight-bg);
+      color: #431407;
+      padding: 2px 4px;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--spotlight-border);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.22);
+      animation: spotlightPulse 1.8s ease-out;
+    }
+
+    @keyframes spotlightPulse {
+      0% { background-color: #fb923c; box-shadow: 0 0 0 6px rgba(234, 88, 12, 0.45); }
+      100% { background-color: var(--spotlight-bg); box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.22); }
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-nav {
+      min-height: var(--footer-height);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+      z-index: 25;
+      flex-wrap: wrap;
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .part-tab {
+      background: #f1f5f9;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .part-tab.active {
+      background: var(--bg-header);
+      border-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    .palette-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .palette-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .question-palette {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .palette-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background: #0284c7;
+      border-color: #0284c7;
+      color: #ffffff;
+    }
+
+    .palette-btn.current {
+      box-shadow: 0 0 0 2.5px #0f172a;
+    }
+
+    .palette-btn.correct {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .palette-btn.incorrect {
+      background: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .palette-flag-dot {
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      font-size: 11px;
+      color: #f59e0b;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+      line-height: 1;
+    }
+
+    .palette-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+
+    .legend-swatch.answered {
+      background: #0284c7;
+      border-color: #0284c7;
+    }
+
+    /* ==========================================================================
+       MODALS (CONFIRM SUBMIT & SCORE SUMMARY)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+      animation: modalPop 0.2s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      background: var(--bg-header);
+      color: #ffffff;
+      padding: 18px 22px;
+    }
+
+    .modal-header h2 {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-header p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .score-stat {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .score-stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13.5px;
+    }
+
+    .breakdown-table th,
+    .breakdown-table td {
+      padding: 9px 12px;
+      border: 1px solid var(--border-light);
+      text-align: left;
+    }
+
+    .breakdown-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-modal-secondary {
+      background: #ffffff;
+      border-color: var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-modal-secondary:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-modal-primary {
+      background: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-modal-primary:hover {
+      background: var(--accent-primary-hover);
+    }
+
+    /* TOAST NOTIFICATION */
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (MOBILE & TABLET STACKED LAYOUT)
+       ========================================================================== */
+    @media (max-width: 860px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .pane {
+        width: 100% !important;
+        min-width: 0;
+        height: auto;
+        overflow-y: visible;
+        padding: 16px 16px 24px 16px;
+      }
+
+      .left-pane {
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .resizer {
+        display: none;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+      }
+
+      .score-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="top-header">
+      <div class="brand-block">
+        <span class="ielts-badge">IELTS Academic</span>
+        <div class="test-meta">
+          <div class="test-title" id="headerTestTitle">IELTS Academic Reading Practice: Ancestry in the UK</div>
+          <div class="test-subtitle" id="headerTestSubtitle">Matching Headings (Questions 1–8)</div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="timer-box" id="timerBox" title="Countdown Timer">
+          <span style="font-size:13px;" aria-hidden="true">&#9201;</span>
+          <span class="timer-display" id="timerDisplay">12:00</span>
+          <button type="button" class="btn-header btn-tiny" id="btnPauseResume">Pause</button>
+          <button type="button" class="btn-header btn-tiny" id="btnResetTimer">Reset</button>
+        </div>
+
+        <button type="button" class="btn-header" id="btnTextSize" title="Toggle Font Size">
+          Text Size: <span id="textSizeLabel">Normal</span>
+        </button>
+
+        <button type="button" class="btn-header" id="btnClearHighlights" title="Clear all text highlights in this part">
+          Clear Highlights
+        </button>
+
+        <button type="button" class="btn-header btn-submit" id="btnSubmitTest">
+          Submit Test
+        </button>
+
+        <button type="button" class="btn-header btn-restart-header" id="btnHeaderRestart" style="display:none;">
+          Restart / Try Again
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+    <main class="workspace" id="workspace">
+      <!-- LEFT PANE: READING PASSAGE -->
+      <section class="pane left-pane" id="leftPane" aria-label="Reading Passage">
+        <div id="passageContainer"></div>
+      </section>
+
+      <!-- DRAGGABLE RESIZER -->
+      <div class="resizer" id="paneResizer" role="separator" aria-orientation="vertical" aria-label="Resize panes"></div>
+
+      <!-- RIGHT PANE: QUESTIONS & INSTRUCTIONS -->
+      <section class="pane right-pane" id="rightPane" aria-label="Questions">
+        <div id="questionsPaneContainer"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer class="bottom-nav">
+      <div class="part-tabs" id="partTabsContainer"></div>
+
+      <div class="palette-wrapper">
+        <span class="palette-label" id="paletteRangeLabel">Questions 1–8:</span>
+        <div class="question-palette" id="questionPalette"></div>
+        <div class="palette-legend" id="paletteLegend">
+          <span class="legend-item"><span class="legend-swatch"></span> Unanswered</span>
+          <span class="legend-item"><span class="legend-swatch answered"></span> Answered</span>
+          <span class="legend-item"><span style="color:#f59e0b;font-weight:bold;">&#9733;</span> Flagged</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CONFIRMATION MODAL FOR UNANSWERED QUESTIONS -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle">Submit Your Test?</h2>
+        <p>Please confirm before finishing your reading practice.</p>
+      </div>
+      <div class="modal-body" id="confirmModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-modal-secondary" id="btnCancelSubmit">Return to Test</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="btnConfirmSubmit">Submit Anyway</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCORE SUMMARY MODAL -->
+  <div class="modal-backdrop" id="scoreModal" role="dialog" aria-modal="true" aria-labelledby="scoreModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="scoreModalTitle">Test Completed — Performance Summary</h2>
+        <p id="scoreModalSubtitle">IELTS Academic Reading Practice: Ancestry in the UK</p>
+      </div>
+      <div class="modal-body" id="scoreModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal btn-modal-secondary" id="btnModalRestart">Restart / Try Again</button>
+        <button type="button" class="btn-modal btn-modal-primary" id="btnEnterReview">Enter Review Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST FEEDBACK -->
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. HARD-CODED TEST DATA (TEST_DATA)
+       ========================================================================== */
+    const HEADINGS_LIST = [
+      { id: "i", text: "The problems people face in carrying out family-tree research" },
+      { id: "ii", text: "How technology has helped people research their ancestors" },
+      { id: "iii", text: "How businesses benefit from the growing interest in family trees" },
+      { id: "iv", text: "Practical and personal reasons for finding out about ancestors" },
+      { id: "v", text: "How ancestors are remembered and celebrated in different countries" },
+      { id: "vi", text: "Traditional ways of researching family trees" },
+      { id: "vii", text: "Creating family trees for future generations" },
+      { id: "viii", text: "How knowing your family tree could lead to power and property" },
+      { id: "ix", text: "Why we say ‘family tree’ to refer to our family background" },
+      { id: "x", text: "What people enjoy about making unexpected discoveries" }
+    ];
+
+    const TEST_DATA = {
+      title: "IELTS Academic Reading Practice: Ancestry in the UK",
+      subtitle: "Matching Headings (Questions 1–8)",
+      parts: [
+        {
+          id: 1,
+          label: "Part 1",
+          title: "Ancestry in the UK",
+          questionRange: "Questions 1–8",
+          paragraphs: [
+            {
+              id: "A",
+              heading: "Paragraph A",
+              text: "Up until relatively recently, English school children were often obliged to learn the names of the kings and queens that ruled the country from the 8th century to the 18th, and understand how they were related. This was no easy task. Sometimes a king would pass his kingdom to his son, but very often it would be a much more distant relative that took over. To become king, you would have to show you had royal blood in the family tree, and to do this, you would need to know exactly who all your ancestors were. It was also necessary for landowners to know their family background – so they could prove that a large castle or manor house really belonged to them, and not to another person further along a branch of the family tree who wanted it for themselves."
+            },
+            {
+              id: "B",
+              heading: "Paragraph B",
+              text: "An interest in knowing who your ancestors were and what they did is, of course, something which is common in all cultures. Not all cultures, however, have a phrase which translates as family tree for when they want to describe earlier generations of the same family. We use this particular phrase because it was traditional in the past in some countries to put the oldest generations at the top of a drawing and the youngest generation at the bottom – sometimes just the child of a recently married couple. This meant the image would be wider at the top and narrower at the bottom – just like a tree."
+            },
+            {
+              id: "C",
+              heading: "Paragraph C",
+              text: "While some people are still interested in family trees as a way of making sure they can receive money or valuable items from a great-uncle or great-great grandparent, others have different motivations. Some people choose to research their family tree because they are simply curious about their origins. Or perhaps they have heard an unusual story about an ancestor and wish to discover the truth. They may even have a more serious and useful purpose, for example wanting to find out about a medical condition which runs in the family."
+            },
+            {
+              id: "D",
+              heading: "Paragraph D",
+              text: "Part of what makes family-tree research so fascinating is the sense of uncovering a mystery as you find more clues – just like a detective would. This kind of process was shown in the hugely popular programme ‘Who Do You Think You Are?’, which featured well-known TV personalities exploring their family origins. The show’s researchers often found surprising information. One person, interviewer Jeremy Paxman, was disinterested at first. He believed it was more important to be ‘forward-looking’ – and think about the future rather than the past. Then he learnt that his great-grandmother had managed to raise nine children by herself after her husband died, even though she was extremely poor. He soon wanted to know more. Certainly this kind of programme has encouraged people to look for their own ancestors."
+            },
+            {
+              id: "E",
+              heading: "Paragraph E",
+              text: "Before the age of the internet, if you wanted to find out about your family history, you would have needed to travel to different locations. People used to visit churches to look at their records, for example of the names of people who were born and died in the area. Another way to investigate family history would be to look through old newspapers that were stored in the basements of libraries, or to search through birth and marriage certificates at the local town-council building. Not all of these visits, of course, would be successful. You needed to be very patient and have a lot of spare time to find out about your past."
+            },
+            {
+              id: "F",
+              heading: "Paragraph F",
+              text: "Researching your family tree has now become an ever more popular activity, partly for the reason that it has become much easier, faster and more convenient. Councils have uploaded many public records to their websites, including details of marriages, names of taxpayers and property owners, and the wills of people who have died. Many museums and libraries have also become involved, and offer guidance about the best tools and apps to use when searching for ancestors. One online company which helps people trace their ancestors was recently bought for over £2.4 billion – showing just how popular this method of research has become."
+            },
+            {
+              id: "G",
+              heading: "Paragraph G",
+              text: "Despite the advances of modern technology, it can still be a challenge to find your distant ancestors. Before the 11th century, a person would only sometimes share their parents’ surname. This was because a surname usually showed the town or region where you came from, e.g. John of Kent, or your occupation, e.g. John (the) Baker. So, if a child was born in a different place to a parent or had a different job, they might have had different surnames. This system also meant that thousands of people had exactly the same surnames even when they were not related. For wealthy people, it would also have been possible to have two different surnames if they owned land or property in two different locations. Of course, many old records have also been lost or destroyed, too."
+            },
+            {
+              id: "H",
+              heading: "Paragraph H",
+              text: "Many people who are keen on producing a family tree are interested in looking forwards rather than back. They recognise their role as an ancestor of people who haven’t even been born yet, and who may live in many different parts of the world. They want to create records for them – showing the different branches of the family today. Rather than writing out the family tree in a book in the traditional way, they record stories, images and voices using audio and video recordings for their descendants to see one day."
+            }
+          ],
+          questionGroups: [
+            {
+              id: "group-1",
+              range: "1–8",
+              title: "Questions 1–8",
+              instructions: "The reading passage \"Ancestry in the UK\" has eight paragraphs, A–H. Choose the correct heading for each paragraph from the list of headings below. Select the correct Roman numeral (i–x) for Questions 1–8.",
+              headings: HEADINGS_LIST
+            }
+          ]
+        }
+      ],
+      questions: [
+        {
+          id: 1,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "A",
+          prompt: "Paragraph A",
+          options: HEADINGS_LIST,
+          answer: "viii",
+          evidence: "To become king, you would have to show you had royal blood in the family tree, and to do this, you would need to know exactly who all your ancestors were. It was also necessary for landowners to know their family background – so they could prove that a large castle or manor house really belonged to them, and not to another person further along a branch of the family tree who wanted it for themselves.",
+          explanation: "Paragraph A explains how proving royal blood enabled someone to become king (power) and how proving family background enabled landowners to claim castles or manor houses (property)."
+        },
+        {
+          id: 2,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "B",
+          prompt: "Paragraph B",
+          options: HEADINGS_LIST,
+          answer: "ix",
+          evidence: "We use this particular phrase because it was traditional in the past in some countries to put the oldest generations at the top of a drawing and the youngest generation at the bottom – sometimes just the child of a recently married couple. This meant the image would be wider at the top and narrower at the bottom – just like a tree.",
+          explanation: "Paragraph B directly explains the origin of the phrase 'family tree' based on traditional drawings that were wide at the top and narrow at the bottom. (Distractor v is incorrect because the paragraph does not discuss remembering or celebrating ancestors across countries.)"
+        },
+        {
+          id: 3,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "C",
+          prompt: "Paragraph C",
+          options: HEADINGS_LIST,
+          answer: "iv",
+          evidence: "While some people are still interested in family trees as a way of making sure they can receive money or valuable items from a great-uncle or great-great grandparent, others have different motivations. Some people choose to research their family tree because they are simply curious about their origins. Or perhaps they have heard an unusual story about an ancestor and wish to discover the truth. They may even have a more serious and useful purpose, for example wanting to find out about a medical condition which runs in the family.",
+          explanation: "Paragraph C outlines both practical motivations (inheriting money/valuables, checking inherited medical conditions) and personal motivations (curiosity about origins, verifying family stories)."
+        },
+        {
+          id: 4,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "D",
+          prompt: "Paragraph D",
+          options: HEADINGS_LIST,
+          answer: "x",
+          evidence: "Part of what makes family-tree research so fascinating is the sense of uncovering a mystery as you find more clues – just like a detective would. This kind of process was shown in the hugely popular programme ‘Who Do You Think You Are?’, which featured well-known TV personalities exploring their family origins. The show’s researchers often found surprising information.",
+          explanation: "Paragraph D focuses on the excitement of acting like a detective and uncovering surprising facts, illustrated by Jeremy Paxman's reaction when he discovered unexpected details about his great-grandmother."
+        },
+        {
+          id: 5,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "E",
+          prompt: "Paragraph E",
+          options: HEADINGS_LIST,
+          answer: "vi",
+          evidence: "Before the age of the internet, if you wanted to find out about your family history, you would have needed to travel to different locations. People used to visit churches to look at their records, for example of the names of people who were born and died in the area. Another way to investigate family history would be to look through old newspapers that were stored in the basements of libraries, or to search through birth and marriage certificates at the local town-council building.",
+          explanation: "Paragraph E describes how people researched family history in the past before the internet by visiting churches, library basements, and town-council buildings."
+        },
+        {
+          id: 6,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "F",
+          prompt: "Paragraph F",
+          options: HEADINGS_LIST,
+          answer: "ii",
+          evidence: "Researching your family tree has now become an ever more popular activity, partly for the reason that it has become much easier, faster and more convenient. Councils have uploaded many public records to their websites, including details of marriages, names of taxpayers and property owners, and the wills of people who have died. Many museums and libraries have also become involved, and offer guidance about the best tools and apps to use when searching for ancestors.",
+          explanation: "Paragraph F explains how websites, uploaded public records, and digital tools/apps have made ancestor research faster and more convenient. (Distractor iii is incorrect because the £2.4 billion company sale is mentioned only to show how popular online research is, not how businesses benefit.)"
+        },
+        {
+          id: 7,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "G",
+          prompt: "Paragraph G",
+          options: HEADINGS_LIST,
+          answer: "i",
+          evidence: "Despite the advances of modern technology, it can still be a challenge to find your distant ancestors. Before the 11th century, a person would only sometimes share their parents’ surname.",
+          explanation: "Paragraph G details key difficulties in tracing distant ancestors, including shifting surnames based on location or occupation, shared unrelated surnames, multiple surnames for landowners, and lost or destroyed records."
+        },
+        {
+          id: 8,
+          part: 1,
+          groupId: "group-1",
+          type: "matching",
+          paragraphId: "H",
+          prompt: "Paragraph H",
+          options: HEADINGS_LIST,
+          answer: "vii",
+          evidence: "They recognise their role as an ancestor of people who haven’t even been born yet, and who may live in many different parts of the world. They want to create records for them – showing the different branches of the family today. Rather than writing out the family tree in a book in the traditional way, they record stories, images and voices using audio and video recordings for their descendants to see one day.",
+          explanation: "Paragraph H focuses on people looking forward and recording family branches, stories, images, and audio/video for descendants who have not yet been born."
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       2. DYNAMIC SCALING & APPLICATION STATE
+       ========================================================================== */
+    const TOTAL_QUESTIONS = TEST_DATA.questions.length;
+    const TOTAL_PARTS = TEST_DATA.parts.length;
+    // Dynamically scale timer: ~1.5 minutes per question (or 20 minutes per passage if full 13-question passage)
+    const INITIAL_SECONDS = Math.round(TOTAL_QUESTIONS * 1.5) * 60;
+
+    const state = {
+      activePartId: TEST_DATA.parts[0].id,
+      activeQuestionId: TEST_DATA.questions[0].id,
+      answers: {},            // { [questionId]: "viii" }
+      flags: {},              // { [questionId]: true }
+      highlightsByPart: {},   // { [partId]: { passageHTML: string, questionsHTML: string } }
+      isLargeText: false,
+      isReviewMode: false,
+      isSubmitted: false,
+      remainingSeconds: INITIAL_SECONDS,
+      isPaused: false,
+      timerInterval: null,
+      timeTakenSeconds: 0
+    };
+
+    /* ==========================================================================
+       3. DOM REFERENCES
+       ========================================================================== */
+    const dom = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      headerTestSubtitle: document.getElementById("headerTestSubtitle"),
+      timerBox: document.getElementById("timerBox"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      btnPauseResume: document.getElementById("btnPauseResume"),
+      btnResetTimer: document.getElementById("btnResetTimer"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      textSizeLabel: document.getElementById("textSizeLabel"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+      btnHeaderRestart: document.getElementById("btnHeaderRestart"),
+      workspace: document.getElementById("workspace"),
+      leftPane: document.getElementById("leftPane"),
+      rightPane: document.getElementById("rightPane"),
+      paneResizer: document.getElementById("paneResizer"),
+      passageContainer: document.getElementById("passageContainer"),
+      questionsPaneContainer: document.getElementById("questionsPaneContainer"),
+      partTabsContainer: document.getElementById("partTabsContainer"),
+      paletteRangeLabel: document.getElementById("paletteRangeLabel"),
+      questionPalette: document.getElementById("questionPalette"),
+      confirmModal: document.getElementById("confirmModal"),
+      confirmModalBody: document.getElementById("confirmModalBody"),
+      btnCancelSubmit: document.getElementById("btnCancelSubmit"),
+      btnConfirmSubmit: document.getElementById("btnConfirmSubmit"),
+      scoreModal: document.getElementById("scoreModal"),
+      scoreModalSubtitle: document.getElementById("scoreModalSubtitle"),
+      scoreModalBody: document.getElementById("scoreModalBody"),
+      btnModalRestart: document.getElementById("btnModalRestart"),
+      btnEnterReview: document.getElementById("btnEnterReview"),
+      toastMsg: document.getElementById("toastMsg")
+    };
+
+    /* ==========================================================================
+       4. UTILITY FUNCTIONS
+       ========================================================================== */
+    function formatTime(totalSeconds) {
+      const clamped = Math.max(0, totalSeconds);
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      dom.toastMsg.textContent = message;
+      dom.toastMsg.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastMsg.classList.remove("show");
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getHeadingFullLabel(numeral) {
+      if (!numeral) return "No answer selected";
+      const found = HEADINGS_LIST.find(h => h.id === numeral);
+      return found ? `${found.id}. ${found.text}` : numeral;
+    }
+
+    /* ==========================================================================
+       5. TIMER ENGINE
+       ========================================================================== */
+    function updateTimerUI() {
+      dom.timerDisplay.textContent = formatTime(state.remainingSeconds);
+
+      if (state.remainingSeconds <= 300 && !state.isReviewMode) {
+        dom.timerBox.classList.add("warning");
+      } else {
+        dom.timerBox.classList.remove("warning");
+      }
+
+      if (state.isPaused && !state.isReviewMode) {
+        dom.timerBox.classList.add("paused");
+        dom.btnPauseResume.textContent = "Resume";
+      } else {
+        dom.timerBox.classList.remove("paused");
+        dom.btnPauseResume.textContent = "Pause";
+      }
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (state.isPaused || state.isSubmitted) return;
+
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+        }
+
+        if (state.remainingSeconds === 0) {
+          clearInterval(state.timerInterval);
+          showToast("Time is up! Submitting your test automatically.");
+          finalizeSubmission();
+        }
+      }, 1000);
+    }
+
+    function togglePauseTimer() {
+      if (state.isSubmitted) return;
+      state.isPaused = !state.isPaused;
+      updateTimerUI();
+      showToast(state.isPaused ? "Timer paused" : "Timer resumed");
+    }
+
+    function resetTimer() {
+      if (state.isSubmitted) return;
+      state.remainingSeconds = INITIAL_SECONDS;
+      state.isPaused = false;
+      updateTimerUI();
+      showToast(`Timer reset to ${formatTime(INITIAL_SECONDS)}`);
+    }
+
+    /* ==========================================================================
+       6. HIGHLIGHT PERSISTENCE & SELECTION ENGINE (LEFT + RIGHT PANES)
+       ========================================================================== */
+    function saveCurrentPartHighlights() {
+      const partId = state.activePartId;
+      if (!state.highlightsByPart[partId]) {
+        state.highlightsByPart[partId] = {};
+      }
+      state.highlightsByPart[partId].passageHTML = dom.passageContainer.innerHTML;
+      // Save innerHTML of instructions card (headings & instructions) so highlights persist cleanly
+      const instructionsEl = document.getElementById("instructionsCard");
+      if (instructionsEl) {
+        state.highlightsByPart[partId].instructionsHTML = instructionsEl.innerHTML;
+      }
+    }
+
+    function isNodeInsideInteractiveControl(node) {
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return false;
+      return Boolean(
+        el.closest("input, select, option, textarea, button, label[for], .flag-btn, .locate-btn, .heading-select")
+      );
+    }
+
+    function rangeIntersectsInteractiveControl(range) {
+      if (isNodeInsideInteractiveControl(range.startContainer) || isNodeInsideInteractiveControl(range.endContainer)) {
+        return true;
+      }
+      const ancestor = range.commonAncestorContainer;
+      const rootEl = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
+      if (!rootEl) return false;
+
+      const interactiveEls = rootEl.querySelectorAll("input, select, option, textarea, button, label[for]");
+      for (const ctrl of interactiveEls) {
+        if (range.intersectsNode(ctrl)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function highlightRangeSafely(range) {
+      if (range.collapsed) return false;
+      if (rangeIntersectsInteractiveControl(range)) return false;
+
+      const ancestor = range.commonAncestorContainer;
+      const rootEl = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
+      if (!rootEl) return false;
+
+      // Ensure selection stays strictly within either leftPane or rightPane
+      const inLeft = dom.leftPane.contains(rootEl);
+      const inRight = dom.rightPane.contains(rootEl);
+      if (!inLeft && !inRight) return false;
+
+      // Walk all text nodes intersecting the range and wrap selected portions in <mark class="user-highlight">
+      const textNodes = [];
+      const walker = document.createTreeWalker(
+        rootEl,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (isNodeInsideInteractiveControl(node)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (range.intersectsNode(node)) {
+              return NodeFilter.FILTER_ACCEPT;
+            }
+            return NodeFilter.FILTER_REJECT;
+          }
+        }
+      );
+
+      let currentNode;
+      while ((currentNode = walker.nextNode())) {
+        textNodes.push(currentNode);
+      }
+
+      if (textNodes.length === 0) return false;
+
+      textNodes.forEach((textNode) => {
+        const startOffset = textNode === range.startContainer ? range.startOffset : 0;
+        const endOffset = textNode === range.endContainer ? range.endOffset : textNode.nodeValue.length;
+
+        if (endOffset <= startOffset) return;
+
+        const targetSlice = textNode.splitText(startOffset);
+        targetSlice.splitText(endOffset - startOffset);
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        targetSlice.parentNode.insertBefore(mark, targetSlice);
+        mark.appendChild(targetSlice);
+      });
+
+      saveCurrentPartHighlights();
+      return true;
+    }
+
+    function handleTextSelectionRelease() {
+      const selection = window.getSelection();
+      if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+
+      const selectedText = selection.toString();
+      if (!selectedText || !selectedText.trim()) return;
+
+      const range = selection.getRangeAt(0);
+      const applied = highlightRangeSafely(range);
+      if (applied) {
+        selection.removeAllRanges();
+      }
+    }
+
+    function removeSingleHighlight(markEl) {
+      const parent = markEl.parentNode;
+      if (!parent) return;
+      while (markEl.firstChild) {
+        parent.insertBefore(markEl.firstChild, markEl);
+      }
+      parent.removeChild(markEl);
+      parent.normalize();
+      saveCurrentPartHighlights();
+    }
+
+    function clearAllHighlightsForCurrentPart() {
+      const marks = document.querySelectorAll("#leftPane mark.user-highlight, #rightPane mark.user-highlight");
+      if (marks.length === 0) {
+        showToast("No highlights to clear");
+        return;
+      }
+      marks.forEach((mark) => {
+        const parent = mark.parentNode;
+        if (parent) {
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+        }
+      });
+      delete state.highlightsByPart[state.activePartId];
+      showToast("All highlights cleared");
+    }
+
+    /* ==========================================================================
+       7. RENDERING FUNCTIONS
+       ========================================================================== */
+    function getActivePart() {
+      return TEST_DATA.parts.find(p => p.id === state.activePartId) || TEST_DATA.parts[0];
+    }
+
+    function getQuestionsForPart(partId) {
+      return TEST_DATA.questions.filter(q => q.part === partId);
+    }
+
+    function renderLeftPane() {
+      const part = getActivePart();
+      const partQuestions = getQuestionsForPart(part.id);
+      const suggestedMins = Math.round(partQuestions.length * 1.5);
+
+      // Restore cached highlight HTML if available and not in review spotlight reset
+      const saved = state.highlightsByPart[part.id];
+      if (saved && saved.passageHTML && !state.isReviewMode) {
+        dom.passageContainer.innerHTML = saved.passageHTML;
+        return;
+      }
+
+      const paragraphsHTML = part.paragraphs.map((p) => {
+        return `
+          <article class="paragraph-block" id="para-block-${p.id}" data-paragraph-id="${p.id}">
+            <div class="paragraph-label">${escapeHtml(p.heading)}</div>
+            <p class="paragraph-text" data-raw-text="${escapeHtml(p.text)}">${escapeHtml(p.text)}</p>
+          </article>
+        `;
+      }).join("");
+
+      dom.passageContainer.innerHTML = `
+        <div class="passage-header-card">
+          <div class="passage-meta-row">
+            <span class="passage-badge">${escapeHtml(part.label)} &bull; ${escapeHtml(part.questionRange)}</span>
+            <span class="passage-time-hint">Suggested time: ${suggestedMins} minutes</span>
+          </div>
+          <h1 class="passage-main-title">${escapeHtml(part.title)}</h1>
+          <div class="highlight-tip">
+            <span>&#9998;</span>
+            <span>Tip: Select any text in the passage or questions to highlight it. Click a highlight to remove it.</span>
+          </div>
+        </div>
+        <div class="passage-body">
+          ${paragraphsHTML}
+        </div>
+      `;
+    }
+
+    function renderRightPane() {
+      const part = getActivePart();
+      const partQuestions = getQuestionsForPart(part.id);
+      const usedHeadingsSet = new Set(Object.values(state.answers).filter(Boolean));
+
+      let reviewBannerHTML = "";
+      if (state.isReviewMode) {
+        const correctCount = TEST_DATA.questions.filter(q => state.answers[q.id] === q.answer).length;
+        const pct = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
+        reviewBannerHTML = `
+          <div class="review-banner">
+            <div class="review-banner-info">
+              <h3>Review Mode Active &mdash; Score: ${correctCount} / ${TOTAL_QUESTIONS} (${pct}%)</h3>
+              <p>Inspect official answers, verbatim passage evidence, and click <strong>Locate in Passage</strong> to jump to the proof.</p>
+            </div>
+            <button type="button" class="btn-modal btn-modal-secondary" id="btnShowScoreAgain">View Summary</button>
+          </div>
+        `;
+      }
+
+      const groupsHTML = part.questionGroups.map((group) => {
+        const headingsItemsHTML = group.headings.map((h) => {
+          const isUsed = !state.isReviewMode && usedHeadingsSet.has(h.id);
+          return `
+            <li class="heading-item ${isUsed ? "used-heading" : ""}" data-heading-id="${h.id}">
+              <span class="heading-numeral">${escapeHtml(h.id)}</span>
+              <span>${escapeHtml(h.text)}</span>
+            </li>
+          `;
+        }).join("");
+
+        return `
+          <div class="instructions-card" id="instructionsCard">
+            <div class="instructions-title">${escapeHtml(group.title)}</div>
+            <p class="instructions-text">${escapeHtml(group.instructions)}</p>
+            <div class="headings-box">
+              <div class="headings-box-title">List of Headings</div>
+              <ul class="headings-list">
+                ${headingsItemsHTML}
+              </ul>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const questionsHTML = partQuestions.map((q) => {
+        const userAns = state.answers[q.id] || "";
+        const isFlagged = Boolean(state.flags[q.id]);
+        const isActive = state.activeQuestionId === q.id;
+        const isCorrect = state.isReviewMode && userAns === q.answer;
+        const isIncorrect = state.isReviewMode && userAns !== q.answer;
+
+        let cardStatusClass = "";
+        if (isCorrect) cardStatusClass = "review-correct";
+        else if (isIncorrect) cardStatusClass = "review-incorrect";
+
+        const optionsHTML = [
+          `<option value="">-- Select Heading (i–x) --</option>`,
+          ...q.options.map(opt => {
+            const selectedAttr = userAns === opt.id ? "selected" : "";
+            return `<option value="${escapeHtml(opt.id)}" ${selectedAttr}>${escapeHtml(opt.id)} — ${escapeHtml(opt.text)}</option>`;
+          })
+        ].join("");
+
+        let reviewDetailsHTML = "";
+        if (state.isReviewMode) {
+          reviewDetailsHTML = `
+            <div class="review-details">
+              <div class="review-status-row">
+                <span class="status-pill ${isCorrect ? "correct" : "incorrect"}">
+                  ${isCorrect ? "&#10003; Correct" : "&#10007; Incorrect"}
+                </span>
+                <button type="button" class="locate-btn" data-locate-q="${q.id}">
+                  <span>&#128269;</span>
+                  <span>Locate in Passage (${escapeHtml(q.prompt)})</span>
+                </button>
+              </div>
+              <div class="answer-comparison">
+                <div><strong>Your Answer:</strong> ${escapeHtml(getHeadingFullLabel(userAns))}</div>
+                <div><strong>Official Answer:</strong> ${escapeHtml(getHeadingFullLabel(q.answer))}</div>
+              </div>
+              <div class="evidence-box">
+                <div class="evidence-label">Verbatim Passage Evidence (${escapeHtml(q.prompt)})</div>
+                <div class="evidence-quote">&ldquo;${escapeHtml(q.evidence)}&rdquo;</div>
+              </div>
+              <div class="explanation-box">
+                <strong>Explanation:</strong> ${escapeHtml(q.explanation)}
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="question-card ${isActive ? "active-card" : ""} ${cardStatusClass}" id="question-card-${q.id}" data-question-id="${q.id}">
+            <div class="question-card-top">
+              <div class="question-prompt-group">
+                <span class="q-number-badge">${q.id}</span>
+                <span class="q-prompt-text">${escapeHtml(q.prompt)}</span>
+              </div>
+              <div class="question-actions-top">
+                <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-q="${q.id}" title="Flag question for review">
+                  <span>${isFlagged ? "&#9733;" : "&#9734;"}</span>
+                  <span>${isFlagged ? "Flagged" : "Flag"}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="answer-control-row">
+              <label class="answer-select-label" for="select-q-${q.id}">Heading:</label>
+              <select
+                id="select-q-${q.id}"
+                class="heading-select"
+                data-question-select="${q.id}"
+                ${state.isReviewMode ? "disabled" : ""}
+              >
+                ${optionsHTML}
+              </select>
+            </div>
+
+            ${reviewDetailsHTML}
+          </div>
+        `;
+      }).join("");
+
+      dom.questionsPaneContainer.innerHTML = `
+        ${reviewBannerHTML}
+        ${groupsHTML}
+        <div class="questions-container">
+          ${questionsHTML}
+        </div>
+      `;
+
+      // Restore cached instruction highlights if saved
+      const saved = state.highlightsByPart[part.id];
+      const instructionsEl = document.getElementById("instructionsCard");
+      if (saved && saved.instructionsHTML && instructionsEl && !state.isReviewMode) {
+        instructionsEl.innerHTML = saved.instructionsHTML;
+      }
+
+      const btnShowScoreAgain = document.getElementById("btnShowScoreAgain");
+      if (btnShowScoreAgain) {
+        btnShowScoreAgain.addEventListener("click", () => {
+          dom.scoreModal.classList.add("open");
+        });
+      }
+    }
+
+    function renderBottomNav() {
+      // Dynamic Part Tabs
+      dom.partTabsContainer.innerHTML = TEST_DATA.parts.map((part) => {
+        const isActive = part.id === state.activePartId;
+        return `
+          <button
+            type="button"
+            class="part-tab ${isActive ? "active" : ""}"
+            data-part-tab="${part.id}"
+          >
+            ${escapeHtml(part.label)}: ${escapeHtml(part.title)}
+          </button>
+        `;
+      }).join("");
+
+      // Dynamic Question Palette Range Label
+      const firstId = TEST_DATA.questions[0].id;
+      const lastId = TEST_DATA.questions[TEST_DATA.questions.length - 1].id;
+      dom.paletteRangeLabel.textContent = `Questions ${firstId}–${lastId}:`;
+
+      // Dynamic Question Buttons
+      dom.questionPalette.innerHTML = TEST_DATA.questions.map((q) => {
+        const userAns = state.answers[q.id];
+        const isAnswered = Boolean(userAns);
+        const isFlagged = Boolean(state.flags[q.id]);
+        const isCurrent = state.activeQuestionId === q.id;
+
+        const classes = ["palette-btn"];
+        if (isCurrent) classes.push("current");
+
+        if (state.isReviewMode) {
+          classes.push(userAns === q.answer ? "correct" : "incorrect");
+        } else if (isAnswered) {
+          classes.push("answered");
+        }
+
+        return `
+          <button
+            type="button"
+            class="${classes.join(" ")}"
+            data-palette-q="${q.id}"
+            title="Question ${q.id}${isFlagged ? " (Flagged)" : ""}"
+          >
+            ${q.id}
+            ${isFlagged ? `<span class="palette-flag-dot" aria-hidden="true">&#9733;</span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      dom.headerTestTitle.textContent = TEST_DATA.title;
+      dom.headerTestSubtitle.textContent = TEST_DATA.subtitle;
+      updateTimerUI();
+      renderLeftPane();
+      renderRightPane();
+      renderBottomNav();
+    }
+
+    /* ==========================================================================
+       8. INTERACTIONS: NAVIGATION, ANSWERS, FLAGS & EVIDENCE SPOTLIGHT
+       ========================================================================== */
+    function setActiveQuestion(questionId, scrollToCard = true) {
+      const q = TEST_DATA.questions.find(item => item.id === questionId);
+      if (!q) return;
+
+      const partChanged = state.activePartId !== q.part;
+      if (partChanged) {
+        saveCurrentPartHighlights();
+        state.activePartId = q.part;
+        renderLeftPane();
+        renderRightPane();
+      }
+
+      state.activeQuestionId = questionId;
+
+      // Update active card highlight without full re-render so selects stay responsive
+      document.querySelectorAll(".question-card").forEach(card => {
+        card.classList.toggle("active-card", Number(card.dataset.questionId) === questionId);
+      });
+
+      // Highlight matching paragraph subtly on the left
+      document.querySelectorAll(".paragraph-block").forEach(block => {
+        block.classList.toggle("active-paragraph", block.dataset.paragraphId === q.paragraphId);
+      });
+
+      renderBottomNav();
+
+      if (scrollToCard) {
+        const cardEl = document.getElementById(`question-card-${questionId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      }
+    }
+
+    function handleAnswerChange(questionId, value) {
+      if (state.isReviewMode) return;
+      if (value) {
+        state.answers[questionId] = value;
+      } else {
+        delete state.answers[questionId];
+      }
+      state.activeQuestionId = questionId;
+
+      // Update used-heading visual state in the headings list without resetting select focus
+      const usedSet = new Set(Object.values(state.answers).filter(Boolean));
+      document.querySelectorAll(".heading-item").forEach(item => {
+        item.classList.toggle("used-heading", usedSet.has(item.dataset.headingId));
+      });
+
+      saveCurrentPartHighlights();
+      renderBottomNav();
+    }
+
+    function toggleQuestionFlag(questionId) {
+      if (state.flags[questionId]) {
+        delete state.flags[questionId];
+      } else {
+        state.flags[questionId] = true;
+      }
+      renderRightPane();
+      renderBottomNav();
+    }
+
+    function locateEvidenceInPassage(questionId) {
+      const q = TEST_DATA.questions.find(item => item.id === questionId);
+      if (!q) return;
+
+      // Switch to the question's part if needed
+      if (state.activePartId !== q.part) {
+        state.activePartId = q.part;
+        renderLeftPane();
+        renderRightPane();
+        renderBottomNav();
+      }
+
+      // Reset all paragraphs to clean un-spotlighted text first so multiple spotlights don't collide
+      const part = getActivePart();
+      part.paragraphs.forEach(p => {
+        const pBlock = document.getElementById(`para-block-${p.id}`);
+        if (pBlock) {
+          const pTextEl = pBlock.querySelector(".paragraph-text");
+          if (pTextEl) {
+            pTextEl.innerHTML = escapeHtml(p.text);
+          }
+          pBlock.classList.toggle("active-paragraph", p.id === q.paragraphId);
+        }
+      });
+
+      const targetBlock = document.getElementById(`para-block-${q.paragraphId}`);
+      if (!targetBlock) return;
+
+      const textEl = targetBlock.querySelector(".paragraph-text");
+      const rawText = q.text || textEl.textContent;
+      const evidenceStr = q.evidence;
+
+      const idx = rawText.indexOf(evidenceStr);
+      if (idx !== -1) {
+        const before = escapeHtml(rawText.slice(0, idx));
+        const match = escapeHtml(rawText.slice(idx, idx + evidenceStr.length));
+        const after = escapeHtml(rawText.slice(idx + evidenceStr.length));
+        textEl.innerHTML = `${before}<span class="evidence-spotlight" id="activeSpotlight">${match}</span>${after}`;
+      } else {
+        // Fallback: spotlight entire paragraph if substring differs slightly
+        textEl.innerHTML = `<span class="evidence-spotlight" id="activeSpotlight">${escapeHtml(rawText)}</span>`;
+      }
+
+      const spotlightEl = document.getElementById("activeSpotlight") || targetBlock;
+      spotlightEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`Located evidence in ${q.prompt}`);
+    }
+
+    /* ==========================================================================
+       9. SUBMISSION, SCORING & RESTART WORKFLOW
+       ========================================================================== */
+    function initiateSubmitFlow() {
+      if (state.isSubmitted) {
+        dom.scoreModal.classList.add("open");
+        return;
+      }
+
+      const answeredCount = TEST_DATA.questions.filter(q => Boolean(state.answers[q.id])).length;
+      const unansweredCount = TOTAL_QUESTIONS - answeredCount;
+
+      if (unansweredCount > 0) {
+        const unansweredNums = TEST_DATA.questions
+          .filter(q => !state.answers[q.id])
+          .map(q => q.id)
+          .join(", ");
+
+        dom.confirmModalBody.innerHTML = `
+          <p>You have answered <strong>${answeredCount}</strong> of <strong>${TOTAL_QUESTIONS}</strong> questions.</p>
+          <p style="margin-top:8px; color:#b45309; font-weight:600;">
+            ${unansweredCount} question${unansweredCount === 1 ? " is" : "s are"} still unanswered (Question${unansweredCount === 1 ? "" : "s"} ${unansweredNums}).
+          </p>
+          <p style="margin-top:10px;">Are you sure you want to submit your test now?</p>
+        `;
+        dom.confirmModal.classList.add("open");
+      } else {
+        finalizeSubmission();
+      }
+    }
+
+    function finalizeSubmission() {
+      dom.confirmModal.classList.remove("open");
+      clearInterval(state.timerInterval);
+
+      state.isSubmitted = true;
+      state.isReviewMode = true;
+      state.timeTakenSeconds = INITIAL_SECONDS - state.remainingSeconds;
+
+      // Update Header Controls for Review Mode
+      dom.btnSubmitTest.textContent = "Score Summary";
+      dom.btnHeaderRestart.style.display = "inline-flex";
+      dom.btnPauseResume.disabled = true;
+      dom.btnResetTimer.disabled = true;
+
+      // Compute Raw Score & Breakdown
+      let correctCount = 0;
+      TEST_DATA.questions.forEach(q => {
+        if (state.answers[q.id] === q.answer) {
+          correctCount += 1;
+        }
+      });
+
+      const accuracyPct = Math.round((correctCount / TOTAL_QUESTIONS) * 100);
+      const timeTakenFormatted = formatTime(state.timeTakenSeconds);
+
+      const breakdownRowsHTML = TEST_DATA.parts.map(part => {
+        const partQs = getQuestionsForPart(part.id);
+        const partCorrect = partQs.filter(q => state.answers[q.id] === q.answer).length;
+        const partPct = Math.round((partCorrect / partQs.length) * 100);
+        return `
+          <tr>
+            <td><strong>${escapeHtml(part.label)}:</strong> ${escapeHtml(part.title)}</td>
+            <td>${partCorrect} / ${partQs.length}</td>
+            <td>${partPct}%</td>
+          </tr>
+        `;
+      }).join("");
+
+      dom.scoreModalSubtitle.textContent = TEST_DATA.title;
+      dom.scoreModalBody.innerHTML = `
+        <div class="score-grid">
+          <div class="score-stat">
+            <div class="score-stat-value">${correctCount} / ${TOTAL_QUESTIONS}</div>
+            <div class="score-stat-label">Raw Score</div>
+          </div>
+          <div class="score-stat">
+            <div class="score-stat-value">${accuracyPct}%</div>
+            <div class="score-stat-label">Accuracy</div>
+          </div>
+          <div class="score-stat">
+            <div class="score-stat-value">${timeTakenFormatted}</div>
+            <div class="score-stat-label">Time Taken</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:6px;">Passage Breakdown</h3>
+        <table class="breakdown-table">
+          <thead>
+            <tr>
+              <th>Passage</th>
+              <th>Score</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${breakdownRowsHTML}
+          </tbody>
+        </table>
+      `;
+
+      renderAll();
+      dom.scoreModal.classList.add("open");
+    }
+
+    function restartTest() {
+      clearInterval(state.timerInterval);
+
+      state.activePartId = TEST_DATA.parts[0].id;
+      state.activeQuestionId = TEST_DATA.questions[0].id;
+      state.answers = {};
+      state.flags = {};
+      state.highlightsByPart = {};
+      state.isReviewMode = false;
+      state.isSubmitted = false;
+      state.remainingSeconds = INITIAL_SECONDS;
+      state.isPaused = false;
+      state.timeTakenSeconds = 0;
+
+      dom.btnSubmitTest.textContent = "Submit Test";
+      dom.btnHeaderRestart.style.display = "none";
+      dom.btnPauseResume.disabled = false;
+      dom.btnResetTimer.disabled = false;
+
+      dom.confirmModal.classList.remove("open");
+      dom.scoreModal.classList.remove("open");
+
+      dom.leftPane.scrollTo({ top: 0, behavior: "smooth" });
+      dom.rightPane.scrollTo({ top: 0, behavior: "smooth" });
+
+      renderAll();
+      startTimer();
+      showToast("Test restarted — good luck!");
+    }
+
+    /* ==========================================================================
+       10. RESIZABLE SPLIT-SCREEN HANDLE
+       ========================================================================== */
+    function initResizer() {
+      let isDragging = false;
+
+      dom.paneResizer.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        isDragging = true;
+        dom.paneResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const rect = dom.workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const minPx = 280;
+        const maxPx = rect.width - 280;
+        const clamped = Math.max(minPx, Math.min(maxPx, offsetX));
+        const leftPercent = (clamped / rect.width) * 100;
+        dom.leftPane.style.width = `${leftPercent}%`;
+        dom.rightPane.style.width = `${100 - leftPercent}%`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        dom.paneResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /* ==========================================================================
+       11. EVENT LISTENERS & BOOTSTRAP
+       ========================================================================== */
+    function bindEvents() {
+      // Header controls
+      dom.btnPauseResume.addEventListener("click", togglePauseTimer);
+      dom.btnResetTimer.addEventListener("click", resetTimer);
+
+      dom.btnTextSize.addEventListener("click", () => {
+        state.isLargeText = !state.isLargeText;
+        document.body.classList.toggle("text-large", state.isLargeText);
+        dom.textSizeLabel.textContent = state.isLargeText ? "Large" : "Normal";
+      });
+
+      dom.btnClearHighlights.addEventListener("click", clearAllHighlightsForCurrentPart);
+      dom.btnSubmitTest.addEventListener("click", initiateSubmitFlow);
+      dom.btnHeaderRestart.addEventListener("click", restartTest);
+
+      // Modal buttons
+      dom.btnCancelSubmit.addEventListener("click", () => dom.confirmModal.classList.remove("open"));
+      dom.btnConfirmSubmit.addEventListener("click", finalizeSubmission);
+      dom.btnEnterReview.addEventListener("click", () => dom.scoreModal.classList.remove("open"));
+      dom.btnModalRestart.addEventListener("click", restartTest);
+
+      // Close modals on backdrop click
+      dom.confirmModal.addEventListener("click", (e) => {
+        if (e.target === dom.confirmModal) dom.confirmModal.classList.remove("open");
+      });
+      dom.scoreModal.addEventListener("click", (e) => {
+        if (e.target === dom.scoreModal) dom.scoreModal.classList.remove("open");
+      });
+
+      // Delegated events in Right Pane (select changes, flags, locate buttons, card focus)
+      dom.rightPane.addEventListener("change", (e) => {
+        const selectEl = e.target.closest("[data-question-select]");
+        if (selectEl) {
+          const qId = Number(selectEl.dataset.questionSelect);
+          handleAnswerChange(qId, selectEl.value);
+        }
+      });
+
+      dom.rightPane.addEventListener("click", (e) => {
+        // Remove highlight if clicked
+        const markEl = e.target.closest("mark.user-highlight");
+        if (markEl) {
+          e.stopPropagation();
+          removeSingleHighlight(markEl);
+          return;
+        }
+
+        // Flag toggle
+        const flagBtn = e.target.closest("[data-flag-q]");
+        if (flagBtn) {
+          const qId = Number(flagBtn.dataset.flagQ);
+          toggleQuestionFlag(qId);
+          return;
+        }
+
+        // Locate in Passage button (Review Mode)
+        const locateBtn = e.target.closest("[data-locate-q]");
+        if (locateBtn) {
+          const qId = Number(locateBtn.dataset.locateQ);
+          locateEvidenceInPassage(qId);
+          return;
+        }
+
+        // Set active question when interacting with a card
+        const cardEl = e.target.closest("[data-question-id]");
+        if (cardEl && !e.target.closest("select")) {
+          const qId = Number(cardEl.dataset.questionId);
+          if (state.activeQuestionId !== qId) {
+            setActiveQuestion(qId, false);
+          }
+        }
+      });
+
+      // Left Pane: remove highlight on click
+      dom.leftPane.addEventListener("click", (e) => {
+        const markEl = e.target.closest("mark.user-highlight");
+        if (markEl) {
+          removeSingleHighlight(markEl);
+        }
+      });
+
+      // Dual-pane text highlighting on mouseup / touchend
+      document.addEventListener("mouseup", (e) => {
+        if (isNodeInsideInteractiveControl(e.target)) return;
+        setTimeout(handleTextSelectionRelease, 10);
+      });
+
+      document.addEventListener("touchend", (e) => {
+        if (isNodeInsideInteractiveControl(e.target)) return;
+        setTimeout(handleTextSelectionRelease, 60);
+      });
+
+      // Bottom Navigation Bar: Part Tabs & Question Palette
+      dom.partTabsContainer.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest("[data-part-tab]");
+        if (!tabBtn) return;
+        const partId = Number(tabBtn.dataset.partTab);
+        if (partId === state.activePartId) return;
+
+        saveCurrentPartHighlights();
+        state.activePartId = partId;
+        const firstQInPart = getQuestionsForPart(partId)[0];
+        if (firstQInPart) {
+          state.activeQuestionId = firstQInPart.id;
+        }
+        renderAll();
+      });
+
+      dom.questionPalette.addEventListener("click", (e) => {
+        const palBtn = e.target.closest("[data-palette-q]");
+        if (!palBtn) return;
+        const qId = Number(palBtn.dataset.paletteQ);
+        setActiveQuestion(qId, true);
+      });
+    }
+
+    // Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      initResizer();
+      bindEvents();
+      renderAll();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
