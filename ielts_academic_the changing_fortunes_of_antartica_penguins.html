@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading Practice — The Changing Fortunes of Antarctic Penguins</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN TOKENS (CD-IELTS Authentic Palette)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --bg-header-accent: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-on-dark: #f8fafc;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --highlight-bg: #fef08a;
+      --highlight-hover: #fde047;
+      --spotlight-bg: #fbbf24;
+      --spotlight-ring: rgba(245, 158, 11, 0.45);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --base-font-size: 16px;
+      --passage-font-size: 1.05rem;
+      --passage-line-height: 1.78;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    body.large-text {
+      --base-font-size: 18px;
+      --passage-font-size: 1.22rem;
+      --passage-line-height: 1.85;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--base-font-size);
+      color: var(--text-primary);
+      background-color: var(--bg-app);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       TOP HEADER BAR
+       ========================================================================== */
+    .top-header {
+      background: var(--bg-header);
+      color: var(--text-on-dark);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .ielts-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.55rem;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .test-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Timer Box */
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--bg-header-accent);
+      border: 1px solid #334155;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    .timer-box.warning {
+      background: #7f1d1d;
+      border-color: #ef4444;
+      animation: pulseRed 1.5s infinite;
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.03em;
+      min-width: 3.4rem;
+      text-align: center;
+    }
+
+    .timer-box.warning .timer-display {
+      color: #fecaca;
+    }
+
+    .btn-header {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      padding: 0.36rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-header:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    .btn-header.active-toggle {
+      background: #2563eb;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .btn-icon-only {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-icon-only:hover {
+      background: #334155;
+    }
+
+    .btn-submit {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+      padding: 0.4rem 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-submit:hover {
+      background: #15803d;
+    }
+
+    .btn-restart {
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #ffffff;
+      padding: 0.4rem 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-restart:hover {
+      background: #1d4ed8;
+    }
+
+    /* ==========================================================================
+       REVIEW SUMMARY BANNER (Shown after submission)
+       ========================================================================== */
+    .results-banner {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 2px solid #bfdbfe;
+      padding: 0.85rem 1.25rem;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    .results-banner.visible {
+      display: block;
+    }
+
+    .results-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.45rem 0.9rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .score-pill-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-pill-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .score-pill-value.highlight-score {
+      color: var(--primary);
+    }
+
+    .review-hint {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+    }
+
+    /* ==========================================================================
+       MAIN SPLIT-SCREEN WORKSPACE
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 1.35rem 1.65rem 3rem;
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 50%;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .right-pane {
+      width: 50%;
+      background: var(--bg-app);
+    }
+
+    /* Draggable Resizer Handle */
+    .splitter {
+      width: 8px;
+      background: #e2e8f0;
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s;
+      user-select: none;
+    }
+
+    .splitter:hover, .splitter.dragging {
+      background: #cbd5e1;
+    }
+
+    .splitter::after {
+      content: "";
+      width: 2px;
+      height: 36px;
+      background: #64748b;
+      border-radius: 2px;
+      box-shadow: -2px 0 0 #94a3b8, 2px 0 0 #94a3b8;
+    }
+
+    /* ==========================================================================
+       LEFT PANE: READING PASSAGE STYLING
+       ========================================================================== */
+    .passage-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.55rem 0.9rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .passage-meta-bar strong {
+      color: var(--text-primary);
+    }
+
+    .highlight-tip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .tip-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background: var(--highlight-bg);
+      border: 1px solid #eab308;
+      border-radius: 2px;
+    }
+
+    .passage-title {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.28;
+      margin-bottom: 0.5rem;
+    }
+
+    .passage-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .passage-body p {
+      font-family: var(--font-serif);
+      font-size: var(--passage-font-size);
+      line-height: var(--passage-line-height);
+      color: #1e293b;
+      margin-bottom: 1.15rem;
+      text-align: left;
+    }
+
+    .passage-footnotes {
+      margin-top: 1.5rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       RIGHT PANE: QUESTION GROUPS & CARDS
+       ========================================================================== */
+    .question-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      margin-bottom: 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .group-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .group-instructions {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .group-instructions strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .question-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.85rem;
+      transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .question-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .question-card.active-card {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.14);
+      background: #ffffff;
+    }
+
+    .question-card.graded-correct {
+      border-color: var(--success-border);
+      background: #f0fdf4;
+    }
+
+    .question-card.graded-incorrect {
+      border-color: var(--danger-border);
+      background: #fef2f2;
+    }
+
+    .q-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.85rem;
+      height: 1.85rem;
+      padding: 0 0.45rem;
+      background: var(--bg-header);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .q-prompt-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      flex: 1;
+    }
+
+    .q-prompt-text {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      padding-top: 0.12rem;
+    }
+
+    .btn-flag {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 0.22rem 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .btn-flag:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .btn-flag.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    /* Input Controls */
+    .q-input-row {
+      padding-left: 2.5rem;
+    }
+
+    .text-answer-input {
+      width: 100%;
+      max-width: 340px;
+      padding: 0.52rem 0.75rem;
+      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .text-answer-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .text-answer-input:disabled {
+      background: #f1f5f9;
+      color: #334155;
+      cursor: not-allowed;
+    }
+
+    .inline-blank-input {
+      display: inline-block;
+      width: 185px;
+      max-width: 100%;
+      padding: 0.25rem 0.55rem;
+      margin: 0 0.25rem;
+      font-size: 0.94rem;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      color: var(--primary);
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 5px;
+      vertical-align: baseline;
+    }
+
+    .inline-blank-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .inline-blank-input:disabled {
+      background: #f1f5f9;
+      color: #1e293b;
+      cursor: not-allowed;
+    }
+
+    /* Radio & Select Support (for extensibility across IELTS task types) */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding-left: 2.5rem;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.7rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.93rem;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* ==========================================================================
+       REVIEW MODE FEEDBACK BOX ON EACH QUESTION CARD
+       ========================================================================== */
+    .review-feedback {
+      margin-top: 0.85rem;
+      margin-left: 2.5rem;
+      padding: 0.85rem 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+    }
+
+    .review-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .status-tag.correct {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .status-tag.incorrect {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .answer-comparison {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .ans-item span {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .ans-item strong {
+      color: var(--text-primary);
+    }
+
+    .ans-item.user-wrong strong {
+      color: var(--danger);
+      text-decoration: line-through;
+    }
+
+    .ans-item.official-ans strong {
+      color: var(--success);
+    }
+
+    .evidence-quote {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    .explanation-text {
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-bottom: 0.65rem;
+    }
+
+    .btn-locate {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .btn-locate:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HIGHLIGHTING & EVIDENCE SPOTLIGHT STYLES
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-bg);
+      color: inherit;
+      padding: 0.06em 0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    mark.user-highlight:hover {
+      background-color: var(--highlight-hover);
+      text-decoration: underline dotted #854d0e;
+    }
+
+    mark.evidence-spotlight {
+      background-color: var(--spotlight-bg);
+      color: #0f172a;
+      padding: 0.12em 0.2em;
+      border-radius: 4px;
+      box-shadow: 0 0 0 3px var(--spotlight-ring);
+      font-weight: 600;
+      animation: spotlightPulse 1.6s ease-in-out 2;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.15); }
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR & QUESTION PALETTE
+       ========================================================================== */
+    .bottom-nav {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+      z-index: 20;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .part-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.38rem 0.8rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .part-tab.active {
+      background: var(--bg-header);
+      border-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    .palette-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .palette-pill {
+      position: relative;
+      min-width: 2rem;
+      height: 2rem;
+      padding: 0 0.4rem;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .palette-pill:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .palette-pill.answered {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1e3a8a;
+    }
+
+    .palette-pill.active {
+      outline: 2px solid var(--bg-header);
+      outline-offset: 1px;
+    }
+
+    .palette-pill.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      font-size: 0.68rem;
+      color: #d97706;
+      background: #fffbeb;
+      border-radius: 50%;
+      line-height: 1;
+      padding: 1px;
+    }
+
+    .palette-pill.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .palette-pill.incorrect {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .palette-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+    }
+
+    .legend-dot.ans {
+      background: #dbeafe;
+      border-color: #3b82f6;
+    }
+
+    /* ==========================================================================
+       CUSTOM MODAL DIALOG (Replaces browser alert/confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.65rem;
+    }
+
+    .btn-modal-cancel {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-modal-confirm {
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS (Mobile & Tablet Stacked View)
+       ========================================================================== */
+    @media (max-width: 900px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+
+      .top-header {
+        flex-wrap: wrap;
+        padding: 0.65rem 0.9rem;
+      }
+
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .left-pane, .right-pane {
+        width: 100% !important;
+        height: auto;
+        overflow-y: visible;
+        padding: 1.1rem 1rem 1.75rem;
+      }
+
+      .left-pane {
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .splitter {
+        display: none;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+        flex-wrap: wrap;
+        padding: 0.55rem 0.85rem;
+        gap: 0.5rem;
+      }
+
+      .palette-legend {
+        display: none;
+      }
+
+      .q-input-row, .review-feedback, .options-list {
+        padding-left: 0;
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP HEADER BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand-group">
+      <span class="ielts-badge">IELTS ACADEMIC</span>
+      <h1 class="test-title" id="headerTestTitle">Reading Practice Test</h1>
+    </div>
+
+    <div class="header-controls">
+      <!-- Countdown Timer -->
+      <div class="timer-box" id="timerBox" title="Remaining time">
+        <span aria-hidden="true">⏱</span>
+        <span class="timer-display" id="timerDisplay">15:00</span>
+        <button type="button" class="btn-icon-only" id="btnPauseResume" title="Pause or Resume Timer">Pause</button>
+        <button type="button" class="btn-icon-only" id="btnResetTimer" title="Reset Timer">Reset</button>
+      </div>
+
+      <!-- Text Size Toggle -->
+      <button type="button" class="btn-header" id="btnTextSize" title="Toggle Normal / Large Text">
+        <span>Aa</span> <span id="textSizeLabel">Text: Normal</span>
+      </button>
+
+      <!-- Clear All Highlights -->
+      <button type="button" class="btn-header" id="btnClearHighlights" title="Remove all highlighted text">
+        <span>🖍</span> <span>Clear Highlights</span>
+      </button>
+
+      <!-- Submit or Restart -->
+      <button type="button" class="btn-header btn-submit" id="btnSubmitTest">
+        Submit Test
+      </button>
+      <button type="button" class="btn-header btn-restart" id="btnRestartTest" style="display:none;">
+        Restart / Try Again
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SCORE & REVIEW SUMMARY BANNER (Hidden until test is submitted)
+       ======================================================================== -->
+  <section class="results-banner" id="resultsBanner" aria-live="polite">
+    <div class="results-inner">
+      <div class="score-cards" id="scoreCardsContainer">
+        <!-- Populated dynamically on submission -->
+      </div>
+      <div class="review-hint">
+        <strong>Review Mode Active:</strong> Inspect each question card below for official answers, verbatim passage evidence, and click <em>Locate in Passage</em> to spotlight the source sentence.
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SPLIT-SCREEN DUAL-PANE WORKSPACE
+       ======================================================================== -->
+  <main class="workspace" id="workspace">
+    <!-- Left Pane: Reading Passage -->
+    <section class="pane left-pane" id="leftPane" aria-label="Reading Passage">
+      <div class="passage-meta-bar">
+        <span id="passageMetaInfo"><strong>Reading Passage 1</strong> &bull; Questions 1–10</span>
+        <span class="highlight-tip"><span class="tip-swatch"></span> Select text anywhere to highlight (click highlight to remove)</span>
+      </div>
+      <article id="passageContent">
+        <!-- Passage rendered dynamically from TEST_DATA -->
+      </article>
+    </section>
+
+    <!-- Draggable Splitter Handle -->
+    <div class="splitter" id="paneSplitter" role="separator" aria-orientation="vertical" aria-label="Resize reading and question panes" tabindex="0"></div>
+
+    <!-- Right Pane: Questions -->
+    <section class="pane right-pane" id="rightPane" aria-label="Questions">
+      <div id="questionsContainer">
+        <!-- Question groups and cards rendered dynamically from TEST_DATA -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION BAR & DYNAMIC QUESTION PALETTE
+       ======================================================================== -->
+  <footer class="bottom-nav">
+    <div class="part-tabs" id="partTabs">
+      <!-- Part tabs rendered dynamically -->
+    </div>
+
+    <div class="palette-wrapper" id="questionPalette" aria-label="Question Navigation Palette">
+      <!-- Question pills rendered dynamically -->
+    </div>
+
+    <div class="palette-legend" id="paletteLegend">
+      <span class="legend-item"><span class="legend-dot"></span> Unanswered</span>
+      <span class="legend-item"><span class="legend-dot ans"></span> Answered</span>
+      <span class="legend-item"><span style="color:#d97706;font-weight:700;">★</span> Flagged</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CONFIRMATION / NOTIFICATION MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modalTitle">Confirm Action</h2>
+      <p class="modal-body" id="modalBody">Are you sure?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" id="modalCancel">Cancel</button>
+        <button type="button" class="btn-modal-confirm" id="modalConfirm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION DATA & LOGIC
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * 1. HARD-CODED TEST DATA (TEST_DATA)
+     * Source: "The changing fortunes of Antarctic penguins" (Unit 1 - Reading)
+     * ========================================================================
+     */
+    const TEST_DATA = {
+      title: "Unit 1 — The Changing Fortunes of Antarctic Penguins",
+      secondsPerQuestion: 90, // 1.5 minutes per question -> 15:00 for 10 questions
+      parts: [
+        {
+          id: 1,
+          label: "Part 1",
+          title: "The changing fortunes of Antarctic penguins",
+          subtitle: "Robert Gates explains how climate change has started to affect the natural habitat of the Adélie penguin",
+          suggestedMinutes: 15,
+          paragraphs: [
+            "The effects of climate change are complex, with scientists constantly trying to understand how ecosystems are affected. Nowhere is this more so than in the Antarctic - a place where no humans live permanently, but which nevertheless is undergoing change due to human interference.",
+            "Over the last five years, scientists have been examining the populations of different types of penguin that inhabit the Antarctic continent. In particular, they have been looking at penguins living on Ross Island - a huge island connected to the Antarctic mainland by a permanent sheet of ice, and formed from four large volcanoes, one of which is still active. On the western side of Ross Island is Cape Royds, home to a colony of Adélie penguins. In 2000, there were estimated to be about 4,000 Adélie nests, but a survey carried out in the last few months found that the number had fallen to 2,100.",
+            "Scientists say there are two main reasons for the population decline in this part of Ross Island. Firstly, Adélies cannot lay their eggs directly onto ice or snow. However, the average winter air temperature of the area has risen in the past half century. This causes more snow to fall, which buries the rocks on which Adélie penguins would typically construct their nests. Secondly, after a female Adélie lays her egg, she walks to the sea in search of food, while the male remains behind to hatch the egg. As soon as the female reaches an area of open sea, she will dive into the water and start feeding. When the female returns with fish for the penguin chick to eat, the hungry male also hurries off to reach the sea. In previous centuries, the walk would have been relatively short, between 15 and 20 kilometres. But in 2000, a large iceberg blocked the mouth of McMurdo Sound, where many Adélie penguins went to find food. At the same time, the ice in the bay at Cape Royds failed to break up as it had done in the past. This meant the Adélies then had to walk much further over the ice - often up to 75 kilometres - before they could reach the ocean. The result was often that the parent waiting on the nest became too hungry to wait any longer, and the eggs were abandoned.",
+            "Elsewhere on Ross Island, in contrast to McMurdo Sound, the situation is more encouraging. At Cape Crozier, Adélie penguins are thriving. The colony is now thought to have an estimated 230,000 breeding pairs, an upturn of 20% over the last three decades. Penguins nesting on this part of Ross Island may actually be benefiting from human activity, scientists suspect. In 1996, a fishing company opened near the area, and started fishing for vast quantities of Chilean sea bass - otherwise known as the Patagonian toothfish. As both the Adélies and the sea bass eat silverfish, competition for this food source has now been dramatically reduced, and this may partly explain why penguin numbers have risen at Cape Crozier.",
+            "However, it isn't fish, but krill - tiny, shrimp-like creatures that live just below the pieces of ice that float on the sea that form the largest part of an Adélie's diet. Unfortunately, krill numbers are also declining rapidly. Dr So Kawaguchi, a biologist working for the Australian government's Antarctic Division, suspects he knows the main reason behind this. He accepts that commercial fishing is partly responsible for huge amounts of krill being removed from the sea, but he points to rising levels of carbon dioxide as the chief cause. It is this which is making the waters of the Antarctic more acidic, in turn preventing the krill eggs from hatching. Diminishing levels of krill not only mean less food for penguins. Digesting up to 40 million of these tiny animals per day, most whales depend on them for survival, too. Also, thanks to their more diverse diet, Gentoo penguins, a species which eats squid and small crab-like creatures as well as krill, have hardly been affected by this situation. In fact, their numbers appear to be on the rise. Other species, such as the Chinstrap and Emperor penguins, however, have the same narrow diet as Adélies.",
+            "Scientists are now concerned that Adélie penguins will be forced to move further south in search of more suitable breeding and feeding locations. A team made up of researchers from Stanford University, USA, and the British Antarctic Survey have recently used geolocation sensors attached to a number of penguins to track them in order to better understand their patterns of migration. They know that Adélie penguins leave their nesting areas in February to begin the slow march north to avoid the darkest time of the year. Around 480 kilometres from completely open water, they stop on the floating sea ice to spend time feeding and increase their body weight. They then turn around, and march back to the nesting areas a journey of about 13,000 kilometres in total. Scientists also know that Adélies have never lived further south of Cape Royd, and suspect that this is because they need light in order to navigate and search for food. It also allows them to spot such predators as the skua – a large bird that can easily kill young penguins. So, will the Adélies be able to adapt, move further south, and live in a darker environment? Scientists doubt that this kind of evolutionary change can happen in a short time."
+          ],
+          footnotes: []
+        }
+      ],
+      questionGroups: [
+        {
+          id: "group-1-5",
+          part: 1,
+          title: "Questions 1 – 5",
+          instructions: "Answer the questions below. Choose <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> from the passage for each answer.",
+          questionIds: [1, 2, 3, 4, 5]
+        },
+        {
+          id: "group-6-10",
+          part: 1,
+          title: "Questions 6 – 10",
+          instructions: "Complete the sentences below. Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.",
+          questionIds: [6, 7, 8, 9, 10]
+        }
+      ],
+      questions: [
+        {
+          id: 1,
+          part: 1,
+          type: "short_answer",
+          prompt: "What geographical features have created the land of Ross Island?",
+          options: null,
+          answer: "four volcanoes",
+          acceptableAnswers: ["four volcanoes", "four large volcanoes", "4 volcanoes", "4 large volcanoes"],
+          evidence: "In particular, they have been looking at penguins living on Ross Island - a huge island connected to the Antarctic mainland by a permanent sheet of ice, and formed from four large volcanoes, one of which is still active.",
+          explanation: "Paragraph 2 states that Ross Island was 'formed from four large volcanoes'. Obeying the two-word/number limit gives 'four volcanoes'."
+        },
+        {
+          id: 2,
+          part: 1,
+          type: "short_answer",
+          prompt: "How many Adélie penguin nests were counted at Cape Royds?",
+          options: null,
+          answer: "2,100",
+          acceptableAnswers: ["2,100", "2100"],
+          evidence: "In 2000, there were estimated to be about 4,000 Adélie nests, but a survey carried out in the last few months found that the number had fallen to 2,100.",
+          explanation: "While there were about 4,000 nests estimated in 2000, the recent survey counted 2,100 nests at Cape Royds."
+        },
+        {
+          id: 3,
+          part: 1,
+          type: "short_answer",
+          prompt: "On what type of surface do Adélie penguins usually choose to build their nests?",
+          options: null,
+          answer: "rocks",
+          acceptableAnswers: ["rocks", "the rocks", "rock"],
+          evidence: "This causes more snow to fall, which buries the rocks on which Adélie penguins would typically construct their nests.",
+          explanation: "Paragraph 3 explains that Adélies cannot lay eggs on ice or snow and 'typically construct their nests' on rocks."
+        },
+        {
+          id: 4,
+          part: 1,
+          type: "short_answer",
+          prompt: "What has, in the past, prevented penguins from reaching the open sea in the McMurdo Sound?",
+          options: null,
+          answer: "a large iceberg",
+          acceptableAnswers: ["a large iceberg", "large iceberg", "iceberg", "an iceberg"],
+          evidence: "But in 2000, a large iceberg blocked the mouth of McMurdo Sound, where many Adélie penguins went to find food.",
+          explanation: "In 2000, 'a large iceberg' blocked the entrance to McMurdo Sound, cutting off direct access to the open sea."
+        },
+        {
+          id: 5,
+          part: 1,
+          type: "short_answer",
+          prompt: "Approximately, what distance did Adélie penguins then have to travel to get to the sea?",
+          options: null,
+          answer: "75 kilometres",
+          acceptableAnswers: ["75 kilometres", "75 kilometers", "75 km", "75km"],
+          evidence: "This meant the Adélies then had to walk much further over the ice - often up to 75 kilometres - before they could reach the ocean.",
+          explanation: "Instead of their usual 15–20 km walk, the blockage forced the penguins to travel 'up to 75 kilometres' over the ice."
+        },
+        {
+          id: 6,
+          part: 1,
+          type: "sentence_completion",
+          prompt: "The Adélie penguin population has increased in the part of Ross Island known as ______.",
+          options: null,
+          answer: "Cape Crozier",
+          acceptableAnswers: ["Cape Crozier"],
+          evidence: "At Cape Crozier, Adélie penguins are thriving. The colony is now thought to have an estimated 230,000 breeding pairs, an upturn of 20% over the last three decades.",
+          explanation: "Paragraph 4 contrasts McMurdo Sound with Cape Crozier, where the Adélie penguin colony has increased by 20%."
+        },
+        {
+          id: 7,
+          part: 1,
+          type: "sentence_completion",
+          prompt: "Both Adélie penguins and the Chilean sea bass feed on ______.",
+          options: null,
+          answer: "silverfish",
+          acceptableAnswers: ["silverfish"],
+          evidence: "As both the Adélies and the sea bass eat silverfish, competition for this food source has now been dramatically reduced, and this may partly explain why penguin numbers have risen at Cape Crozier.",
+          explanation: "Paragraph 4 explicitly notes that 'both the Adélies and the sea bass eat silverfish'."
+        },
+        {
+          id: 8,
+          part: 1,
+          type: "sentence_completion",
+          prompt: "Dr Kawaguchi believes that an increase in ______ is the main reason for declining numbers of krill.",
+          options: null,
+          answer: "carbon dioxide",
+          acceptableAnswers: ["carbon dioxide", "co2"],
+          evidence: "He accepts that commercial fishing is partly responsible for huge amounts of krill being removed from the sea, but he points to rising levels of carbon dioxide as the chief cause.",
+          explanation: "Dr So Kawaguchi identifies 'rising levels of carbon dioxide' (making Antarctic waters more acidic) as the chief cause of krill decline."
+        },
+        {
+          id: 9,
+          part: 1,
+          type: "sentence_completion",
+          prompt: "Unlike Adélie penguins, ______ have seen their population grow because they eat a wider variety of food.",
+          options: null,
+          answer: "Gentoo penguins",
+          acceptableAnswers: ["Gentoo penguins", "gentoos"],
+          evidence: "Also, thanks to their more diverse diet, Gentoo penguins, a species which eats squid and small crab-like creatures as well as krill, have hardly been affected by this situation. In fact, their numbers appear to be on the rise.",
+          explanation: "Paragraph 5 explains that Gentoo penguins have a 'more diverse diet' (squid, crab-like creatures, and krill) and their numbers 'appear to be on the rise'."
+        },
+        {
+          id: 10,
+          part: 1,
+          type: "sentence_completion",
+          prompt: "Adélie penguins rely on ______ to find their way, hunt, and detect threats such as the skua.",
+          options: null,
+          answer: "light",
+          acceptableAnswers: ["light"],
+          evidence: "Scientists also know that Adélies have never lived further south of Cape Royd, and suspect that this is because they need light in order to navigate and search for food. It also allows them to spot such predators as the skua – a large bird that can easily kill young penguins.",
+          explanation: "Paragraph 6 notes that Adélie penguins 'need light in order to navigate and search for food' and to spot predators like the skua."
+        }
+      ]
+    };
+
+    /**
+     * ========================================================================
+     * 2. APPLICATION STATE
+     * ========================================================================
+     */
+    const totalQuestions = TEST_DATA.questions.length;
+    const initialDurationSeconds = totalQuestions * TEST_DATA.secondsPerQuestion;
+
+    const state = {
+      currentPart: TEST_DATA.parts[0].id,
+      activeQuestionId: TEST_DATA.questions[0].id,
+      answers: {},             // { [questionId]: string }
+      flagged: {},             // { [questionId]: boolean }
+      isSubmitted: false,
+      gradingResults: {},      // { [questionId]: { isCorrect, userAnswer, officialAnswer } }
+      totalSeconds: initialDurationSeconds,
+      remainingSeconds: initialDurationSeconds,
+      timerPaused: false,
+      timerInterval: null,
+      largeText: false,
+      // Persist user highlights per part: { [partId]: { passageHTML: string, questionsHTML: string } }
+      savedHighlights: {}
+    };
+
+    /**
+     * ========================================================================
+     * 3. DOM ELEMENT REFERENCES
+     * ========================================================================
+     */
+    const els = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      timerBox: document.getElementById("timerBox"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      btnPauseResume: document.getElementById("btnPauseResume"),
+      btnResetTimer: document.getElementById("btnResetTimer"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      textSizeLabel: document.getElementById("textSizeLabel"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+      btnRestartTest: document.getElementById("btnRestartTest"),
+      resultsBanner: document.getElementById("resultsBanner"),
+      scoreCardsContainer: document.getElementById("scoreCardsContainer"),
+      workspace: document.getElementById("workspace"),
+      leftPane: document.getElementById("leftPane"),
+      rightPane: document.getElementById("rightPane"),
+      paneSplitter: document.getElementById("paneSplitter"),
+      passageMetaInfo: document.getElementById("passageMetaInfo"),
+      passageContent: document.getElementById("passageContent"),
+      questionsContainer: document.getElementById("questionsContainer"),
+      partTabs: document.getElementById("partTabs"),
+      questionPalette: document.getElementById("questionPalette"),
+      paletteLegend: document.getElementById("paletteLegend"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalCancel: document.getElementById("modalCancel"),
+      modalConfirm: document.getElementById("modalConfirm")
+    };
+
+    /**
+     * ========================================================================
+     * 4. INITIALIZATION & RENDERING
+     * ========================================================================
+     */
+    function init() {
+      els.headerTestTitle.textContent = TEST_DATA.title;
+      renderPartTabs();
+      renderCurrentPart();
+      renderQuestionPalette();
+      startTimer();
+      setupResizer();
+      setupHighlighting();
+      setupHeaderEvents();
+    }
+
+    /**
+     * Renders dynamic part tabs in the bottom navigation bar.
+     */
+    function renderPartTabs() {
+      els.partTabs.innerHTML = "";
+      TEST_DATA.parts.forEach((part) => {
+        const partQuestions = TEST_DATA.questions.filter((q) => q.part === part.id);
+        const firstQ = partQuestions[0]?.id ?? "";
+        const lastQ = partQuestions[partQuestions.length - 1]?.id ?? "";
+        const rangeLabel = firstQ === lastQ ? `Q${firstQ}` : `Questions ${firstQ}–${lastQ}`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `part-tab ${part.id === state.currentPart ? "active" : ""}`;
+        btn.textContent = `${part.label}: ${rangeLabel}`;
+        btn.addEventListener("click", () => switchPart(part.id));
+        els.partTabs.appendChild(btn);
+      });
+    }
+
+    /**
+     * Saves highlights for the outgoing part and renders the incoming part.
+     */
+    function switchPart(partId) {
+      if (partId === state.currentPart) return;
+      saveCurrentPartHighlights();
+      state.currentPart = partId;
+      renderPartTabs();
+      renderCurrentPart();
+      renderQuestionPalette();
+      els.leftPane.scrollTop = 0;
+      els.rightPane.scrollTop = 0;
+    }
+
+    function saveCurrentPartHighlights() {
+      state.savedHighlights[state.currentPart] = {
+        passageHTML: els.passageContent.innerHTML
+      };
+    }
+
+    /**
+     * Renders the active reading passage (left pane) and question groups (right pane).
+     */
+    function renderCurrentPart() {
+      const partObj = TEST_DATA.parts.find((p) => p.id === state.currentPart);
+      if (!partObj) return;
+
+      const partQuestions = TEST_DATA.questions.filter((q) => q.part === partObj.id);
+      const firstQ = partQuestions[0]?.id ?? 1;
+      const lastQ = partQuestions[partQuestions.length - 1]?.id ?? totalQuestions;
+
+      els.passageMetaInfo.innerHTML = `<strong>Reading Passage ${partObj.id}</strong> &bull; Questions ${firstQ}–${lastQ} &bull; Suggested time: ${partObj.suggestedMinutes} mins`;
+
+      // Render Left Pane Passage (restore saved highlights if available)
+      if (state.savedHighlights[partObj.id]?.passageHTML) {
+        els.passageContent.innerHTML = state.savedHighlights[partObj.id].passageHTML;
+      } else {
+        let html = `<h2 class="passage-title">${escapeHTML(partObj.title)}</h2>`;
+        if (partObj.subtitle) {
+          html += `<p class="passage-subtitle">${escapeHTML(partObj.subtitle)}</p>`;
+        }
+        html += `<div class="passage-body">`;
+        partObj.paragraphs.forEach((para) => {
+          html += `<p>${escapeHTML(para)}</p>`;
+        });
+        html += `</div>`;
+        if (partObj.footnotes && partObj.footnotes.length > 0) {
+          html += `<div class="passage-footnotes">${partObj.footnotes.map((fn) => `<p>${escapeHTML(fn)}</p>`).join("")}</div>`;
+        }
+        els.passageContent.innerHTML = html;
+      }
+
+      // Render Right Pane Question Groups
+      const groups = TEST_DATA.questionGroups.filter((g) => g.part === partObj.id);
+      els.questionsContainer.innerHTML = "";
+
+      groups.forEach((group) => {
+        const groupEl = document.createElement("div");
+        groupEl.className = "question-group";
+        groupEl.innerHTML = `
+          <div class="group-header">
+            <h3 class="group-title">${escapeHTML(group.title)}</h3>
+            <p class="group-instructions">${group.instructions}</p>
+          </div>
+        `;
+
+        group.questionIds.forEach((qId) => {
+          const q = TEST_DATA.questions.find((item) => item.id === qId);
+          if (!q) return;
+          groupEl.appendChild(createQuestionCard(q));
+        });
+
+        els.questionsContainer.appendChild(groupEl);
+      });
+    }
+
+    /**
+     * Builds a single interactive Question Card element.
+     */
+    function createQuestionCard(q) {
+      const card = document.createElement("div");
+      card.className = "question-card";
+      card.id = `question-card-${q.id}`;
+      if (q.id === state.activeQuestionId) {
+        card.classList.add("active-card");
+      }
+
+      if (state.isSubmitted && state.gradingResults[q.id]) {
+        card.classList.add(state.gradingResults[q.id].isCorrect ? "graded-correct" : "graded-incorrect");
+      }
+
+      const isFlagged = !!state.flagged[q.id];
+      const currentVal = state.answers[q.id] || "";
+
+      // Top row: Number badge + Prompt (or Sentence with inline blank) + Flag button
+      const topRow = document.createElement("div");
+      topRow.className = "q-card-top";
+
+      const promptWrap = document.createElement("div");
+      promptWrap.className = "q-prompt-wrap";
+
+      const badge = document.createElement("span");
+      badge.className = "q-number-badge";
+      badge.textContent = q.id;
+      promptWrap.appendChild(badge);
+
+      const promptDiv = document.createElement("div");
+      promptDiv.className = "q-prompt-text";
+
+      if (q.type === "sentence_completion" && q.prompt.includes("______")) {
+        const parts = q.prompt.split("______");
+        promptDiv.appendChild(document.createTextNode(parts[0]));
+
+        const inlineInput = document.createElement("input");
+        inlineInput.type = "text";
+        inlineInput.className = "inline-blank-input";
+        inlineInput.placeholder = `Answer ${q.id}`;
+        inlineInput.setAttribute("aria-label", `Question ${q.id} answer`);
+        inlineInput.value = currentVal;
+        inlineInput.disabled = state.isSubmitted;
+        inlineInput.addEventListener("focus", () => setActiveQuestion(q.id));
+        inlineInput.addEventListener("input", (e) => handleAnswerInput(q.id, e.target.value));
+        promptDiv.appendChild(inlineInput);
+
+        promptDiv.appendChild(document.createTextNode(parts[1] || ""));
+      } else {
+        promptDiv.textContent = q.prompt;
+      }
+
+      promptWrap.appendChild(promptDiv);
+      topRow.appendChild(promptWrap);
+
+      // Flag button
+      const flagBtn = document.createElement("button");
+      flagBtn.type = "button";
+      flagBtn.className = `btn-flag ${isFlagged ? "flagged" : ""}`;
+      flagBtn.innerHTML = `<span>${isFlagged ? "★" : "☆"}</span> <span>${isFlagged ? "Flagged" : "Flag"}</span>`;
+      flagBtn.title = "Flag question for review";
+      flagBtn.addEventListener("click", () => toggleFlag(q.id));
+      topRow.appendChild(flagBtn);
+
+      card.appendChild(topRow);
+
+      // Input control for non-inline question types
+      if (q.type === "short_answer" || (q.type === "sentence_completion" && !q.prompt.includes("______"))) {
+        const inputRow = document.createElement("div");
+        inputRow.className = "q-input-row";
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "text-answer-input";
+        input.placeholder = "Type your answer here...";
+        input.setAttribute("aria-label", `Question ${q.id} answer`);
+        input.value = currentVal;
+        input.disabled = state.isSubmitted;
+        input.addEventListener("focus", () => setActiveQuestion(q.id));
+        input.addEventListener("input", (e) => handleAnswerInput(q.id, e.target.value));
+
+        inputRow.appendChild(input);
+        card.appendChild(inputRow);
+      } else if (Array.isArray(q.options) && q.options.length > 0) {
+        const optList = document.createElement("div");
+        optList.className = "options-list";
+        q.options.forEach((opt) => {
+          const label = document.createElement("label");
+          label.className = "option-label";
+          const radio = document.createElement("input");
+          radio.type = "radio";
+          radio.name = `q_${q.id}`;
+          radio.value = opt;
+          radio.checked = currentVal === opt;
+          radio.disabled = state.isSubmitted;
+          radio.addEventListener("change", () => {
+            setActiveQuestion(q.id);
+            handleAnswerInput(q.id, opt);
+          });
+          label.appendChild(radio);
+          label.appendChild(document.createTextNode(opt));
+          optList.appendChild(label);
+        });
+        card.appendChild(optList);
+      }
+
+      // Review Mode Feedback Section (Visible only after submission)
+      if (state.isSubmitted && state.gradingResults[q.id]) {
+        const res = state.gradingResults[q.id];
+        const reviewBox = document.createElement("div");
+        reviewBox.className = "review-feedback";
+
+        const userDisplay = res.userAnswer ? escapeHTML(res.userAnswer) : "<em>(No answer provided)</em>";
+
+        reviewBox.innerHTML = `
+          <div class="review-status-row">
+            <span class="status-tag ${res.isCorrect ? "correct" : "incorrect"}">
+              ${res.isCorrect ? "✓ Correct" : "✕ Incorrect"}
+            </span>
+          </div>
+          <div class="answer-comparison">
+            <div class="ans-item ${res.isCorrect ? "" : "user-wrong"}">
+              <span>Your Answer: </span><strong>${userDisplay}</strong>
+            </div>
+            <div class="ans-item official-ans">
+              <span>Official Answer: </span><strong>${escapeHTML(res.officialAnswer)}</strong>
+            </div>
+          </div>
+          <div class="evidence-quote">
+            “${escapeHTML(q.evidence)}”
+          </div>
+          <p class="explanation-text">${escapeHTML(q.explanation)}</p>
+        `;
+
+        const locateBtn = document.createElement("button");
+        locateBtn.type = "button";
+        locateBtn.className = "btn-locate";
+        locateBtn.innerHTML = `<span>🔍</span> <span>Locate in Passage</span>`;
+        locateBtn.addEventListener("click", () => locateEvidenceInPassage(q));
+        reviewBox.appendChild(locateBtn);
+
+        card.appendChild(reviewBox);
+      }
+
+      return card;
+    }
+
+    /**
+     * Updates user answer state and refreshes bottom question palette.
+     */
+    function handleAnswerInput(questionId, value) {
+      state.answers[questionId] = value;
+      renderQuestionPalette();
+    }
+
+    /**
+     * Toggles Flag state on a question and updates UI.
+     */
+    function toggleFlag(questionId) {
+      state.flagged[questionId] = !state.flagged[questionId];
+      const card = document.getElementById(`question-card-${questionId}`);
+      if (card) {
+        const flagBtn = card.querySelector(".btn-flag");
+        if (flagBtn) {
+          const flagged = state.flagged[questionId];
+          flagBtn.classList.toggle("flagged", flagged);
+          flagBtn.innerHTML = `<span>${flagged ? "★" : "☆"}</span> <span>${flagged ? "Flagged" : "Flag"}</span>`;
+        }
+      }
+      renderQuestionPalette();
+    }
+
+    /**
+     * Sets active question highlight and scrolls smoothly to its card.
+     */
+    function setActiveQuestion(questionId, shouldScroll = false) {
+      state.activeQuestionId = questionId;
+      document.querySelectorAll(".question-card").forEach((el) => el.classList.remove("active-card"));
+      const targetCard = document.getElementById(`question-card-${questionId}`);
+      if (targetCard) {
+        targetCard.classList.add("active-card");
+        if (shouldScroll) {
+          targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      renderQuestionPalette();
+    }
+
+    /**
+     * Renders dynamic bottom question palette pills (1..N).
+     */
+    function renderQuestionPalette() {
+      els.questionPalette.innerHTML = "";
+      TEST_DATA.questions.forEach((q) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "palette-pill";
+        pill.textContent = q.id;
+        pill.setAttribute("aria-label", `Jump to Question ${q.id}`);
+
+        const hasAnswer = (state.answers[q.id] || "").trim().length > 0;
+        if (state.isSubmitted && state.gradingResults[q.id]) {
+          pill.classList.add(state.gradingResults[q.id].isCorrect ? "correct" : "incorrect");
+        } else if (hasAnswer) {
+          pill.classList.add("answered");
+        }
+
+        if (state.flagged[q.id]) {
+          pill.classList.add("flagged");
+        }
+
+        if (q.id === state.activeQuestionId) {
+          pill.classList.add("active");
+        }
+
+        pill.addEventListener("click", () => {
+          if (q.part !== state.currentPart) {
+            switchPart(q.part);
+          }
+          setActiveQuestion(q.id, true);
+        });
+
+        els.questionPalette.appendChild(pill);
+      });
+    }
+
+    /**
+     * ========================================================================
+     * 5. DUAL-PANE TEXT HIGHLIGHTING ENGINE
+     * Safely wraps selected text across both panes without breaking inputs/DOM.
+     * ========================================================================
+     */
+    function setupHighlighting() {
+      const handleSelectionHighlight = (paneEl) => {
+        paneEl.addEventListener("mouseup", (e) => {
+          // Ignore clicks inside interactive form controls
+          if (e.target.closest("input, select, textarea, button, label")) return;
+
+          const selection = window.getSelection();
+          if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+          const selectedText = selection.toString().trim();
+          if (!selectedText) return;
+
+          const range = selection.getRangeAt(0);
+          // Ensure selection stays strictly within this pane
+          if (!paneEl.contains(range.commonAncestorContainer)) return;
+
+          applyHighlightToRange(range, paneEl);
+          selection.removeAllRanges();
+
+          if (paneEl === els.leftPane) {
+            saveCurrentPartHighlights();
+          }
+        });
+
+        // Clicking an existing user highlight removes it cleanly
+        paneEl.addEventListener("click", (e) => {
+          const mark = e.target.closest("mark.user-highlight");
+          if (!mark) return;
+          // Do not trigger removal if the user was dragging to select text
+          const sel = window.getSelection();
+          if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
+
+          const parent = mark.parentNode;
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+
+          if (paneEl === els.leftPane) {
+            saveCurrentPartHighlights();
+          }
+        });
+      };
+
+      handleSelectionHighlight(els.leftPane);
+      handleSelectionHighlight(els.rightPane);
+    }
+
+    /**
+     * Walks text nodes intersecting the selection Range and wraps each valid segment
+     * in <mark class="user-highlight">, skipping form inputs/buttons/existing marks.
+     */
+    function applyHighlightToRange(range, container) {
+      const rootNode = range.commonAncestorContainer.nodeType === Node.TEXT_NODE
+        ? range.commonAncestorContainer.parentNode
+        : range.commonAncestorContainer;
+
+      const walker = document.createTreeWalker(
+        rootNode,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const parent = node.parentElement;
+            if (!parent || !container.contains(parent)) return NodeFilter.FILTER_REJECT;
+            if (parent.closest("input, select, textarea, button, label, mark.user-highlight, .passage-meta-bar, .review-feedback")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        textNodes.push(current);
+      }
+
+      textNodes.forEach((textNode) => {
+        let startOffset = 0;
+        let endOffset = textNode.nodeValue.length;
+
+        if (textNode === range.startContainer) {
+          startOffset = range.startOffset;
+        }
+        if (textNode === range.endContainer) {
+          endOffset = range.endOffset;
+        }
+
+        if (startOffset >= endOffset) return;
+
+        const subRange = document.createRange();
+        subRange.setStart(textNode, startOffset);
+        subRange.setEnd(textNode, endOffset);
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        try {
+          subRange.surroundContents(mark);
+        } catch (err) {
+          // Fallback if partial node boundary edge case occurs
+        }
+      });
+    }
+
+    /**
+     * Removes all user highlights across both panes.
+     */
+    function clearAllHighlights() {
+      document.querySelectorAll("mark.user-highlight").forEach((mark) => {
+        const parent = mark.parentNode;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        parent.normalize();
+      });
+      state.savedHighlights = {};
+    }
+
+    /**
+     * ========================================================================
+     * 6. EVIDENCE LOCATOR IN REVIEW MODE
+     * Switches to the question's passage, finds exact verbatim evidence string
+     * even across existing user highlights, spotlights it, and scrolls smoothly.
+     * ========================================================================
+     */
+    function locateEvidenceInPassage(question) {
+      if (question.part !== state.currentPart) {
+        switchPart(question.part);
+      }
+
+      // Clear any previous spotlight
+      els.passageContent.querySelectorAll("mark.evidence-spotlight").forEach((el) => {
+        const parent = el.parentNode;
+        while (el.firstChild) {
+          parent.insertBefore(el.firstChild, el);
+        }
+        parent.removeChild(el);
+        parent.normalize();
+      });
+
+      const targetText = question.evidence.trim();
+      const paragraphs = els.passageContent.querySelectorAll(".passage-body p, .passage-footnotes p");
+      let spotlightElement = null;
+
+      for (const p of paragraphs) {
+        const fullText = p.textContent;
+        const matchIndex = fullText.indexOf(targetText);
+        if (matchIndex !== -1) {
+          spotlightElement = wrapSubstringInElement(p, matchIndex, matchIndex + targetText.length);
+          break;
+        }
+      }
+
+      if (spotlightElement) {
+        spotlightElement.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    /**
+     * Maps character offsets [startChar, endChar) across descendant text nodes
+     * inside an element and wraps them cleanly in <mark class="evidence-spotlight">.
+     */
+    function wrapSubstringInElement(rootEl, startChar, endChar) {
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
+      const segments = [];
+      let charCount = 0;
+      let node;
+
+      while ((node = walker.nextNode())) {
+        const len = node.nodeValue.length;
+        const nodeStart = charCount;
+        const nodeEnd = charCount + len;
+
+        if (nodeEnd > startChar && nodeStart < endChar) {
+          segments.push({
+            node,
+            localStart: Math.max(0, startChar - nodeStart),
+            localEnd: Math.min(len, endChar - nodeStart)
+          });
+        }
+        charCount = nodeEnd;
+      }
+
+      let firstMark = null;
+      segments.forEach(({ node, localStart, localEnd }) => {
+        if (localStart >= localEnd) return;
+        const r = document.createRange();
+        r.setStart(node, localStart);
+        r.setEnd(node, localEnd);
+
+        const mark = document.createElement("mark");
+        mark.className = "evidence-spotlight";
+        r.surroundContents(mark);
+        if (!firstMark) firstMark = mark;
+      });
+
+      return firstMark;
+    }
+
+    /**
+     * ========================================================================
+     * 7. TIMER, SUBMISSION, GRADING & RESTART LOGIC
+     * ========================================================================
+     */
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerDisplay();
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused || state.isSubmitted) return;
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          updateTimerDisplay();
+          if (state.remainingSeconds === 0) {
+            gradeAndSubmitTest(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.remainingSeconds / 60);
+      const secs = state.remainingSeconds % 60;
+      els.timerDisplay.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      // Turn red in final 5 minutes (300 seconds)
+      if (state.remainingSeconds <= 300 && !state.isSubmitted) {
+        els.timerBox.classList.add("warning");
+      } else {
+        els.timerBox.classList.remove("warning");
+      }
+    }
+
+    function normalizeAnswer(str) {
+      return (str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[.,;:!?"'()]+$/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function gradeAndSubmitTest(autoSubmitted = false) {
+      if (state.isSubmitted) return;
+
+      clearInterval(state.timerInterval);
+      state.isSubmitted = true;
+      els.timerBox.classList.remove("warning");
+      els.btnPauseResume.disabled = true;
+      els.btnResetTimer.disabled = true;
+
+      let correctCount = 0;
+
+      TEST_DATA.questions.forEach((q) => {
+        const rawUser = (state.answers[q.id] || "").trim();
+        const normUser = normalizeAnswer(rawUser);
+        const validList = (q.acceptableAnswers || [q.answer]).map(normalizeAnswer);
+        const isCorrect = normUser.length > 0 && validList.includes(normUser);
+
+        if (isCorrect) correctCount += 1;
+
+        state.gradingResults[q.id] = {
+          isCorrect,
+          userAnswer: rawUser,
+          officialAnswer: q.answer
+        };
+      });
+
+      const accuracy = Math.round((correctCount / totalQuestions) * 100);
+      const elapsedSeconds = state.totalSeconds - state.remainingSeconds;
+      const elapsedMins = Math.floor(elapsedSeconds / 60);
+      const elapsedSecs = elapsedSeconds % 60;
+      const timeTakenStr = `${elapsedMins}m ${String(elapsedSecs).padStart(2, "0")}s`;
+
+      // Per-passage breakdown
+      const partBreakdowns = TEST_DATA.parts.map((part) => {
+        const pQs = TEST_DATA.questions.filter((q) => q.part === part.id);
+        const pCorrect = pQs.filter((q) => state.gradingResults[q.id]?.isCorrect).length;
+        return `<div class="score-pill">
+          <span class="score-pill-label">${escapeHTML(part.label)} Score</span>
+          <span class="score-pill-value">${pCorrect} / ${pQs.length}</span>
+        </div>`;
+      }).join("");
+
+      els.scoreCardsContainer.innerHTML = `
+        <div class="score-pill">
+          <span class="score-pill-label">Raw Score</span>
+          <span class="score-pill-value highlight-score">${correctCount} / ${totalQuestions}</span>
+        </div>
+        <div class="score-pill">
+          <span class="score-pill-label">Accuracy</span>
+          <span class="score-pill-value">${accuracy}%</span>
+        </div>
+        <div class="score-pill">
+          <span class="score-pill-label">Time Taken</span>
+          <span class="score-pill-value">${timeTakenStr}${autoSubmitted ? " (Time Up)" : ""}</span>
+        </div>
+        ${partBreakdowns}
+      `;
+
+      els.resultsBanner.classList.add("visible");
+      els.btnSubmitTest.style.display = "none";
+      els.btnRestartTest.style.display = "inline-flex";
+
+      // Update legend for Review Mode
+      els.paletteLegend.innerHTML = `
+        <span class="legend-item"><span class="legend-dot" style="background:var(--success);border-color:var(--success);"></span> Correct</span>
+        <span class="legend-item"><span class="legend-dot" style="background:var(--danger);border-color:var(--danger);"></span> Incorrect</span>
+        <span class="legend-item"><span style="color:#d97706;font-weight:700;">★</span> Flagged</span>
+      `;
+
+      renderCurrentPart();
+      renderQuestionPalette();
+      els.rightPane.scrollTop = 0;
+    }
+
+    function restartTest() {
+      clearInterval(state.timerInterval);
+      state.currentPart = TEST_DATA.parts[0].id;
+      state.activeQuestionId = TEST_DATA.questions[0].id;
+      state.answers = {};
+      state.flagged = {};
+      state.isSubmitted = false;
+      state.gradingResults = {};
+      state.remainingSeconds = state.totalSeconds;
+      state.timerPaused = false;
+      state.savedHighlights = {};
+
+      els.btnPauseResume.disabled = false;
+      els.btnPauseResume.textContent = "Pause";
+      els.btnResetTimer.disabled = false;
+      els.resultsBanner.classList.remove("visible");
+      els.btnSubmitTest.style.display = "inline-flex";
+      els.btnRestartTest.style.display = "none";
+
+      els.paletteLegend.innerHTML = `
+        <span class="legend-item"><span class="legend-dot"></span> Unanswered</span>
+        <span class="legend-item"><span class="legend-dot ans"></span> Answered</span>
+        <span class="legend-item"><span style="color:#d97706;font-weight:700;">★</span> Flagged</span>
+      `;
+
+      renderPartTabs();
+      renderCurrentPart();
+      renderQuestionPalette();
+      startTimer();
+      els.leftPane.scrollTop = 0;
+      els.rightPane.scrollTop = 0;
+    }
+
+    /**
+     * ========================================================================
+     * 8. HEADER CONTROLS, MODAL & RESIZABLE SPLITTER
+     * ========================================================================
+     */
+    function setupHeaderEvents() {
+      // Pause / Resume Timer
+      els.btnPauseResume.addEventListener("click", () => {
+        if (state.isSubmitted) return;
+        state.timerPaused = !state.timerPaused;
+        els.btnPauseResume.textContent = state.timerPaused ? "Resume" : "Pause";
+      });
+
+      // Reset Timer
+      els.btnResetTimer.addEventListener("click", () => {
+        if (state.isSubmitted) return;
+        state.remainingSeconds = state.totalSeconds;
+        state.timerPaused = false;
+        els.btnPauseResume.textContent = "Pause";
+        updateTimerDisplay();
+      });
+
+      // Text Size Toggle (Normal / Large)
+      els.btnTextSize.addEventListener("click", () => {
+        state.largeText = !state.largeText;
+        document.body.classList.toggle("large-text", state.largeText);
+        els.btnTextSize.classList.toggle("active-toggle", state.largeText);
+        els.textSizeLabel.textContent = state.largeText ? "Text: Large" : "Text: Normal";
+      });
+
+      // Clear Highlights
+      els.btnClearHighlights.addEventListener("click", () => {
+        clearAllHighlights();
+      });
+
+      // Submit Test (with confirmation if questions remain unanswered)
+      els.btnSubmitTest.addEventListener("click", () => {
+        const unansweredCount = TEST_DATA.questions.filter(
+          (q) => !(state.answers[q.id] || "").trim()
+        ).length;
+
+        if (unansweredCount > 0) {
+          openModal(
+            "Submit Test with Unanswered Questions?",
+            `You still have <strong>${unansweredCount}</strong> unanswered question${unansweredCount > 1 ? "s" : ""} out of ${totalQuestions}. Are you sure you want to submit your test now?`,
+            "Submit Anyway",
+            () => gradeAndSubmitTest(false)
+          );
+        } else {
+          openModal(
+            "Submit Reading Test?",
+            `All ${totalQuestions} questions have been answered. Would you like to submit your test and view your results?`,
+            "Submit Test",
+            () => gradeAndSubmitTest(false)
+          );
+        }
+      });
+
+      // Restart / Try Again
+      els.btnRestartTest.addEventListener("click", () => {
+        openModal(
+          "Restart Practice Test?",
+          "This will clear all your answers, flags, and highlights, and reset the countdown timer. Continue?",
+          "Restart Test",
+          () => restartTest()
+        );
+      });
+    }
+
+    function openModal(title, bodyHTML, confirmLabel, onConfirm) {
+      els.modalTitle.textContent = title;
+      els.modalBody.innerHTML = bodyHTML;
+      els.modalConfirm.textContent = confirmLabel;
+      els.modalBackdrop.classList.add("open");
+
+      const close = () => {
+        els.modalBackdrop.classList.remove("open");
+        els.modalCancel.onclick = null;
+        els.modalConfirm.onclick = null;
+      };
+
+      els.modalCancel.onclick = close;
+      els.modalConfirm.onclick = () => {
+        close();
+        onConfirm();
+      };
+    }
+
+    /**
+     * Enables smooth dragging of the center splitter on desktop screens.
+     */
+    function setupResizer() {
+      let isDragging = false;
+
+      els.paneSplitter.addEventListener("mousedown", () => {
+        isDragging = true;
+        els.paneSplitter.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+        document.body.style.userSelect = "none";
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const rect = els.workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const pct = (offsetX / rect.width) * 100;
+        const clampedPct = Math.min(72, Math.max(28, pct));
+        els.leftPane.style.width = `${clampedPct}%`;
+        els.rightPane.style.width = `${100 - clampedPct}%`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        els.paneSplitter.classList.remove("dragging");
+        document.body.style.cursor = "";
+        document.body.style.userSelect = "";
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Launch application
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>

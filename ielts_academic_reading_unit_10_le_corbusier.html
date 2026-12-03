@@ -1,0 +1,3016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading — Unit 10: The man who tried to destroy Paris</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & COMPUTER-DELIVERED IELTS THEME
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-pane: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-header: #0f172a;
+      --bg-subbar: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      --accent-blue: #1d4ed8;
+      --accent-blue-hover: #1e40af;
+      --accent-blue-soft: #eff6ff;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fef3c7;
+      --accent-green: #15803d;
+      --accent-green-soft: #dcfce7;
+      --accent-red: #b91c1c;
+      --accent-red-soft: #fee2e2;
+      --highlight-bg: #fef08a;
+      --highlight-hover: #fde047;
+      --spotlight-bg: #fed7aa;
+      --spotlight-border: #ea580c;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-size-base: 16px;
+      --passage-size: 1.05rem;
+      --question-size: 0.96rem;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    /* Large Text Mode */
+    body.text-large {
+      --passage-size: 1.24rem;
+      --question-size: 1.12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       APP SHELL LAYOUT
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER BAR */
+    .top-header {
+      background: var(--bg-header);
+      color: #ffffff;
+      height: 58px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+      z-index: 30;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ielts-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .test-title-wrap {
+      min-width: 0;
+    }
+
+    .test-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .test-subtitle {
+      font-size: 0.74rem;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* TIMER CLUSTER */
+    .timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #f8fafc;
+      padding: 0 4px;
+    }
+
+    .timer-cluster.warning {
+      background: #450a0a;
+      border-color: #ef4444;
+      animation: pulseWarning 1.4s infinite ease-in-out;
+    }
+
+    .timer-cluster.warning .timer-display {
+      color: #fca5a5;
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(239, 68, 68, 0); }
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid #475569;
+      color: #e2e8f0;
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+
+    /* HEADER ACTIONS */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      background: #1e293b;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-header:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+
+    .btn-header.active {
+      background: var(--accent-blue);
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .btn-submit {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #22c55e;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background: #15803d;
+    }
+
+    .btn-restart {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #60a5fa;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-restart:hover {
+      background: #1d4ed8;
+    }
+
+    /* LIVE SYNC STATUS BADGE */
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .sync-badge.connecting .sync-dot {
+      background: #f59e0b;
+      animation: pulseWarning 1.2s infinite;
+    }
+
+    .sync-badge.saving {
+      border-color: #3b82f6;
+      color: #93c5fd;
+    }
+
+    .sync-badge.saving .sync-dot {
+      background: #3b82f6;
+      animation: pulseWarning 1s infinite;
+    }
+
+    .sync-badge.saved {
+      border-color: #15803d;
+      background: rgba(21, 128, 61, 0.16);
+      color: #86efac;
+    }
+
+    .sync-badge.saved .sync-dot {
+      background: #22c55e;
+    }
+
+    .sync-badge.offline {
+      border-color: #b45309;
+      background: rgba(180, 83, 9, 0.16);
+      color: #fcd34d;
+    }
+
+    .sync-badge.offline .sync-dot {
+      background: #f59e0b;
+    }
+
+    /* SCORE HISTORY LIST IN MODAL */
+    .history-section {
+      margin-top: 16px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 12px;
+      text-align: left;
+    }
+
+    .history-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-list {
+      max-height: 160px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
+    .history-item-left {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .history-score {
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       REVIEW SUMMARY BANNER (SHOWN AFTER GRADING)
+       ========================================================================== */
+    .review-banner {
+      background: #ffffff;
+      border-bottom: 2px solid var(--accent-blue);
+      padding: 12px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .review-banner.visible {
+      display: flex;
+    }
+
+    .score-summary-cards {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-pill-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-pill-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-pill.primary {
+      background: var(--accent-blue-soft);
+      border-color: #bfdbfe;
+    }
+
+    .stat-pill.primary .stat-pill-value {
+      color: var(--accent-blue);
+    }
+
+    .review-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px 28px 48px;
+      background: var(--bg-pane);
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 48%;
+      min-width: 280px;
+      border-right: 1px solid var(--border-light);
+    }
+
+    .right-pane {
+      flex: 1;
+      min-width: 320px;
+      background: #f8fafc;
+    }
+
+    /* Draggable Resizer */
+    .resizer {
+      width: 8px;
+      background: #e2e8f0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+      user-select: none;
+      z-index: 10;
+    }
+
+    .resizer:hover, .resizer.dragging {
+      background: #93c5fd;
+    }
+
+    .resizer::after {
+      content: "";
+      width: 2px;
+      height: 32px;
+      background: #64748b;
+      border-radius: 2px;
+    }
+
+    /* ==========================================================================
+       LEFT PANE: READING PASSAGE STYLING
+       ========================================================================== */
+    .passage-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .passage-badge {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .passage-guidance {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .passage-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      line-height: 1.3;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .passage-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .passage-content {
+      font-family: var(--font-serif);
+      font-size: var(--passage-size);
+      line-height: 1.82;
+      color: #1e293b;
+    }
+
+    .passage-paragraph {
+      margin-bottom: 1.35em;
+      position: relative;
+    }
+
+    .para-label {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      border: 1px solid var(--border-light);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 8px;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       TEXT HIGHLIGHTING & EVIDENCE SPOTLIGHT
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-bg);
+      color: inherit;
+      padding: 1px 0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    mark.user-highlight:hover {
+      background-color: var(--highlight-hover);
+      text-decoration: line-through;
+      text-decoration-color: rgba(15, 23, 42, 0.35);
+    }
+
+    .evidence-spotlight {
+      background-color: var(--spotlight-bg);
+      border-bottom: 2px solid var(--spotlight-border);
+      border-radius: 3px;
+      padding: 2px 3px;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.22);
+      animation: spotlightPulse 1.8s ease-in-out 2;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% { background-color: #fed7aa; }
+      50% { background-color: #fdba74; }
+    }
+
+    /* ==========================================================================
+       RIGHT PANE: QUESTION GROUPS & CARDS
+       ========================================================================== */
+    .question-group {
+      margin-bottom: 28px;
+    }
+
+    .group-header {
+      background: #ffffff;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-range {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .group-instructions {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .group-instructions strong {
+      color: var(--text-primary);
+    }
+
+    /* Reference Box for Sentence Endings A-F */
+    .endings-reference-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .endings-reference-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .endings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .ending-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .ending-letter {
+      font-weight: 800;
+      color: var(--accent-blue);
+      min-width: 18px;
+    }
+
+    /* INDIVIDUAL QUESTION CARD */
+    .question-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      scroll-margin-top: 16px;
+    }
+
+    .question-card:focus-within {
+      border-color: #93c5fd;
+    }
+
+    .question-card.graded-correct {
+      border-left: 4px solid var(--accent-green);
+      background: #fcfffd;
+    }
+
+    .question-card.graded-incorrect {
+      border-left: 4px solid var(--accent-red);
+      background: #fffafa;
+    }
+
+    .q-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-prompt-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: var(--question-size);
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      background: var(--bg-header);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .flag-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--text-muted);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .flag-btn:hover {
+      background: #fefce8;
+      border-color: #fde047;
+      color: #a16207;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    /* MCQ & YNNG OPTIONS */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-left: 38px;
+    }
+
+    .options-list.inline-ynng {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: calc(var(--question-size) * 0.96);
+      line-height: 1.45;
+      transition: all 0.12s ease;
+    }
+
+    .options-list.inline-ynng .option-label {
+      flex: 1;
+      min-width: 115px;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    .option-label:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .option-label.selected {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: #1e3a8a;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent-blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .options-list.inline-ynng .option-label input[type="radio"] {
+      margin-top: 0;
+    }
+
+    /* MATCHING SENTENCE ENDINGS SELECT & QUICK CHIPS */
+    .matching-control-wrap {
+      padding-left: 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .matching-select {
+      width: 100%;
+      max-width: 480px;
+      padding: 9px 12px;
+      font-size: calc(var(--question-size) * 0.96);
+      font-family: var(--font-sans);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      background-color: #ffffff;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .matching-select:focus {
+      outline: 2px solid var(--accent-blue);
+      border-color: var(--accent-blue);
+    }
+
+    /* ==========================================================================
+       REVIEW MODE FEEDBACK BOX INSIDE QUESTION CARDS
+       ========================================================================== */
+    .review-feedback {
+      margin-top: 14px;
+      margin-left: 38px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: #f8fafc;
+      border: 1px solid var(--border-medium);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .review-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .status-tag {
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .status-tag.correct {
+      background: var(--accent-green-soft);
+      color: var(--accent-green);
+    }
+
+    .status-tag.incorrect {
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+
+    .answer-comparison {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .answer-comparison strong {
+      color: var(--text-primary);
+    }
+
+    .evidence-block {
+      background: #fffbeb;
+      border-left: 3px solid #d97706;
+      padding: 7px 10px;
+      margin: 8px 0;
+      border-radius: 0 4px 4px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #451a03;
+    }
+
+    .explanation-text {
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .locate-btn {
+      background: #ffffff;
+      border: 1px solid var(--accent-blue);
+      color: var(--accent-blue);
+      padding: 5px 11px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .locate-btn:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR & QUESTION PALETTE
+       ========================================================================== */
+    .bottom-nav {
+      background: #ffffff;
+      border-top: 1px solid var(--border-medium);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+      z-index: 30;
+      overflow-x: auto;
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .part-tab {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .part-tab.active {
+      background: var(--bg-header);
+      border-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    .palette-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .palette-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .palette-btn {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+      flex-shrink: 0;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .palette-btn.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 10px;
+      color: #f59e0b;
+      text-shadow: 0 0 2px #ffffff;
+    }
+
+    .palette-btn.review-correct {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+      color: #ffffff;
+    }
+
+    .palette-btn.review-incorrect {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--border-medium);
+      background: #ffffff;
+    }
+
+    .legend-dot.ans {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    /* ==========================================================================
+       MODALS & TOAST NOTIFICATION
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-light);
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .modal-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .modal-stat-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      text-align: center;
+    }
+
+    .modal-stat-box .num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .modal-stat-box .lbl {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      border: 1px solid var(--border-medium);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      border: 1px solid var(--accent-blue);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-blue-hover);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE / TABLET ADAPTATION
+       ========================================================================== */
+    @media (max-width: 900px) {
+      html, body {
+        overflow: auto;
+        height: auto;
+      }
+
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .top-header {
+        height: auto;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+      }
+
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .left-pane, .right-pane {
+        width: 100% !important;
+        height: auto;
+        overflow: visible;
+        padding: 18px 16px 28px;
+      }
+
+      .resizer {
+        display: none;
+      }
+
+      .options-list, .matching-control-wrap, .review-feedback {
+        padding-left: 0;
+        margin-left: 0;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+        flex-wrap: wrap;
+        padding: 8px 12px;
+      }
+
+      .legend-group {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ======================================================================
+         TOP HEADER BAR
+         ====================================================================== -->
+    <header class="top-header">
+      <div class="brand-group">
+        <span class="ielts-badge">IELTS</span>
+        <div class="test-title-wrap">
+          <div class="test-title" id="headerTestTitle">Academic Reading — Unit 10 Reading: The man who tried to destroy Paris</div>
+          <div class="test-subtitle" id="headerTestSubtitle">Computer-Delivered Practice Test • Questions 1–14</div>
+        </div>
+      </div>
+
+      <div class="timer-cluster" id="timerCluster" title="Recommended time: 20 minutes">
+        <div class="timer-display" id="timerDisplay">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span id="timerText">20:00</span>
+        </div>
+        <button type="button" class="icon-btn" id="btnPauseResume" aria-label="Pause or resume timer">Pause</button>
+        <button type="button" class="icon-btn" id="btnResetTimer" aria-label="Reset timer">Reset</button>
+      </div>
+
+      <div class="header-actions">
+        <div class="sync-badge connecting" id="syncBadge" title="Automatic progress sync status">
+          <span class="sync-dot"></span>
+          <span id="syncText">Connecting...</span>
+        </div>
+
+        <button type="button" class="btn-header" id="btnScoreHistory" title="View your saved attempt history">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 3v5h5"></path>
+            <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          <span>History (<span id="historyCountBadge">0</span>)</span>
+        </button>
+
+        <button type="button" class="btn-header" id="btnTextSize" title="Toggle Normal / Large Text Size">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 7 4 4 20 4 20 7"></polyline>
+            <line x1="9" y1="20" x2="15" y2="20"></line>
+            <line x1="12" y1="4" x2="12" y2="20"></line>
+          </svg>
+          <span id="textSizeLabel">Text: Normal</span>
+        </button>
+
+        <button type="button" class="btn-header" id="btnClearHighlights" title="Clear all yellow highlights in current passage">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l-6 6v3h9l3-3"></path>
+            <path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"></path>
+          </svg>
+          <span>Clear Highlights</span>
+        </button>
+
+        <button type="button" class="btn-submit" id="btnSubmitTest">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Submit Test</span>
+        </button>
+
+        <button type="button" class="btn-restart" id="btnRestartTop" style="display: none;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Restart / Try Again</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         REVIEW SCORE BANNER (VISIBLE AFTER SUBMISSION)
+         ====================================================================== -->
+    <section class="review-banner" id="reviewBanner" aria-live="polite">
+      <div class="score-summary-cards">
+        <div class="stat-pill primary">
+          <span class="stat-pill-label">Raw Score</span>
+          <span class="stat-pill-value" id="bannerRawScore">0 / 14</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Accuracy</span>
+          <span class="stat-pill-value" id="bannerAccuracy">0%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Time Taken</span>
+          <span class="stat-pill-value" id="bannerTimeTaken">00:00</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">Passage Breakdown</span>
+          <span class="stat-pill-value" id="bannerBreakdown">Passage 1: 0/14</span>
+        </div>
+      </div>
+
+      <div class="review-banner-actions">
+        <button type="button" class="btn-restart" id="btnRestartBanner">Restart / Try Again</button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN DUAL-PANE WORKSPACE
+         ====================================================================== -->
+    <main class="workspace" id="workspace">
+      <!-- LEFT PANE: READING PASSAGE -->
+      <article class="pane left-pane" id="leftPane" aria-label="Reading Passage">
+        <div id="passageContainer"></div>
+      </article>
+
+      <!-- RESIZABLE SPLITTER HANDLE -->
+      <div class="resizer" id="paneResizer" role="separator" aria-orientation="vertical" aria-label="Resize reading passage and questions panes"></div>
+
+      <!-- RIGHT PANE: QUESTIONS -->
+      <section class="pane right-pane" id="rightPane" aria-label="Reading Questions">
+        <div id="questionsContainer"></div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         BOTTOM NAVIGATION BAR & DYNAMIC QUESTION PALETTE
+         ====================================================================== -->
+    <footer class="bottom-nav">
+      <div class="part-tabs" id="partTabsContainer"></div>
+
+      <div class="palette-wrap" id="questionPaletteContainer"></div>
+
+      <div class="legend-group">
+        <span class="legend-item"><span class="legend-dot"></span>Unanswered</span>
+        <span class="legend-item"><span class="legend-dot ans"></span>Answered</span>
+        <span class="legend-item">★ Flagged</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       CONFIRMATION / RESULTS MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modalTitle">Submit Test?</h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ========================================================================
+       1. HARD-CODED TEST DATA (TEST_DATA)
+       Unit 10 Reading: The man who tried to destroy Paris (Questions 1–14)
+       Complete 8-Paragraph Text & Verbatim Evidence Quotes
+       ======================================================================== */
+    const TEST_DATA = {
+      testId: "unit10_le_corbusier_reading",
+      title: "Unit 10 Reading: The man who tried to destroy Paris",
+      minutesPerPassage: 20, // 20:00 per passage (scales dynamically with passage count)
+      passages: [
+        {
+          id: 1,
+          label: "Part 1",
+          questionRange: "Questions 1–14",
+          suggestedMinutes: 20,
+          title: "The man who tried to destroy Paris",
+          subtitle: "Le Corbusier was one of the most influential architects of the 20th century. But many may wish he had never built anything",
+          paragraphs: [
+            {
+              id: "P1",
+              label: "Paragraph 1",
+              text: "Born Charles-Edouard Jeanneret in Switzerland in 1887, the architect Le Corbusier used his grandfather's name when he went to Paris at the age of 29. As Jeanneret, he had been a fairly successful small-town architect; as Le Corbusier, he had bigger ideas. He disliked the architectural styles that were popular at the time, and considered them to be out of date in an industrial age. He believed that the 20th century deserved a brand-new style of architecture. \"We must start again from zero,\" he said."
+            },
+            {
+              id: "P2",
+              label: "Paragraph 2",
+              text: "The new style of architecture was called the International Style, and it attracted many followers in the architectural world. However, nobody was as enthusiastic about it as Le Corbusier at the beginning. He worked hard to promote his ideas at exhibitions, at talks, in books and in his own magazine. He loved machines, and believed that, like a machine, a building should have a function. He is famous for saying: \"A house is a machine for living in.\""
+            },
+            {
+              id: "P3",
+              label: "Paragraph 3",
+              text: "The machines he admired the most were ships, and his early buildings tried to capture the spirit of the sea with their white walls, exposed rooms, shining glass and flat roofs. He called this style of architecture 'purism'. The first building to embrace this style was the Villa Savoye in France. Le Corbusier believed that it was one of the best, most functional houses ever built. Unfortunately, this turned out to be an exaggeration. The flat roof was a particular problem, as water poured in every time it rained, and it needed constant repairs. Nevertheless, its design was revolutionary, and it should be considered a significant piece of early 20th-century architecture."
+            },
+            {
+              id: "P4",
+              label: "Paragraph 4",
+              text: "In 1935, Le Corbusier visited New York City. He loved the city, and especially its tall buildings. He had only one reservation, which he explained to a journalist for the Herald Tribune newspaper. American skyscrapers were the biggest, tallest buildings in the world at that time, but Le Corbusier was a man who always thought big, and as far as he was concerned, they were \"just too small\". Le Corbusier had always admired tall buildings. Now, inspired by his visit, he abandoned purism. It is doubtful that he could have created anything as grand as the skyscrapers he had seen in the city, but from now on Le Corbusier started designing buildings that sent out a more powerful message."
+            },
+            {
+              id: "P5",
+              label: "Paragraph 5",
+              text: "He first started using bright colours, and then experimented with concrete. Le Corbusier loved the look and flexibility of concrete, and found it hard to hide it behind brick or paint, preferring to leave it on full view. At a time when concrete was seen as modern and exciting, his designs made him world famous, and he was asked to design several important buildings around the world. Altogether, he designed about 60 major buildings worldwide, in a style that became known as 'modernism'."
+            },
+            {
+              id: "P6",
+              label: "Paragraph 6",
+              text: "However, while many admired and copied his new style of architecture, many more hated it. They turned against him, and tried to block his plans. Buildings should inspire people and make them feel good, they said, and Le Corbusier's ugly, depressing buildings often had the opposite effect. In this respect, the people of Paris had a lucky escape. Early in his career, Le Corbusier had wanted to knock down the centre of Paris and replace the old buildings with huge towers. Fortunately, his plan was rejected. Justifiably, in view of his plans to transform one of the world's most beautiful cities into a hideous concrete jungle, Le Corbusier is still known as 'the man who tried to destroy Paris'."
+            },
+            {
+              id: "P7",
+              label: "Paragraph 7",
+              text: "Despite the criticism, he had an enormous effect on the world of architecture, and attracted a large number of followers. As a result, many places were subjected to his style. In the Paris suburbs of Bobigny, for example, huge towers were built to house some of the city's poorer inhabitants. Other European cities such as London, Berlin and Dublin also felt his influence."
+            },
+            {
+              id: "P8",
+              label: "Paragraph 8",
+              text: "Apart from the buildings that were directly influenced by Le Corbusier, something else happened that the architect never planned: there was a return to older styles of architecture. Today, many people live in modern houses that look like they are much older. This look may represent a return to traditional tastes and values. More likely, however, it represents a reaction against modernist architecture."
+            }
+          ]
+        }
+      ],
+      questionGroups: [
+        {
+          id: "G1",
+          part: 1,
+          range: "Questions 1–4",
+          type: "mcq",
+          instructions: "Choose the correct letter, <strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>."
+        },
+        {
+          id: "G2",
+          part: 1,
+          range: "Questions 5–8",
+          type: "matching",
+          instructions:
+            "Complete each sentence with the correct ending, <strong>A–F</strong>, below.",
+          sharedOptions: [
+            { key: "A", text: "copied the style that he had invented." },
+            { key: "B", text: "is a classic example of modernist architecture." },
+            { key: "C", text: "made him friends and enemies." },
+            { key: "D", text: "was not as good as he claimed." },
+            { key: "E", text: "was covered in bright colours." },
+            { key: "F", text: "was left exposed so that people could see it." }
+          ]
+        },
+        {
+          id: "G3",
+          part: 1,
+          range: "Questions 9–14",
+          type: "ynng",
+          instructions:
+            "Do the following statements agree with the views of the writer in the reading passage?<br>" +
+            "Select <strong>YES</strong> if the statement agrees with the views of the writer.<br>" +
+            "Select <strong>NO</strong> if the statement contradicts the views of the writer.<br>" +
+            "Select <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this."
+        }
+      ],
+      questions: [
+        {
+          id: 1,
+          part: 1,
+          groupId: "G1",
+          type: "mcq",
+          prompt: "What does the writer say about Le Corbusier in the first paragraph?",
+          options: [
+            { key: "A", text: "He had a relative who was also an architect." },
+            { key: "B", text: "He became successful when he went to Paris." },
+            { key: "C", text: "He thought that there were too many industrial buildings." },
+            { key: "D", text: "He wanted to do something different from everyone else." }
+          ],
+          answer: "D",
+          evidence: "He disliked the architectural styles that were popular at the time, and considered them to be out of date in an industrial age. He believed that the 20th century deserved a brand-new style of architecture. \"We must start again from zero,\" he said.",
+          explanation: "Paragraph 1 explains that he rejected popular existing styles and wanted a completely new approach (\"start again from zero\"), which matches D."
+        },
+        {
+          id: 2,
+          part: 1,
+          groupId: "G1",
+          type: "mcq",
+          prompt: "What does the writer say about the International Style in the second paragraph?",
+          options: [
+            { key: "A", text: "A lot of other architects liked it." },
+            { key: "B", text: "At first, people did not like it very much." },
+            { key: "C", text: "It took a lot of hard work to get people to accept it." },
+            { key: "D", text: "The buildings looked like machines." }
+          ],
+          answer: "A",
+          evidence: "The new style of architecture was called the International Style, and it attracted many followers in the architectural world.",
+          explanation: "The opening sentence of Paragraph 2 states directly that it \"attracted many followers in the architectural world\" (A)."
+        },
+        {
+          id: 3,
+          part: 1,
+          groupId: "G1",
+          type: "mcq",
+          prompt: "Why does the writer describe the Villa Savoye as 'revolutionary' in the third paragraph?",
+          options: [
+            { key: "A", text: "It looked more like a ship than a building." },
+            { key: "B", text: "Nobody had built anything like it before." },
+            { key: "C", text: "It looked nice, but had too many faults." },
+            { key: "D", text: "It was more functional than any other building of the time." }
+          ],
+          answer: "B",
+          evidence: "The first building to embrace this style was the Villa Savoye in France.",
+          explanation: "The Villa Savoye was the very first building to embrace Le Corbusier's brand-new 'purism' style, meaning nothing like it had been built before (B)."
+        },
+        {
+          id: 4,
+          part: 1,
+          groupId: "G1",
+          type: "mcq",
+          prompt: "What is the writer's main purpose in the fourth paragraph?",
+          options: [
+            { key: "A", text: "to explain why Le Corbusier visited New York" },
+            { key: "B", text: "to show that Le Corbusier was not impressed by New York's skyscrapers" },
+            { key: "C", text: "to describe Le Corbusier's reaction to New York" },
+            { key: "D", text: "to explain why Le Corbusier changed his style of architecture" }
+          ],
+          answer: "D",
+          evidence: "Now, inspired by his visit, he abandoned purism. It is doubtful that he could have created anything as grand as the skyscrapers he had seen in the city, but from now on Le Corbusier started designing buildings that sent out a more powerful message.",
+          explanation: "Paragraph 4 centers on how his 1935 visit to New York inspired him to abandon purism and shift toward designing bolder, more powerful buildings (D)."
+        },
+        {
+          id: 5,
+          part: 1,
+          groupId: "G2",
+          type: "matching",
+          prompt: "Le Corbusier's Villa Savoye",
+          options: [
+            { key: "A", text: "copied the style that he had invented." },
+            { key: "B", text: "is a classic example of modernist architecture." },
+            { key: "C", text: "made him friends and enemies." },
+            { key: "D", text: "was not as good as he claimed." },
+            { key: "E", text: "was covered in bright colours." },
+            { key: "F", text: "was left exposed so that people could see it." }
+          ],
+          answer: "D",
+          evidence: "Le Corbusier believed that it was one of the best, most functional houses ever built. Unfortunately, this turned out to be an exaggeration. The flat roof was a particular problem, as water poured in every time it rained, and it needed constant repairs.",
+          explanation: "Although Le Corbusier claimed it was one of the best, most functional houses ever built, the writer calls this an exaggeration because the roof leaked whenever it rained (D)."
+        },
+        {
+          id: 6,
+          part: 1,
+          groupId: "G2",
+          type: "matching",
+          prompt: "The concrete in Le Corbusier's later buildings",
+          options: [
+            { key: "A", text: "copied the style that he had invented." },
+            { key: "B", text: "is a classic example of modernist architecture." },
+            { key: "C", text: "made him friends and enemies." },
+            { key: "D", text: "was not as good as he claimed." },
+            { key: "E", text: "was covered in bright colours." },
+            { key: "F", text: "was left exposed so that people could see it." }
+          ],
+          answer: "F",
+          evidence: "Le Corbusier loved the look and flexibility of concrete, and found it hard to hide it behind brick or paint, preferring to leave it on full view.",
+          explanation: "Paragraph 5 states that he preferred to leave concrete \"on full view\" rather than covering it with brick or paint (F)."
+        },
+        {
+          id: 7,
+          part: 1,
+          groupId: "G2",
+          type: "matching",
+          prompt: "Le Corbusier's style of architecture",
+          options: [
+            { key: "A", text: "copied the style that he had invented." },
+            { key: "B", text: "is a classic example of modernist architecture." },
+            { key: "C", text: "made him friends and enemies." },
+            { key: "D", text: "was not as good as he claimed." },
+            { key: "E", text: "was covered in bright colours." },
+            { key: "F", text: "was left exposed so that people could see it." }
+          ],
+          answer: "C",
+          evidence: "However, while many admired and copied his new style of architecture, many more hated it. They turned against him, and tried to block his plans.",
+          explanation: "Paragraph 6 notes that while many admired and copied his style (friends/followers), many more hated it and opposed him (enemies) (C)."
+        },
+        {
+          id: 8,
+          part: 1,
+          groupId: "G2",
+          type: "matching",
+          prompt: "Le Corbusier had a large following which",
+          options: [
+            { key: "A", text: "copied the style that he had invented." },
+            { key: "B", text: "is a classic example of modernist architecture." },
+            { key: "C", text: "made him friends and enemies." },
+            { key: "D", text: "was not as good as he claimed." },
+            { key: "E", text: "was covered in bright colours." },
+            { key: "F", text: "was left exposed so that people could see it." }
+          ],
+          answer: "A",
+          evidence: "However, while many admired and copied his new style of architecture, many more hated it.",
+          explanation: "Those who admired his style copied the new architectural style he had created (A)."
+        },
+        {
+          id: 9,
+          part: 1,
+          groupId: "G3",
+          type: "ynng",
+          prompt: "At first, people were not as enthusiastic about the International Style as Le Corbusier was.",
+          options: [
+            { key: "YES", text: "YES" },
+            { key: "NO", text: "NO" },
+            { key: "NOT GIVEN", text: "NOT GIVEN" }
+          ],
+          answer: "YES",
+          evidence: "However, nobody was as enthusiastic about it as Le Corbusier at the beginning.",
+          explanation: "Paragraph 2 explicitly states that nobody was as enthusiastic about the International Style as Le Corbusier at the start."
+        },
+        {
+          id: 10,
+          part: 1,
+          groupId: "G3",
+          type: "ynng",
+          prompt: "The Villa Savoye is an important building.",
+          options: [
+            { key: "YES", text: "YES" },
+            { key: "NO", text: "NO" },
+            { key: "NOT GIVEN", text: "NOT GIVEN" }
+          ],
+          answer: "YES",
+          evidence: "Nevertheless, its design was revolutionary, and it should be considered a significant piece of early 20th-century architecture.",
+          explanation: "The writer explicitly describes the Villa Savoye as \"a significant piece of early 20th-century architecture.\""
+        },
+        {
+          id: 11,
+          part: 1,
+          groupId: "G3",
+          type: "ynng",
+          prompt: "Le Corbusier could have designed buildings that were as big and as impressive as those in New York.",
+          options: [
+            { key: "YES", text: "YES" },
+            { key: "NO", text: "NO" },
+            { key: "NOT GIVEN", text: "NOT GIVEN" }
+          ],
+          answer: "NO",
+          evidence: "It is doubtful that he could have created anything as grand as the skyscrapers he had seen in the city, but from now on Le Corbusier started designing buildings that sent out a more powerful message.",
+          explanation: "The writer states \"It is doubtful that he could have created anything as grand as the skyscrapers he had seen in the city,\" contradicting the claim."
+        },
+        {
+          id: 12,
+          part: 1,
+          groupId: "G3",
+          type: "ynng",
+          prompt: "Le Corbusier found concrete a difficult material to work with.",
+          options: [
+            { key: "YES", text: "YES" },
+            { key: "NO", text: "NO" },
+            { key: "NOT GIVEN", text: "NOT GIVEN" }
+          ],
+          answer: "NOT GIVEN",
+          evidence: "Le Corbusier loved the look and flexibility of concrete, and found it hard to hide it behind brick or paint, preferring to leave it on full view.",
+          explanation: "The text mentions he loved the flexibility of concrete and \"found it hard to hide it\" (meaning he did not want to cover it up), NOT that it was physically difficult to work with."
+        },
+        {
+          id: 13,
+          part: 1,
+          groupId: "G3",
+          type: "ynng",
+          prompt: "Le Corbusier's plans for Paris would have ruined the city.",
+          options: [
+            { key: "YES", text: "YES" },
+            { key: "NO", text: "NO" },
+            { key: "NOT GIVEN", text: "NOT GIVEN" }
+          ],
+          answer: "YES",
+          evidence: "Justifiably, in view of his plans to transform one of the world's most beautiful cities into a hideous concrete jungle, Le Corbusier is still known as 'the man who tried to destroy Paris'.",
+          explanation: "The writer agrees (\"Justifiably\") that replacing central Paris with huge towers would have turned one of the world's most beautiful cities into a \"hideous concrete jungle.\""
+        },
+        {
+          id: 14,
+          part: 1,
+          groupId: "G3",
+          type: "ynng",
+          prompt: "Many people show they reject Le Corbusier's style of architecture by living in old houses.",
+          options: [
+            { key: "YES", text: "YES" },
+            { key: "NO", text: "NO" },
+            { key: "NOT GIVEN", text: "NOT GIVEN" }
+          ],
+          answer: "NO",
+          evidence: "Today, many people live in modern houses that look like they are much older. This look may represent a return to traditional tastes and values. More likely, however, it represents a reaction against modernist architecture.",
+          explanation: "The text specifies that people live in modern houses that look like they are much older, not actual old houses."
+        }
+      ]
+    };
+
+    /* ========================================================================
+       2. APPLICATION STATE
+       ======================================================================== */
+    const state = {
+      currentPart: 1,
+      answers: {}, // { [questionId]: string }
+      flags: {},   // { [questionId]: boolean }
+      isSubmitted: false,
+      isLargeText: false,
+      totalDurationSeconds: TEST_DATA.passages.length * TEST_DATA.minutesPerPassage * 60,
+      remainingSeconds: TEST_DATA.passages.length * TEST_DATA.minutesPerPassage * 60,
+      isPaused: false,
+      timerInterval: null,
+      // Persist highlights per passage/part: { [partId]: { leftRanges: [...], rightRanges: [...] } }
+      savedHighlights: {},
+      // Completed attempt history list
+      scoreHistory: []
+    };
+
+    /* ========================================================================
+       2B. CLOUD PERSISTENCE ENGINE (PER-USER PRIVATE SESSION)
+       ======================================================================== */
+    const cloud = {
+      db: null,
+      auth: null,
+      user: null,
+      appId: typeof __app_id !== "undefined" ? __app_id : "ielts-unit10-reading",
+      saveDebounceTimer: null,
+      lastTimerSaveAt: Date.now()
+    };
+
+    function setSyncStatus(status, label) {
+      if (!els.syncBadge || !els.syncText) return;
+      els.syncBadge.className = `sync-badge ${status}`;
+      els.syncText.textContent = label;
+    }
+
+    function getUserProgressDocRef() {
+      if (!cloud.db || !cloud.user) return null;
+      return doc(
+        cloud.db,
+        "artifacts",
+        cloud.appId,
+        "users",
+        cloud.user.uid,
+        "ielts_progress",
+        TEST_DATA.testId
+      );
+    }
+
+    async function initCloudStorage() {
+      try {
+        setSyncStatus("connecting", "Connecting...");
+        if (typeof __firebase_config === "undefined") {
+          setSyncStatus("offline", "Session Active");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        cloud.auth = getAuth(app);
+        cloud.db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(cloud.auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(cloud.auth);
+        }
+
+        cloud.user = cloud.auth.currentUser;
+        if (!cloud.user) {
+          setSyncStatus("offline", "Session Active");
+          return;
+        }
+
+        await restoreProgressFromCloud();
+      } catch (err) {
+        console.error("Cloud sync initialization error:", err);
+        setSyncStatus("offline", "Session Active");
+      }
+    }
+
+    function scheduleCloudSave(immediate = false) {
+      if (!cloud.user || !cloud.db) return;
+      setSyncStatus("saving", "Saving...");
+      clearTimeout(cloud.saveDebounceTimer);
+
+      const performSave = async () => {
+        if (!cloud.user || !cloud.db) return;
+        const ref = getUserProgressDocRef();
+        if (!ref) return;
+
+        try {
+          captureCurrentPartHighlights();
+          const payload = {
+            currentPart: state.currentPart,
+            answers: state.answers,
+            flags: state.flags,
+            isSubmitted: state.isSubmitted,
+            isLargeText: state.isLargeText,
+            remainingSeconds: state.remainingSeconds,
+            isPaused: state.isPaused,
+            highlightsSerialized: JSON.stringify(state.savedHighlights),
+            scoreHistory: state.scoreHistory,
+            updatedAt: new Date().toISOString()
+          };
+          await setDoc(ref, payload);
+          cloud.lastTimerSaveAt = Date.now();
+          setSyncStatus("saved", "Saved ✓");
+        } catch (err) {
+          console.error("Cloud save failed:", err);
+          setSyncStatus("offline", "Sync Retry Needed");
+        }
+      };
+
+      if (immediate) {
+        performSave();
+      } else {
+        cloud.saveDebounceTimer = setTimeout(performSave, 450);
+      }
+    }
+
+    async function restoreProgressFromCloud() {
+      if (!cloud.user || !cloud.db) return;
+      const ref = getUserProgressDocRef();
+      if (!ref) return;
+
+      try {
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          setSyncStatus("saved", "Saved ✓");
+          return;
+        }
+
+        const data = snap.data();
+        if (data.answers && typeof data.answers === "object") {
+          state.answers = data.answers;
+        }
+        if (data.flags && typeof data.flags === "object") {
+          state.flags = data.flags;
+        }
+        if (typeof data.currentPart === "number") {
+          state.currentPart = data.currentPart;
+        }
+        if (typeof data.isLargeText === "boolean") {
+          state.isLargeText = data.isLargeText;
+          document.body.classList.toggle("text-large", state.isLargeText);
+          els.btnTextSize.classList.toggle("active", state.isLargeText);
+          els.textSizeLabel.textContent = state.isLargeText ? "Text: Large" : "Text: Normal";
+        }
+        if (typeof data.remainingSeconds === "number") {
+          state.remainingSeconds = Math.max(0, Math.min(state.totalDurationSeconds, data.remainingSeconds));
+        }
+        if (typeof data.isPaused === "boolean") {
+          state.isPaused = data.isPaused;
+          els.btnPauseResume.textContent = state.isPaused ? "Resume" : "Pause";
+        }
+        if (Array.isArray(data.scoreHistory)) {
+          state.scoreHistory = data.scoreHistory;
+          updateHistoryCountUI();
+        }
+        if (typeof data.highlightsSerialized === "string") {
+          try {
+            state.savedHighlights = JSON.parse(data.highlightsSerialized) || {};
+          } catch (_) {
+            state.savedHighlights = {};
+          }
+        }
+        if (typeof data.isSubmitted === "boolean") {
+          state.isSubmitted = data.isSubmitted;
+        }
+
+        // Re-render UI with restored progress
+        renderPassage(state.currentPart);
+        renderQuestions(state.currentPart);
+        applySavedHighlightsToPart(state.currentPart);
+        renderBottomNav();
+        updateTimerUI();
+
+        if (state.isSubmitted) {
+          applySubmittedBannerState();
+        }
+
+        setSyncStatus("saved", "Saved ✓");
+        const hasAnyData =
+          Object.keys(state.answers).length > 0 ||
+          Object.keys(state.flags).length > 0 ||
+          Object.keys(state.savedHighlights).length > 0 ||
+          state.isSubmitted;
+        if (hasAnyData) {
+          showToast("Previous session progress restored");
+        }
+      } catch (err) {
+        console.error("Failed to restore progress:", err);
+        setSyncStatus("offline", "Session Active");
+      }
+    }
+
+    /* ========================================================================
+       3. DOM REFERENCES
+       ======================================================================== */
+    const els = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      headerTestSubtitle: document.getElementById("headerTestSubtitle"),
+      syncBadge: document.getElementById("syncBadge"),
+      syncText: document.getElementById("syncText"),
+      btnScoreHistory: document.getElementById("btnScoreHistory"),
+      historyCountBadge: document.getElementById("historyCountBadge"),
+      timerCluster: document.getElementById("timerCluster"),
+      timerText: document.getElementById("timerText"),
+      btnPauseResume: document.getElementById("btnPauseResume"),
+      btnResetTimer: document.getElementById("btnResetTimer"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      textSizeLabel: document.getElementById("textSizeLabel"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+      btnRestartTop: document.getElementById("btnRestartTop"),
+      reviewBanner: document.getElementById("reviewBanner"),
+      bannerRawScore: document.getElementById("bannerRawScore"),
+      bannerAccuracy: document.getElementById("bannerAccuracy"),
+      bannerTimeTaken: document.getElementById("bannerTimeTaken"),
+      bannerBreakdown: document.getElementById("bannerBreakdown"),
+      btnRestartBanner: document.getElementById("btnRestartBanner"),
+      workspace: document.getElementById("workspace"),
+      leftPane: document.getElementById("leftPane"),
+      rightPane: document.getElementById("rightPane"),
+      paneResizer: document.getElementById("paneResizer"),
+      passageContainer: document.getElementById("passageContainer"),
+      questionsContainer: document.getElementById("questionsContainer"),
+      partTabsContainer: document.getElementById("partTabsContainer"),
+      questionPaletteContainer: document.getElementById("questionPaletteContainer"),
+      modalBackdrop: document.getElementById("modalBackdrop"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalActions: document.getElementById("modalActions"),
+      toast: document.getElementById("toast")
+    };
+
+    /* ========================================================================
+       4. UTILITY FUNCTIONS
+       ======================================================================== */
+    function formatTime(totalSeconds) {
+      const clamped = Math.max(0, totalSeconds);
+      const mins = Math.floor(clamped / 60);
+      const secs = clamped % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 3400);
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ========================================================================
+       5. TIMER ENGINE
+       ======================================================================== */
+    function updateTimerUI() {
+      els.timerText.textContent = formatTime(state.remainingSeconds);
+      if (state.remainingSeconds <= 300 && !state.isSubmitted) {
+        els.timerCluster.classList.add("warning");
+      } else {
+        els.timerCluster.classList.remove("warning");
+      }
+    }
+
+    function startTimer() {
+      stopTimer();
+      state.timerInterval = setInterval(() => {
+        if (state.isPaused || state.isSubmitted) return;
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds--;
+          updateTimerUI();
+          // Periodically sync timer countdown every 15 seconds
+          if (Date.now() - cloud.lastTimerSaveAt >= 15000) {
+            scheduleCloudSave(true);
+          }
+          if (state.remainingSeconds === 0) {
+            stopTimer();
+            showToast("Time is up! Automatically submitting your test...");
+            gradeAndEnterReviewMode();
+          }
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function togglePauseTimer() {
+      if (state.isSubmitted) return;
+      state.isPaused = !state.isPaused;
+      els.btnPauseResume.textContent = state.isPaused ? "Resume" : "Pause";
+      showToast(state.isPaused ? "Timer paused" : "Timer resumed");
+      scheduleCloudSave(true);
+    }
+
+    function resetTimer() {
+      if (state.isSubmitted) return;
+      state.remainingSeconds = state.totalDurationSeconds;
+      state.isPaused = false;
+      els.btnPauseResume.textContent = "Pause";
+      updateTimerUI();
+      showToast(`Timer reset to ${formatTime(state.totalDurationSeconds)}`);
+      scheduleCloudSave(true);
+    }
+
+    /* ========================================================================
+       6. RENDERING: PASSAGE, QUESTIONS, TABS & PALETTE
+       ======================================================================== */
+    function renderPassage(partId) {
+      const passage = TEST_DATA.passages.find((p) => p.id === partId) || TEST_DATA.passages[0];
+      const paragraphsHTML = passage.paragraphs
+        .map(
+          (para) => `
+          <p class="passage-paragraph" data-para-id="${para.id}">
+            <span class="para-label">${escapeHTML(para.label)}</span><span class="para-text">${escapeHTML(para.text)}</span>
+          </p>`
+        )
+        .join("");
+
+      els.passageContainer.innerHTML = `
+        <div class="passage-meta-bar">
+          <span class="passage-badge">${escapeHTML(passage.label)} • ${escapeHTML(passage.questionRange)}</span>
+          <span class="passage-guidance">Suggested time: ${passage.suggestedMinutes} minutes</span>
+        </div>
+        <h1 class="passage-title">${escapeHTML(passage.title)}</h1>
+        <div class="passage-subtitle">${escapeHTML(passage.subtitle)}</div>
+        <div class="passage-content" id="passageBodyText">
+          ${paragraphsHTML}
+        </div>
+      `;
+    }
+
+    function renderQuestions(partId) {
+      const groups = TEST_DATA.questionGroups.filter((g) => g.part === partId);
+      const html = groups
+        .map((group) => {
+          const groupQuestions = TEST_DATA.questions.filter((q) => q.groupId === group.id);
+          const sharedBoxHTML =
+            group.type === "matching" && group.sharedOptions
+              ? `
+              <div class="endings-reference-box">
+                <div class="endings-reference-title">Sentence Endings</div>
+                <div class="endings-grid">
+                  ${group.sharedOptions
+                    .map(
+                      (opt) => `
+                      <div class="ending-item">
+                        <span class="ending-letter">${opt.key}</span>
+                        <span>${escapeHTML(opt.text)}</span>
+                      </div>`
+                    )
+                    .join("")}
+                </div>
+              </div>`
+              : "";
+
+          const questionsHTML = groupQuestions.map((q) => renderQuestionCard(q)).join("");
+
+          return `
+            <section class="question-group" id="group-${group.id}">
+              <div class="group-header">
+                <div class="group-range">${escapeHTML(group.range)}</div>
+                <div class="group-instructions">${group.instructions}</div>
+                ${sharedBoxHTML}
+              </div>
+              ${questionsHTML}
+            </section>
+          `;
+        })
+        .join("");
+
+      els.questionsContainer.innerHTML = html;
+      attachQuestionControlListeners();
+    }
+
+    function renderQuestionCard(q) {
+      const userAns = state.answers[q.id] || "";
+      const isFlagged = !!state.flags[q.id];
+      const isCorrect = state.isSubmitted && userAns.toUpperCase() === q.answer.toUpperCase();
+      const cardClass = state.isSubmitted
+        ? isCorrect
+          ? "question-card graded-correct"
+          : "question-card graded-incorrect"
+        : "question-card";
+
+      let controlHTML = "";
+
+      if (q.type === "mcq" || q.type === "ynng") {
+        const inlineClass = q.type === "ynng" ? "inline-ynng" : "";
+        controlHTML = `
+          <div class="options-list ${inlineClass}" role="radiogroup" aria-label="Question ${q.id} options">
+            ${q.options
+              .map((opt) => {
+                const checked = userAns === opt.key ? "checked" : "";
+                const selectedClass = userAns === opt.key ? "selected" : "";
+                const disabled = state.isSubmitted ? "disabled" : "";
+                const labelText =
+                  q.type === "mcq"
+                    ? `<strong>${opt.key}</strong>&nbsp;&nbsp;${escapeHTML(opt.text)}`
+                    : `${escapeHTML(opt.text)}`;
+                return `
+                  <label class="option-label ${selectedClass}">
+                    <input type="radio" name="q_${q.id}" value="${escapeHTML(opt.key)}" ${checked} ${disabled} data-qid="${q.id}" />
+                    <span>${labelText}</span>
+                  </label>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      } else if (q.type === "matching") {
+        const disabled = state.isSubmitted ? "disabled" : "";
+        controlHTML = `
+          <div class="matching-control-wrap">
+            <select class="matching-select" data-qid="${q.id}" aria-label="Select ending for question ${q.id}" ${disabled}>
+              <option value="">— Select ending (A–F) —</option>
+              ${q.options
+                .map((opt) => {
+                  const selected = userAns === opt.key ? "selected" : "";
+                  return `<option value="${opt.key}" ${selected}>${opt.key} — ${escapeHTML(opt.text)}</option>`;
+                })
+                .join("")}
+            </select>
+          </div>
+        `;
+      }
+
+      // Review mode feedback block
+      let reviewHTML = "";
+      if (state.isSubmitted) {
+        const displayUserAns = userAns
+          ? formatReadableAnswer(q, userAns)
+          : "<em>No answer provided</em>";
+        const displayCorrectAns = formatReadableAnswer(q, q.answer);
+        reviewHTML = `
+          <div class="review-feedback">
+            <div class="review-status-row">
+              <span class="status-tag ${isCorrect ? "correct" : "incorrect"}">
+                ${isCorrect ? "✓ Correct" : "✗ Incorrect"}
+              </span>
+              <div class="answer-comparison">
+                Your answer: <strong>${displayUserAns}</strong> &nbsp;|&nbsp; Official answer: <strong>${displayCorrectAns}</strong>
+              </div>
+            </div>
+            <div class="evidence-block">
+              <strong>Evidence:</strong> "${escapeHTML(q.evidence)}"
+            </div>
+            <div class="explanation-text">
+              <strong>Explanation:</strong> ${escapeHTML(q.explanation)}
+            </div>
+            <button type="button" class="locate-btn" data-locate-qid="${q.id}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              Locate in Passage
+            </button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="${cardClass}" id="q-card-${q.id}" data-qid="${q.id}">
+          <div class="q-card-top">
+            <div class="q-prompt-row">
+              <span class="q-number-badge">${q.id}</span>
+              <span>${escapeHTML(q.prompt)}</span>
+            </div>
+            <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-qid="${q.id}" title="Flag question for review">
+              <span>${isFlagged ? "★ Flagged" : "☆ Flag"}</span>
+            </button>
+          </div>
+          ${controlHTML}
+          ${reviewHTML}
+        </div>
+      `;
+    }
+
+    function formatReadableAnswer(q, key) {
+      if (!key) return "";
+      if (q.type === "matching") {
+        const found = q.options.find((o) => o.key === key);
+        return found ? `${key} (${escapeHTML(found.text)})` : escapeHTML(key);
+      }
+      return escapeHTML(key);
+    }
+
+    function renderBottomNav() {
+      // Dynamic Part Tabs
+      els.partTabsContainer.innerHTML = TEST_DATA.passages
+        .map((p) => {
+          const active = p.id === state.currentPart ? "active" : "";
+          return `<button type="button" class="part-tab ${active}" data-part="${p.id}">${escapeHTML(p.label)} (${escapeHTML(p.questionRange.replace("Questions ", ""))})</button>`;
+        })
+        .join("");
+
+      // Dynamic Question Palette
+      const buttonsHTML = TEST_DATA.questions
+        .map((q) => {
+          const isAnswered = !!state.answers[q.id];
+          const isFlagged = !!state.flags[q.id];
+          let statusClass = isAnswered ? "answered" : "";
+          if (state.isSubmitted) {
+            const correct = isAnswered && state.answers[q.id].toUpperCase() === q.answer.toUpperCase();
+            statusClass = correct ? "review-correct" : "review-incorrect";
+          }
+          const flagClass = isFlagged ? "flagged" : "";
+          return `<button type="button" class="palette-btn ${statusClass} ${flagClass}" data-jump-qid="${q.id}" title="Jump to Question ${q.id}">${q.id}</button>`;
+        })
+        .join("");
+
+      els.questionPaletteContainer.innerHTML = `
+        <span class="palette-label">Questions:</span>
+        ${buttonsHTML}
+      `;
+    }
+
+    function attachQuestionControlListeners() {
+      // Radio button changes (MCQ & YNNG)
+      els.questionsContainer.querySelectorAll('input[type="radio"]').forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          if (state.isSubmitted) return;
+          const qid = Number(e.target.dataset.qid);
+          state.answers[qid] = e.target.value;
+
+          // Update selected visual state without wiping user highlights
+          const card = document.getElementById(`q-card-${qid}`);
+          if (card) {
+            card.querySelectorAll(".option-label").forEach((lbl) => lbl.classList.remove("selected"));
+            const parentLabel = e.target.closest(".option-label");
+            if (parentLabel) parentLabel.classList.add("selected");
+          }
+          renderBottomNav();
+          scheduleCloudSave();
+        });
+      });
+
+      // Dropdown changes (Matching Sentence Endings)
+      els.questionsContainer.querySelectorAll("select.matching-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          if (state.isSubmitted) return;
+          const qid = Number(e.target.dataset.qid);
+          const val = e.target.value;
+          if (val) {
+            state.answers[qid] = val;
+          } else {
+            delete state.answers[qid];
+          }
+          renderBottomNav();
+          scheduleCloudSave();
+        });
+      });
+
+      // Flag buttons
+      els.questionsContainer.querySelectorAll(".flag-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const qid = Number(btn.dataset.flagQid);
+          state.flags[qid] = !state.flags[qid];
+          btn.classList.toggle("flagged", state.flags[qid]);
+          btn.innerHTML = `<span>${state.flags[qid] ? "★ Flagged" : "☆ Flag"}</span>`;
+          renderBottomNav();
+          scheduleCloudSave();
+        });
+      });
+
+      // Locate in Passage buttons (Review Mode)
+      els.questionsContainer.querySelectorAll(".locate-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qid = Number(btn.dataset.locateQid);
+          locateEvidenceInPassage(qid);
+        });
+      });
+    }
+
+    /* ========================================================================
+       7. DUAL-PANE TEXT HIGHLIGHTING ENGINE
+       - Works on both Left Pane (Passage) and Right Pane (Questions)
+       - Wraps selection in <mark class="user-highlight">
+       - Clicking a highlight removes it cleanly
+       - Ignores interactive form elements (<input>, <select>, <textarea>, <button>, <label>)
+       ======================================================================== */
+    function isInteractiveElement(node) {
+      const el = node && node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+      if (!el || !el.closest) return false;
+      return Boolean(
+        el.closest("input, select, textarea, button, label, .endings-select, .flag-btn, .locate-btn, .evidence-spotlight")
+      );
+    }
+
+    function handlePaneMouseUp(paneEl) {
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+      const range = selection.getRangeAt(0);
+      const selectedText = selection.toString();
+      if (!selectedText || !selectedText.trim()) return;
+
+      // Ensure selection starts and ends within this pane
+      if (!paneEl.contains(range.startContainer) || !paneEl.contains(range.endContainer)) {
+        return;
+      }
+
+      // Ignore selections touching interactive controls
+      if (isInteractiveElement(range.startContainer) || isInteractiveElement(range.endContainer)) {
+        selection.removeAllRanges();
+        return;
+      }
+
+      try {
+        applyHighlightToRange(range, paneEl);
+        captureCurrentPartHighlights();
+        scheduleCloudSave();
+      } catch (err) {
+        // Fallback safe clear if range crosses complex block boundaries
+      } finally {
+        selection.removeAllRanges();
+      }
+    }
+
+    function applyHighlightToRange(range, rootEl) {
+      // Collect all text nodes intersecting the selection range
+      const textNodes = [];
+      const walker = document.createTreeWalker(
+        rootEl,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode: (node) => {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (isInteractiveElement(node)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (range.intersectsNode(node)) return NodeFilter.FILTER_ACCEPT;
+            return NodeFilter.FILTER_REJECT;
+          }
+        }
+      );
+
+      let current;
+      while ((current = walker.nextNode())) {
+        textNodes.push(current);
+      }
+
+      textNodes.forEach((textNode) => {
+        let startOffset = 0;
+        let endOffset = textNode.nodeValue.length;
+
+        if (textNode === range.startContainer) {
+          startOffset = range.startOffset;
+        }
+        if (textNode === range.endContainer) {
+          endOffset = range.endOffset;
+        }
+
+        if (startOffset >= endOffset) return;
+
+        const targetRange = document.createRange();
+        targetRange.setStart(textNode, startOffset);
+        targetRange.setEnd(textNode, endOffset);
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        targetRange.surroundContents(mark);
+      });
+    }
+
+    function handlePaneClickRemoveHighlight(e) {
+      const mark = e.target.closest("mark.user-highlight");
+      if (!mark) return;
+
+      // Do not interfere if user was dragging to create a new selection
+      const selection = window.getSelection();
+      if (selection && !selection.isCollapsed) return;
+
+      const parent = mark.parentNode;
+      while (mark.firstChild) {
+        parent.insertBefore(mark.firstChild, mark);
+      }
+      parent.removeChild(mark);
+      parent.normalize();
+      captureCurrentPartHighlights();
+      scheduleCloudSave();
+    }
+
+    /* Serialize highlights by text offsets within containers so restoration is clean & safe */
+    function serializeContainerHighlights(container) {
+      const spans = [];
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+      let offset = 0;
+      let node;
+      while ((node = walker.nextNode())) {
+        const len = node.nodeValue.length;
+        if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+          spans.push({ start: offset, end: offset + len });
+        }
+        offset += len;
+      }
+      // Merge adjacent ranges
+      const merged = [];
+      spans.forEach((r) => {
+        const last = merged[merged.length - 1];
+        if (last && last.end === r.start) {
+          last.end = r.end;
+        } else {
+          merged.push({ ...r });
+        }
+      });
+      return merged;
+    }
+
+    function restoreContainerHighlights(container, ranges) {
+      if (!Array.isArray(ranges) || ranges.length === 0) return;
+      ranges.forEach(({ start, end }) => {
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+        let offset = 0;
+        let node;
+        const nodesToWrap = [];
+        while ((node = walker.nextNode())) {
+          const len = node.nodeValue.length;
+          const nodeStart = offset;
+          const nodeEnd = offset + len;
+          offset = nodeEnd;
+
+          if (nodeEnd <= start || nodeStart >= end) continue;
+          if (isInteractiveElement(node)) continue;
+          if (node.parentElement && node.parentElement.closest("mark.user-highlight")) continue;
+
+          const wrapStart = Math.max(0, start - nodeStart);
+          const wrapEnd = Math.min(len, end - nodeStart);
+          if (wrapStart < wrapEnd) {
+            nodesToWrap.push({ node, wrapStart, wrapEnd });
+          }
+        }
+
+        nodesToWrap.forEach(({ node, wrapStart, wrapEnd }) => {
+          const r = document.createRange();
+          r.setStart(node, wrapStart);
+          r.setEnd(node, wrapEnd);
+          const mark = document.createElement("mark");
+          mark.className = "user-highlight";
+          mark.title = "Click to remove highlight";
+          try {
+            r.surroundContents(mark);
+          } catch (_) {}
+        });
+      });
+    }
+
+    function captureCurrentPartHighlights() {
+      state.savedHighlights[state.currentPart] = {
+        leftRanges: serializeContainerHighlights(els.passageContainer),
+        rightRanges: serializeContainerHighlights(els.questionsContainer)
+      };
+    }
+
+    function applySavedHighlightsToPart(partId) {
+      const saved = state.savedHighlights[partId];
+      if (!saved) return;
+      restoreContainerHighlights(els.passageContainer, saved.leftRanges);
+      restoreContainerHighlights(els.questionsContainer, saved.rightRanges);
+    }
+
+    function clearAllHighlightsForCurrentPart() {
+      [els.passageContainer, els.questionsContainer].forEach((container) => {
+        const marks = container.querySelectorAll("mark.user-highlight");
+        marks.forEach((mark) => {
+          const parent = mark.parentNode;
+          while (mark.firstChild) {
+            parent.insertBefore(mark.firstChild, mark);
+          }
+          parent.removeChild(mark);
+          parent.normalize();
+        });
+      });
+      delete state.savedHighlights[state.currentPart];
+      showToast("All highlights cleared");
+      scheduleCloudSave();
+    }
+
+    /* ========================================================================
+       8. EVIDENCE-LINKED REVIEW MODE ("LOCATE IN PASSAGE")
+       ======================================================================== */
+    function clearSpotlights() {
+      const existing = els.passageContainer.querySelectorAll(".evidence-spotlight");
+      existing.forEach((span) => {
+        const parent = span.parentNode;
+        while (span.firstChild) {
+          parent.insertBefore(span.firstChild, span);
+        }
+        parent.removeChild(span);
+        parent.normalize();
+      });
+    }
+
+    function locateEvidenceInPassage(questionId) {
+      const q = TEST_DATA.questions.find((item) => item.id === questionId);
+      if (!q) return;
+
+      // Switch passage tab if multi-part
+      if (state.currentPart !== q.part) {
+        switchPart(q.part);
+      }
+
+      clearSpotlights();
+
+      // Search paragraph text spans for exact verbatim evidence quote
+      const paraSpans = els.passageContainer.querySelectorAll(".para-text");
+      let foundElement = null;
+
+      paraSpans.forEach((span) => {
+        if (foundElement) return;
+        const fullText = span.textContent;
+        const matchIndex = fullText.indexOf(q.evidence);
+        if (matchIndex !== -1) {
+          // Safely wrap matching text range even if user <mark> tags exist inside
+          const walker = document.createTreeWalker(span, NodeFilter.SHOW_TEXT, null);
+          let currentOffset = 0;
+          let node;
+          const matchStart = matchIndex;
+          const matchEnd = matchIndex + q.evidence.length;
+          const segmentsToWrap = [];
+
+          while ((node = walker.nextNode())) {
+            const len = node.nodeValue.length;
+            const nodeStart = currentOffset;
+            const nodeEnd = currentOffset + len;
+            currentOffset = nodeEnd;
+
+            if (nodeEnd <= matchStart || nodeStart >= matchEnd) continue;
+
+            const wrapStart = Math.max(0, matchStart - nodeStart);
+            const wrapEnd = Math.min(len, matchEnd - nodeStart);
+            if (wrapStart < wrapEnd) {
+              segmentsToWrap.push({ node, wrapStart, wrapEnd });
+            }
+          }
+
+          segmentsToWrap.forEach(({ node, wrapStart, wrapEnd }) => {
+            const range = document.createRange();
+            range.setStart(node, wrapStart);
+            range.setEnd(node, wrapEnd);
+            const spotlightSpan = document.createElement("span");
+            spotlightSpan.className = "evidence-spotlight";
+            try {
+              range.surroundContents(spotlightSpan);
+              if (!foundElement) foundElement = spotlightSpan;
+            } catch (_) {
+              if (!foundElement) foundElement = span.closest(".passage-paragraph") || span;
+            }
+          });
+        }
+      });
+
+      if (foundElement) {
+        foundElement.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`Question ${questionId}: Evidence spotlighted in passage`);
+      } else {
+        showToast(`Question ${questionId}: Reference quote could not be highlighted automatically.`);
+      }
+    }
+
+    /* ========================================================================
+       9. SUBMISSION, SCORING & RESTART
+       ======================================================================== */
+    function handleSubmitClick() {
+      if (state.isSubmitted) return;
+
+      const totalQ = TEST_DATA.questions.length;
+      const answeredCount = Object.keys(state.answers).filter((k) => Boolean(state.answers[k])).length;
+      const unansweredCount = totalQ - answeredCount;
+
+      if (unansweredCount > 0) {
+        openModal(
+          "Unanswered Questions Remaining",
+          `<p>You have answered <strong>${answeredCount} of ${totalQ}</strong> questions (<strong>${unansweredCount}</strong> unanswered).</p>
+           <p style="margin-top: 8px;">Are you sure you want to submit your test now and view your results?</p>`,
+          [
+            {
+              label: "Continue Test",
+              className: "btn-secondary",
+              onClick: closeModal
+            },
+            {
+              label: "Submit Anyway",
+              className: "btn-primary",
+              onClick: () => {
+                closeModal();
+                gradeAndEnterReviewMode();
+              }
+            }
+          ]
+        );
+      } else {
+        openModal(
+          "Submit Reading Test?",
+          `<p>All <strong>${totalQ}</strong> questions have been answered. Ready to grade your test and enter Review Mode?</p>`,
+          [
+            {
+              label: "Review Answers First",
+              className: "btn-secondary",
+              onClick: closeModal
+            },
+            {
+              label: "Submit & Grade",
+              className: "btn-primary",
+              onClick: () => {
+                closeModal();
+                gradeAndEnterReviewMode();
+              }
+            }
+          ]
+        );
+      }
+    }
+
+    function computeScoreMetrics() {
+      const totalQ = TEST_DATA.questions.length;
+      let correctCount = 0;
+
+      const partStats = {};
+      TEST_DATA.passages.forEach((p) => {
+        partStats[p.id] = { label: p.label, correct: 0, total: 0 };
+      });
+
+      TEST_DATA.questions.forEach((q) => {
+        const userAns = (state.answers[q.id] || "").trim().toUpperCase();
+        const isCorrect = userAns === q.answer.toUpperCase();
+        if (partStats[q.part]) {
+          partStats[q.part].total++;
+          if (isCorrect) partStats[q.part].correct++;
+        }
+        if (isCorrect) correctCount++;
+      });
+
+      const accuracy = Math.round((correctCount / totalQ) * 100);
+      const elapsedSeconds = state.totalDurationSeconds - state.remainingSeconds;
+      const formattedElapsed = formatTime(elapsedSeconds);
+      const breakdownText = Object.values(partStats)
+        .map((s) => `${s.label}: ${s.correct}/${s.total}`)
+        .join(" • ");
+
+      return { totalQ, correctCount, accuracy, formattedElapsed, breakdownText };
+    }
+
+    function applySubmittedBannerState() {
+      const { totalQ, correctCount, accuracy, formattedElapsed, breakdownText } = computeScoreMetrics();
+      els.btnSubmitTest.style.display = "none";
+      els.btnPauseResume.style.display = "none";
+      els.btnResetTimer.style.display = "none";
+      els.btnRestartTop.style.display = "inline-flex";
+
+      els.bannerRawScore.textContent = `${correctCount} / ${totalQ}`;
+      els.bannerAccuracy.textContent = `${accuracy}%`;
+      els.bannerTimeTaken.textContent = formattedElapsed;
+      els.bannerBreakdown.textContent = breakdownText;
+      els.reviewBanner.classList.add("visible");
+    }
+
+    function updateHistoryCountUI() {
+      if (els.historyCountBadge) {
+        els.historyCountBadge.textContent = String(state.scoreHistory.length);
+      }
+    }
+
+    function renderScoreHistoryHTML() {
+      if (!state.scoreHistory || state.scoreHistory.length === 0) {
+        return `<p style="font-size: 0.85rem; color: #64748b; margin-top: 8px;">No completed attempts recorded yet. Submit a test to record your score history.</p>`;
+      }
+      const itemsHTML = state.scoreHistory
+        .slice()
+        .reverse()
+        .map(
+          (entry, idx) => `
+          <div class="history-item">
+            <div class="history-item-left">
+              <strong>Attempt #${state.scoreHistory.length - idx}</strong>
+              <span class="history-date">${escapeHTML(entry.completedAt)}</span>
+            </div>
+            <div>
+              <span class="history-score">${entry.score} / ${entry.total}</span>
+              <span style="color: #475569; margin-left: 6px;">(${entry.accuracy}% • ${escapeHTML(entry.timeTaken)})</span>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      return `
+        <div class="history-section">
+          <div class="history-title">
+            <span>Saved Score History (${state.scoreHistory.length})</span>
+          </div>
+          <div class="history-list">${itemsHTML}</div>
+        </div>
+      `;
+    }
+
+    function openScoreHistoryModal() {
+      openModal(
+        "Your Saved Score History",
+        `<p>Each completed attempt is automatically saved to your personal session profile.</p>
+         ${renderScoreHistoryHTML()}`,
+        [
+          {
+            label: "Close",
+            className: "btn-primary",
+            onClick: closeModal
+          }
+        ]
+      );
+    }
+
+    function gradeAndEnterReviewMode() {
+      state.isSubmitted = true;
+      stopTimer();
+      els.timerCluster.classList.remove("warning");
+
+      const { totalQ, correctCount, accuracy, formattedElapsed, breakdownText } = computeScoreMetrics();
+
+      // Append completed attempt to user's personal score history
+      const nowStr = new Date().toLocaleString(undefined, {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+      state.scoreHistory.push({
+        score: correctCount,
+        total: totalQ,
+        accuracy,
+        timeTaken: formattedElapsed,
+        completedAt: nowStr
+      });
+      updateHistoryCountUI();
+
+      // Update top & banner UI
+      applySubmittedBannerState();
+
+      // Re-render questions in locked Review Mode & preserve highlights
+      renderQuestions(state.currentPart);
+      applySavedHighlightsToPart(state.currentPart);
+      renderBottomNav();
+
+      // Save completed attempt & updated score history to cloud immediately
+      scheduleCloudSave(true);
+
+      // Show completion summary modal with score history
+      openModal(
+        "Test Completed — Score Summary",
+        `<p>Your test has been graded and saved. Review each question on the right to inspect official answers, explanations, and passage evidence.</p>
+         <div class="modal-stats-grid">
+           <div class="modal-stat-box">
+             <div class="num">${correctCount} / ${totalQ}</div>
+             <div class="lbl">Raw Score</div>
+           </div>
+           <div class="modal-stat-box">
+             <div class="num">${accuracy}%</div>
+             <div class="lbl">Accuracy</div>
+           </div>
+           <div class="modal-stat-box">
+             <div class="num">${formattedElapsed}</div>
+             <div class="lbl">Time Taken</div>
+           </div>
+         </div>
+         <p style="font-size: 0.85rem; color: #475569;"><strong>Breakdown:</strong> ${escapeHTML(breakdownText)}</p>
+         ${renderScoreHistoryHTML()}`,
+        [
+          {
+            label: "Enter Review Mode",
+            className: "btn-primary",
+            onClick: closeModal
+          }
+        ]
+      );
+    }
+
+    function restartTest() {
+      stopTimer();
+      state.answers = {};
+      state.flags = {};
+      state.isSubmitted = false;
+      state.remainingSeconds = state.totalDurationSeconds;
+      state.isPaused = false;
+      state.savedHighlights = {};
+      state.currentPart = TEST_DATA.passages[0].id;
+
+      // Reset header & banner controls
+      els.btnSubmitTest.style.display = "inline-flex";
+      els.btnPauseResume.style.display = "inline-flex";
+      els.btnPauseResume.textContent = "Pause";
+      els.btnResetTimer.style.display = "inline-flex";
+      els.btnRestartTop.style.display = "none";
+      els.reviewBanner.classList.remove("visible");
+
+      renderPassage(state.currentPart);
+      renderQuestions(state.currentPart);
+      renderBottomNav();
+      updateTimerUI();
+      startTimer();
+
+      els.leftPane.scrollTo({ top: 0, behavior: "smooth" });
+      els.rightPane.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Test reset and saved progress cleared");
+
+      // Immediately overwrite active attempt in cloud storage (preserving scoreHistory)
+      scheduleCloudSave(true);
+    }
+
+    function switchPart(partId) {
+      if (state.currentPart === partId) return;
+      captureCurrentPartHighlights();
+      state.currentPart = partId;
+
+      renderPassage(partId);
+      renderQuestions(partId);
+      applySavedHighlightsToPart(partId);
+      renderBottomNav();
+      scheduleCloudSave();
+    }
+
+    /* ========================================================================
+       10. MODAL & SPLIT-PANE RESIZER
+       ======================================================================== */
+    function openModal(title, bodyHTML, buttons) {
+      els.modalTitle.textContent = title;
+      els.modalBody.innerHTML = bodyHTML;
+      els.modalActions.innerHTML = "";
+
+      buttons.forEach((btnCfg) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = btnCfg.className || "btn-primary";
+        btn.textContent = btnCfg.label;
+        btn.addEventListener("click", btnCfg.onClick);
+        els.modalActions.appendChild(btn);
+      });
+
+      els.modalBackdrop.classList.add("open");
+    }
+
+    function closeModal() {
+      els.modalBackdrop.classList.remove("open");
+    }
+
+    function initResizer() {
+      let isDragging = false;
+
+      els.paneResizer.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        els.paneResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+        e.preventDefault();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const workspaceRect = els.workspace.getBoundingClientRect();
+        const offsetX = e.clientX - workspaceRect.left;
+        const minPx = 280;
+        const maxPx = workspaceRect.width - 320;
+        const clamped = Math.max(minPx, Math.min(maxPx, offsetX));
+        const percent = (clamped / workspaceRect.width) * 100;
+        els.leftPane.style.width = `${percent}%`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        els.paneResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /* ========================================================================
+       11. INITIALIZATION & GLOBAL EVENT WIRING
+       ======================================================================== */
+    function initApp() {
+      // Set dynamic titles & counts from TEST_DATA
+      const totalQ = TEST_DATA.questions.length;
+      els.headerTestTitle.textContent = `Academic Reading — ${TEST_DATA.title}`;
+      els.headerTestSubtitle.textContent = `Computer-Delivered Practice Test • ${TEST_DATA.passages.length} Passage • Questions 1–${totalQ}`;
+
+      // Initial render
+      renderPassage(state.currentPart);
+      renderQuestions(state.currentPart);
+      renderBottomNav();
+      updateTimerUI();
+      startTimer();
+      initResizer();
+
+      // Timer controls
+      els.btnPauseResume.addEventListener("click", togglePauseTimer);
+      els.btnResetTimer.addEventListener("click", resetTimer);
+
+      // Text size toggle
+      els.btnTextSize.addEventListener("click", () => {
+        state.isLargeText = !state.isLargeText;
+        document.body.classList.toggle("text-large", state.isLargeText);
+        els.btnTextSize.classList.toggle("active", state.isLargeText);
+        els.textSizeLabel.textContent = state.isLargeText ? "Text: Large" : "Text: Normal";
+        scheduleCloudSave();
+      });
+
+      // Score history modal button
+      els.btnScoreHistory.addEventListener("click", openScoreHistoryModal);
+
+      // Clear highlights
+      els.btnClearHighlights.addEventListener("click", clearAllHighlightsForCurrentPart);
+
+      // Submit & Restart buttons
+      els.btnSubmitTest.addEventListener("click", handleSubmitClick);
+      els.btnRestartTop.addEventListener("click", restartTest);
+      els.btnRestartBanner.addEventListener("click", restartTest);
+
+      // Dual-pane text highlighting listeners
+      els.leftPane.addEventListener("mouseup", () => handlePaneMouseUp(els.leftPane));
+      els.rightPane.addEventListener("mouseup", () => handlePaneMouseUp(els.rightPane));
+      els.leftPane.addEventListener("click", handlePaneClickRemoveHighlight);
+      els.rightPane.addEventListener("click", handlePaneClickRemoveHighlight);
+
+      // Bottom navigation delegation (Part tabs & Question Palette)
+      els.partTabsContainer.addEventListener("click", (e) => {
+        const tab = e.target.closest(".part-tab");
+        if (!tab) return;
+        switchPart(Number(tab.dataset.part));
+      });
+
+      els.questionPaletteContainer.addEventListener("click", (e) => {
+        const btn = e.target.closest(".palette-btn");
+        if (!btn) return;
+        const qid = Number(btn.dataset.jumpQid);
+        const q = TEST_DATA.questions.find((item) => item.id === qid);
+        if (!q) return;
+
+        if (state.currentPart !== q.part) {
+          switchPart(q.part);
+        }
+        const card = document.getElementById(`q-card-${qid}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+
+      // Close modal on backdrop click
+      els.modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === els.modalBackdrop) closeModal();
+      });
+
+      // Initialize per-user cloud persistence & restore any saved progress
+      initCloudStorage();
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading Practice — Unit 7: Graphic Novels</title>
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN TOKENS (Computer-Delivered IELTS Inspired Theme)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --bg-header-accent: #1e293b;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-on-dark: #f8fafc;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --accent-blue: #1d4ed8;
+      --accent-blue-hover: #1e40af;
+      --accent-blue-soft: #eff6ff;
+      --accent-teal: #0d9488;
+      --danger-red: #dc2626;
+      --danger-red-soft: #fef2f2;
+      --success-green: #15803d;
+      --success-green-soft: #f0fdf4;
+      --warning-amber: #d97706;
+      --warning-amber-soft: #fffbeb;
+      --highlight-bg: #fef08a;
+      --highlight-border: #eab308;
+      --spotlight-bg: #bae6fd;
+      --spotlight-border: #0284c7;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --base-font-size: 16px;
+      --passage-font-size: 1.05rem;
+      --question-font-size: 0.98rem;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    body.large-text {
+      --base-font-size: 18px;
+      --passage-font-size: 1.22rem;
+      --question-font-size: 1.12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--base-font-size);
+      color: var(--text-primary);
+      background-color: var(--bg-app);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       APP SHELL LAYOUT
+       ========================================================================== */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* TOP HEADER BAR */
+    .top-header {
+      background-color: var(--bg-header);
+      color: var(--text-on-dark);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid #334155;
+      flex-shrink: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+    }
+
+    .ielts-badge {
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.6rem;
+      border-radius: var(--radius-sm);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .test-title-block {
+      min-width: 0;
+    }
+
+    .test-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .test-subtitle {
+      font-size: 0.76rem;
+      color: #94a3b8;
+      margin: 0.1rem 0 0;
+    }
+
+    /* TIMER WIDGET */
+    .timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background-color: var(--bg-header-accent);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-md);
+      border: 1px solid #334155;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #f8fafc;
+      padding: 0 0.35rem;
+    }
+
+    .timer-display.warning {
+      color: #fca5a5;
+      animation: pulseRed 1.2s infinite;
+    }
+
+    .timer-display.paused {
+      color: #fde047;
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 0.32rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* HEADER CONTROLS */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-submit {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #3b82f6;
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-primary-submit:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-restart {
+      background: #0d9488;
+      color: #ffffff;
+      border: 1px solid #14b8a6;
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s;
+    }
+
+    .btn-restart:hover {
+      background: #0f766e;
+    }
+
+    /* LIVE SYNC STATUS BADGE */
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #94a3b8;
+      display: inline-block;
+    }
+
+    .sync-badge.connecting .sync-dot {
+      background-color: #f59e0b;
+      animation: pulseRed 1.2s infinite;
+    }
+
+    .sync-badge.saving {
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .sync-badge.saving .sync-dot {
+      background-color: #fbbf24;
+      animation: pulseRed 0.9s infinite;
+    }
+
+    .sync-badge.saved {
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.32);
+    }
+
+    .sync-badge.saved .sync-dot {
+      background-color: #22c55e;
+    }
+
+    .sync-badge.offline {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+    }
+
+    .sync-badge.offline .sync-dot {
+      background-color: #ef4444;
+    }
+
+    /* SCORE HISTORY PILL / PANEL */
+    .history-toggle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 0.32rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .history-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .history-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.5rem;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.8rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+    }
+
+    .history-score {
+      font-weight: 800;
+      color: var(--success-green);
+    }
+
+    .history-meta {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       REVIEW SUMMARY BANNER (Visible after submission)
+       ========================================================================== */
+    .review-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 2px solid #93c5fd;
+      padding: 0.85rem 1.25rem;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .review-banner.active {
+      display: flex;
+    }
+
+    .score-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .score-card-mini {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.45rem 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .score-card-mini .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .score-card-mini .value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .score-card-mini .value.good {
+      color: var(--success-green);
+    }
+
+    .review-hint {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      max-width: 440px;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       SPLIT-SCREEN WORKSPACE
+       ========================================================================== */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 1.5rem 1.75rem 3rem;
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 50%;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .right-pane {
+      width: 50%;
+      background-color: var(--bg-subtle);
+    }
+
+    /* Resizable Splitter */
+    .splitter {
+      width: 8px;
+      background-color: #e2e8f0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.15s;
+      user-select: none;
+    }
+
+    .splitter:hover, .splitter.dragging {
+      background-color: #93c5fd;
+    }
+
+    .splitter-grip {
+      width: 2px;
+      height: 36px;
+      background-color: #64748b;
+      border-radius: 2px;
+      box-shadow: 3px 0 0 #64748b;
+      margin-left: -3px;
+    }
+
+    /* ==========================================================================
+       LEFT PANE: READING PASSAGE STYLING
+       ========================================================================== */
+    .passage-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .passage-badge {
+      background-color: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+    }
+
+    .passage-instruction-tip {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .passage-title {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 0.45rem;
+      line-height: 1.25;
+    }
+
+    .passage-subtitle {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin: 0 0 1.35rem;
+      line-height: 1.5;
+      padding-left: 0.85rem;
+      border-left: 3px solid var(--accent-blue);
+    }
+
+    .passage-body {
+      font-family: var(--font-serif);
+      font-size: var(--passage-font-size);
+      line-height: 1.78;
+      color: #1e293b;
+    }
+
+    .passage-paragraph {
+      margin: 0 0 1.25rem;
+      position: relative;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.25s ease;
+    }
+
+    .para-letter {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      padding: 0.05rem 0.45rem;
+      margin-right: 0.55rem;
+      vertical-align: baseline;
+      user-select: none;
+    }
+
+    /* ==========================================================================
+       HIGHLIGHTING & EVIDENCE SPOTLIGHT
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-bg);
+      color: inherit;
+      padding: 0.06em 0;
+      border-bottom: 2px solid var(--highlight-border);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    mark.user-highlight:hover {
+      background-color: #fde047;
+    }
+
+    .evidence-spotlight {
+      background-color: var(--spotlight-bg);
+      color: #0c4a6e;
+      padding: 0.12em 0.2em;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--spotlight-border);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
+      animation: spotlightPulse 1.8s ease-in-out 2;
+    }
+
+    @keyframes spotlightPulse {
+      0%, 100% { background-color: #bae6fd; box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.25); }
+      50% { background-color: #7dd3fc; box-shadow: 0 0 0 6px rgba(2, 132, 199, 0.1); }
+    }
+
+    /* ==========================================================================
+       RIGHT PANE: QUESTION GROUPS & CARDS
+       ========================================================================== */
+    .question-group-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .group-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .group-range-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 0.45rem;
+    }
+
+    .group-instructions {
+      font-size: var(--question-font-size);
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .group-instructions strong {
+      color: var(--text-primary);
+    }
+
+    /* Individual Question Card (Matching Information) */
+    .question-card {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1.05rem;
+      margin-bottom: 0.85rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-card:focus-within {
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .question-card.review-correct {
+      background-color: var(--success-green-soft);
+      border-color: #86efac;
+    }
+
+    .question-card.review-incorrect {
+      background-color: var(--danger-red-soft);
+      border-color: #fca5a5;
+    }
+
+    .question-row-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .question-number-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.85rem;
+      height: 1.85rem;
+      padding: 0 0.4rem;
+      background-color: var(--bg-header);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .question-prompt-text {
+      flex: 1;
+      font-size: var(--question-font-size);
+      line-height: 1.55;
+      color: var(--text-primary);
+      padding-top: 0.12rem;
+    }
+
+    .flag-btn {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: all 0.15s;
+    }
+
+    .flag-btn:hover {
+      background: #f1f5f9;
+      color: var(--warning-amber);
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-amber-soft);
+      border-color: #fbbf24;
+      color: #b45309;
+    }
+
+    .question-control-area {
+      margin-top: 0.75rem;
+      padding-left: 2.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .ielts-select {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: var(--radius-sm);
+      padding: 0.42rem 0.75rem;
+      min-width: 155px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .ielts-select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .ielts-select:disabled {
+      background-color: #f1f5f9;
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       TABLE COMPLETION STYLING
+       ========================================================================== */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+    }
+
+    .ielts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--question-font-size);
+      background: #ffffff;
+    }
+
+    .ielts-table caption {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+
+    .ielts-table th {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-bottom: 2px solid var(--border-color);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .ielts-table td {
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      vertical-align: top;
+      line-height: 1.75;
+    }
+
+    .ielts-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .inline-blank-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      vertical-align: middle;
+      margin: 0.1rem 0.15rem;
+      background: #f8fafc;
+      padding: 0.15rem 0.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+    }
+
+    .inline-blank-wrapper.review-correct {
+      background: var(--success-green-soft);
+      border-color: #4ade80;
+    }
+
+    .inline-blank-wrapper.review-incorrect {
+      background: var(--danger-red-soft);
+      border-color: #f87171;
+    }
+
+    .inline-q-num {
+      font-weight: 800;
+      font-size: 0.78rem;
+      color: #ffffff;
+      background: var(--bg-header);
+      padding: 0.08rem 0.38rem;
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    .ielts-inline-input {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      border: none;
+      border-bottom: 2px solid #64748b;
+      background: transparent;
+      padding: 0.15rem 0.35rem;
+      width: 145px;
+      transition: border-color 0.15s;
+    }
+
+    .ielts-inline-input:focus {
+      outline: none;
+      border-bottom-color: var(--accent-blue);
+      background: #ffffff;
+    }
+
+    .ielts-inline-input:disabled {
+      cursor: not-allowed;
+      color: #334155;
+    }
+
+    .inline-flag-mini {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 0 0.15rem;
+      line-height: 1;
+    }
+
+    .inline-flag-mini.flagged {
+      color: #d97706;
+    }
+
+    /* ==========================================================================
+       REVIEW FEEDBACK BOXES (Shown inside Question Cards & Table Review List)
+       ========================================================================== */
+    .review-feedback {
+      margin-top: 0.8rem;
+      padding: 0.75rem 0.9rem;
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .review-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .status-pill {
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .status-pill.correct {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-pill.incorrect {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .locate-btn {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid #93c5fd;
+      border-radius: var(--radius-sm);
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: background 0.15s;
+    }
+
+    .locate-btn:hover {
+      background: #dbeafe;
+    }
+
+    .evidence-quote-box {
+      background: #f8fafc;
+      border-left: 3px solid #0284c7;
+      padding: 0.45rem 0.7rem;
+      margin: 0.45rem 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+    }
+
+    .explanation-text {
+      color: var(--text-secondary);
+      margin: 0.3rem 0 0;
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR & QUESTION PALETTE
+       ========================================================================== */
+    .bottom-nav {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+      z-index: 20;
+      flex-wrap: wrap;
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .part-tab {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 0.38rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s;
+    }
+
+    .part-tab.active {
+      background: var(--bg-header);
+      color: #ffffff;
+      border-color: var(--bg-header);
+    }
+
+    .palette-container {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .palette-item {
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #94a3b8;
+      background-color: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
+    }
+
+    .palette-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-blue);
+    }
+
+    .palette-item.answered {
+      background-color: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .palette-item.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 0.68rem;
+      color: #f59e0b;
+      text-shadow: 0 0 2px #000;
+    }
+
+    .palette-item.review-correct {
+      background-color: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .palette-item.review-incorrect {
+      background-color: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .palette-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       CUSTOM MODAL DIALOG (No alert/confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin: 0 0 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.95rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE / TABLET ADAPTATIONS
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .left-pane, .right-pane {
+        width: 100% !important;
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+        padding: 1.15rem 1rem 2rem;
+      }
+
+      .left-pane {
+        border-right: none;
+        border-bottom: 3px solid var(--border-color);
+      }
+
+      .splitter {
+        display: none;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+        box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.08);
+      }
+
+      .palette-legend {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER BAR -->
+    <header class="top-header">
+      <div class="brand-area">
+        <span class="ielts-badge">IELTS Academic</span>
+        <div class="test-title-block">
+          <h1 class="test-title" id="headerTestTitle">Reading Practice Test</h1>
+          <p class="test-subtitle" id="headerTestSubtitle">Computer-Delivered Practice Environment</p>
+        </div>
+      </div>
+
+      <!-- COUNTDOWN TIMER -->
+      <div class="timer-cluster" aria-label="Test Timer">
+        <div class="timer-display" id="timerDisplay">
+          <span>⏱</span>
+          <span id="timerText">20:00</span>
+        </div>
+        <button type="button" class="icon-btn" id="btnToggleTimer" title="Pause or Resume Timer">Pause</button>
+        <button type="button" class="icon-btn" id="btnResetTimer" title="Reset Timer">Reset</button>
+      </div>
+
+      <!-- GLOBAL CONTROLS -->
+      <div class="header-actions">
+        <div class="sync-badge connecting" id="syncBadge" title="Automatic Cloud Sync Status">
+          <span class="sync-dot"></span>
+          <span id="syncText">Connecting...</span>
+        </div>
+        <button type="button" class="history-toggle-btn" id="btnScoreHistory" title="View Your Past Completed Scores">
+          📊 History (<span id="historyCountBadge">0</span>)
+        </button>
+        <button type="button" class="icon-btn" id="btnTextSize" title="Toggle Text Size">Text Size: Normal</button>
+        <button type="button" class="icon-btn" id="btnClearHighlights" title="Remove All Text Highlights">Clear Highlights</button>
+        <button type="button" class="btn-primary-submit" id="btnSubmitTest">Submit Test</button>
+        <button type="button" class="btn-restart" id="btnRestartTest" style="display: none;">↻ Restart / Try Again</button>
+      </div>
+    </header>
+
+    <!-- POST-SUBMISSION SCORE & REVIEW SUMMARY BANNER -->
+    <section class="review-banner" id="reviewBanner" aria-live="polite">
+      <div class="score-pills">
+        <div class="score-card-mini">
+          <div class="label">Raw Score</div>
+          <div class="value good" id="statRawScore">0 / 14</div>
+        </div>
+        <div class="score-card-mini">
+          <div class="label">Accuracy</div>
+          <div class="value" id="statAccuracy">0%</div>
+        </div>
+        <div class="score-card-mini">
+          <div class="label">Time Taken</div>
+          <div class="value" id="statTimeTaken">00:00</div>
+        </div>
+        <div class="score-card-mini" id="perPassageBreakdownCard">
+          <div class="label">Passage Breakdown</div>
+          <div class="value" style="font-size: 0.95rem;" id="statPassageBreakdown">Part 1: 0/14</div>
+        </div>
+      </div>
+      <div class="review-hint">
+        <strong>Review Mode Active:</strong> Inspect your answers below, read the explanations, and click <strong>"Locate in Passage"</strong> on any question to highlight the exact text evidence on the left.
+      </div>
+    </section>
+
+    <!-- SPLIT-SCREEN WORKSPACE -->
+    <main class="workspace" id="workspace">
+      <!-- LEFT PANE: READING PASSAGE -->
+      <article class="pane left-pane" id="leftPane" aria-label="Reading Passage">
+        <div class="passage-meta-bar">
+          <span class="passage-badge" id="passageMetaBadge">Reading Passage 1 • Questions 1–14</span>
+          <span class="passage-instruction-tip">Tip: Select any text to highlight; click a highlight to remove it.</span>
+        </div>
+        <h2 class="passage-title" id="passageTitle"></h2>
+        <p class="passage-subtitle" id="passageSubtitle"></p>
+        <div class="passage-body" id="passageBody"></div>
+      </article>
+
+      <!-- DRAGGABLE SPLITTER -->
+      <div class="splitter" id="paneSplitter" role="separator" aria-orientation="vertical" title="Drag to resize panes">
+        <div class="splitter-grip"></div>
+      </div>
+
+      <!-- RIGHT PANE: QUESTIONS -->
+      <section class="pane right-pane" id="rightPane" aria-label="Questions">
+        <div id="questionsContainer"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <footer class="bottom-nav">
+      <div class="part-tabs" id="partTabsContainer"></div>
+      <div class="palette-container" id="questionPalette" aria-label="Question Navigation Palette"></div>
+      <div class="palette-legend">
+        <span><i class="legend-dot" style="background:#fff;border:1px solid #94a3b8;"></i>Unanswered</span>
+        <span><i class="legend-dot" style="background:#1e293b;"></i>Answered</span>
+        <span>★ Flagged</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CUSTOM CONFIRMATION / ALERT MODAL -->
+  <div class="modal-backdrop" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <h3 class="modal-title" id="modalTitle">Confirm Submission</h3>
+      <div class="modal-body" id="modalBody">Are you sure you want to submit your answers?</div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ==========================================================================
+       1. HARD-CODED TEST DATA (`TEST_DATA`)
+       ========================================================================== */
+    const TEST_DATA = {
+      title: "Unit 7: Literacy Skills — Reading (Graphic Novels)",
+      subtitle: "IELTS Academic Reading Practice • 1 Passage • 14 Questions",
+      recommendedMinutesPerPassage: 20,
+      passages: [
+        {
+          part: 1,
+          label: "Part 1: Graphic novels",
+          title: "Graphic novels",
+          subtitle: "People who think graphic novels are just comics with a different name should think again",
+          paragraphs: [
+            {
+              letter: "A",
+              text: "Graphic novels, as the name suggests, are books written and illustrated in the style of a comic book. The term graphic novel was first used in 1978 by author and artist Will Eisner to distinguish a comic novel he had written and illustrated from newspaper comic strips. He described graphic novels as consisting of 'sequential art' - a series of illustrations which, when viewed in order, tell a story."
+            },
+            {
+              letter: "B",
+              text: "Although today's graphic novels are a recent phenomenon, this basic way of telling stories has been used in various forms for centuries. Early cave drawings, hieroglyphics and medieval tapestries are examples of this. The term graphic novel is now generally used to describe any book in a comic format that resembles a novel in length and narrative development."
+            },
+            {
+              letter: "C",
+              text: "Many adults feel that graphic novels are not the type of reading material that will help young people become good readers. They believe that graphic novels are somehow a bad influence that prevent 'real' reading. In other words, they think that they are not 'real' books."
+            },
+            {
+              letter: "D",
+              text: "However, many quality graphic novels are now being seen as a method of storytelling on the same level as novels, films or audio books. From originally appealing to a small following of enthusiasts, they are now being accepted by librarians and teachers as proper literature for children and young adults. The main advantages are that they promote literacy, and attract and motivate young people to read."
+            },
+            {
+              letter: "E",
+              text: "How do we know this? In the last few years, teachers and school libraries have reported outstanding success getting children to read with graphic novels. Many have mentioned the motivational factor of the graphic novel. This has been especially true with children who are usually reluctant to read, especially boys. The colourful pictures attract them, and then encourage them to find out what the story is about. Providing young people of all abilities with a wide range of reading materials, including graphic novels, can help them become lifelong readers."
+            },
+            {
+              letter: "F",
+              text: "Furthermore, one of the main benefits of a graphic novel is that it can help students who are learning a foreign language, and who are having problems improving their reading skills. This is because the pictures provide clues to the meaning of the words. Language learners are therefore more motivated by graphic novels, and will acquire new vocabulary more quickly."
+            },
+            {
+              letter: "G",
+              text: "Many teachers have reported great success when they have used graphic novels with their students, especially in the areas of English, social studies and art. They have discovered that, just like traditional forms of literature, they can be useful tools for helping students examine aspects of history, science, literature and art."
+            },
+            {
+              letter: "H",
+              text: "The idea that graphic novels are too simple to be regarded as serious reading is no longer valid. The excellent graphic novels available today demand many of the same skills that are needed to understand traditional works of fiction. Often they actually contain more sophisticated vocabulary than traditional books. Reading them can help students develop the skills that are necessary to read more challenging works."
+            }
+          ]
+        }
+      ],
+      questionGroups: [
+        {
+          id: "group-1",
+          part: 1,
+          rangeText: "Questions 1–7",
+          type: "matching",
+          instructions: `The Reading passage has eight paragraphs, <strong>A–H</strong>.<br>Which paragraph contains the following information?<br>Select the correct letter, <strong>A–H</strong>.<br><em>NB You may use any letter more than once.</em>`,
+          questions: [
+            {
+              id: 1,
+              part: 1,
+              type: "matching",
+              prompt: "people with negative attitudes towards graphic novels",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["C"],
+              displayAnswer: "C",
+              evidence: "Many adults feel that graphic novels are not the type of reading material that will help young people become good readers. They believe that graphic novels are somehow a bad influence that prevent 'real' reading.",
+              explanation: "Paragraph C describes adults who view graphic novels negatively as a 'bad influence' and not 'real' books."
+            },
+            {
+              id: 2,
+              part: 1,
+              type: "matching",
+              prompt: "a variety of school subjects where graphic novels can play an important role",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["G"],
+              displayAnswer: "G",
+              evidence: "Many teachers have reported great success when they have used graphic novels with their students, especially in the areas of English, social studies and art. They have discovered that, just like traditional forms of literature, they can be useful tools for helping students examine aspects of history, science, literature and art.",
+              explanation: "Paragraph G explicitly lists school subjects such as English, social studies, art, history, science, and literature."
+            },
+            {
+              id: 3,
+              part: 1,
+              type: "matching",
+              prompt: "why a graphic novel's visual element speeds up learning",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["F"],
+              displayAnswer: "F",
+              evidence: "This is because the pictures provide clues to the meaning of the words. Language learners are therefore more motivated by graphic novels, and will acquire new vocabulary more quickly.",
+              explanation: "Paragraph F explains that pictures give clues to word meanings, enabling language learners to acquire new vocabulary more quickly."
+            },
+            {
+              id: 4,
+              part: 1,
+              type: "matching",
+              prompt: "a modern definition of graphic novels",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["B"],
+              displayAnswer: "B",
+              evidence: "The term graphic novel is now generally used to describe any book in a comic format that resembles a novel in length and narrative development.",
+              explanation: "The final sentence of Paragraph B defines how the term 'graphic novel' is 'now generally used'."
+            },
+            {
+              id: 5,
+              part: 1,
+              type: "matching",
+              prompt: "graphic novels are as good as any other method of telling a story",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["D"],
+              displayAnswer: "D",
+              evidence: "However, many quality graphic novels are now being seen as a method of storytelling on the same level as novels, films or audio books.",
+              explanation: "Paragraph D states that quality graphic novels are regarded as storytelling 'on the same level as novels, films or audio books'."
+            },
+            {
+              id: 6,
+              part: 1,
+              type: "matching",
+              prompt: "graphic novels sometimes use advanced words",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["H"],
+              displayAnswer: "H",
+              evidence: "Often they actually contain more sophisticated vocabulary than traditional books.",
+              explanation: "Paragraph H notes that graphic novels often contain 'more sophisticated vocabulary' (advanced words) than traditional books."
+            },
+            {
+              id: 7,
+              part: 1,
+              type: "matching",
+              prompt: "the historical use of pictures as a method of storytelling",
+              options: ["A", "B", "C", "D", "E", "F", "G", "H"],
+              answer: ["B"],
+              displayAnswer: "B",
+              evidence: "Although today's graphic novels are a recent phenomenon, this basic way of telling stories has been used in various forms for centuries. Early cave drawings, hieroglyphics and medieval tapestries are examples of this.",
+              explanation: "Paragraph B highlights centuries-old visual storytelling such as cave drawings, hieroglyphics, and medieval tapestries."
+            }
+          ]
+        },
+        {
+          id: "group-2",
+          part: 1,
+          rangeText: "Questions 8–14 (Table Completion)",
+          type: "table",
+          instructions: `Complete the table below.<br>Choose <strong>NO MORE THAN TWO WORDS</strong> from the passage for each answer.<br><em>(Note: Sequentially numbered 8–14 for the 7 blanks in this section.)</em>`,
+          tableCaption: "The advantages of graphic novels",
+          tableHeaders: ["Advantages", "Who benefits?", "How it works"],
+          tableRows: [
+            {
+              cells: [
+                "They provide motivation to read.",
+                "{8} readers",
+                "They are attracted by {9}. This encourages them to find out what happens in the {10}."
+              ]
+            },
+            {
+              cells: [
+                "They help improve a student's {11}.",
+                "{12} learners",
+                "The pictures act as visual {13}. The student develops a larger {14}."
+              ]
+            }
+          ],
+          questions: [
+            {
+              id: 8,
+              part: 1,
+              type: "table",
+              prompt: "[blank] readers (Who benefits from motivation to read)",
+              answer: ["reluctant"],
+              displayAnswer: "reluctant",
+              evidence: "This has been especially true with children who are usually reluctant to read, especially boys.",
+              explanation: "Paragraph E specifies children who are usually 'reluctant' to read."
+            },
+            {
+              id: 9,
+              part: 1,
+              type: "table",
+              prompt: "They are attracted by [blank]",
+              answer: ["colourful pictures", "colorful pictures", "pictures"],
+              displayAnswer: "colourful pictures (or pictures)",
+              evidence: "The colourful pictures attract them, and then encourage them to find out what the story is about.",
+              explanation: "Paragraph E states that 'The colourful pictures attract them'."
+            },
+            {
+              id: 10,
+              part: 1,
+              type: "table",
+              prompt: "This encourages them to find out what happens in the [blank]",
+              answer: ["story"],
+              displayAnswer: "story",
+              evidence: "The colourful pictures attract them, and then encourage them to find out what the story is about.",
+              explanation: "Paragraph E explains the pictures encourage them to find out what the 'story' is about."
+            },
+            {
+              id: 11,
+              part: 1,
+              type: "table",
+              prompt: "They help improve a student's [blank]",
+              answer: ["reading skills"],
+              displayAnswer: "reading skills",
+              evidence: "Furthermore, one of the main benefits of a graphic novel is that it can help students who are learning a foreign language, and who are having problems improving their reading skills.",
+              explanation: "Paragraph F mentions helping students who have problems improving their 'reading skills'."
+            },
+            {
+              id: 12,
+              part: 1,
+              type: "table",
+              prompt: "[blank] learners",
+              answer: ["foreign language", "language"],
+              displayAnswer: "foreign language (or language)",
+              evidence: "Furthermore, one of the main benefits of a graphic novel is that it can help students who are learning a foreign language, and who are having problems improving their reading skills.",
+              explanation: "Paragraph F refers to students learning a 'foreign language' (also referred to as 'Language learners' in the same paragraph)."
+            },
+            {
+              id: 13,
+              part: 1,
+              type: "table",
+              prompt: "The pictures act as visual [blank]",
+              answer: ["clues"],
+              displayAnswer: "clues",
+              evidence: "This is because the pictures provide clues to the meaning of the words.",
+              explanation: "Paragraph F states that the pictures provide 'clues' to word meanings."
+            },
+            {
+              id: 14,
+              part: 1,
+              type: "table",
+              prompt: "The student develops a larger [blank]",
+              answer: ["vocabulary"],
+              displayAnswer: "vocabulary",
+              evidence: "Language learners are therefore more motivated by graphic novels, and will acquire new vocabulary more quickly.",
+              explanation: "Paragraph F notes that learners will acquire new 'vocabulary' more quickly."
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       2. APPLICATION STATE & CLOUD SYNC MANAGEMENT
+       ========================================================================== */
+    const TEST_SLUG = "unit7_graphic_novels";
+    const appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let saveDebounceTimer = null;
+    let timerPersistCounter = 0;
+
+    const state = {
+      activePart: 1,
+      answers: {},          // { [questionId]: string }
+      flagged: {},          // { [questionId]: boolean }
+      isSubmitted: false,
+      isLargeText: false,
+      totalSeconds: TEST_DATA.passages.length * TEST_DATA.recommendedMinutesPerPassage * 60,
+      remainingSeconds: TEST_DATA.passages.length * TEST_DATA.recommendedMinutesPerPassage * 60,
+      isPaused: false,
+      timerInterval: null,
+      // Persist HTML snapshots of highlighted passages/questions per part
+      savedPassageHTML: {},
+      savedQuestionsHTML: {},
+      scoreHistory: []      // Array of completed attempts
+    };
+
+    function setSyncStatus(status, label) {
+      const badge = document.getElementById("syncBadge");
+      const text = document.getElementById("syncText");
+      if (!badge || !text) return;
+      badge.className = `sync-badge ${status}`;
+      text.textContent = label;
+    }
+
+    function updateHistoryCountBadge() {
+      const el = document.getElementById("historyCountBadge");
+      if (el) el.textContent = String(state.scoreHistory.length);
+    }
+
+    // Flatten all questions for quick lookup
+    function getAllQuestions() {
+      return TEST_DATA.questionGroups.flatMap(g => g.questions);
+    }
+
+    function getQuestionById(id) {
+      return getAllQuestions().find(q => q.id === id);
+    }
+
+    /* ==========================================================================
+       3. INITIALIZATION, AUTHENTICATION & CLOUD RESTORE
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", async () => {
+      document.getElementById("headerTestTitle").textContent = TEST_DATA.title;
+      document.getElementById("headerTestSubtitle").textContent = TEST_DATA.subtitle;
+
+      renderPartTabs();
+      renderActivePart();
+      renderPalette();
+      setupEventListeners();
+      setupDualPaneHighlighting();
+      setupResizer();
+
+      await initCloudSessionAndRestore();
+      startTimer();
+    });
+
+    async function initCloudSessionAndRestore() {
+      setSyncStatus("connecting", "Connecting...");
+      try {
+        if (typeof __firebase_config === "undefined") {
+          setSyncStatus("offline", "Local Session");
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        // RULE 3: Authenticate FIRST before any Firestore operations
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        currentUser = auth.currentUser;
+        if (!currentUser) {
+          setSyncStatus("offline", "Session Offline");
+          return;
+        }
+
+        await restoreCloudProgress();
+        setSyncStatus("saved", "Saved to cloud");
+      } catch (err) {
+        console.error("Cloud initialization error:", err);
+        setSyncStatus("offline", "Sync unavailable");
+      }
+    }
+
+    function getUserProgressDocRef() {
+      if (!db || !currentUser) return null;
+      // RULE 1: Strict private user path /artifacts/{appId}/users/{userId}/{collectionName}/{docId}
+      return doc(db, "artifacts", appId, "users", currentUser.uid, "reading_progress", TEST_SLUG);
+    }
+
+    async function restoreCloudProgress() {
+      if (!currentUser) return;
+      const docRef = getUserProgressDocRef();
+      if (!docRef) return;
+
+      try {
+        const snap = await getDoc(docRef);
+        if (!snap.exists()) return;
+
+        const data = snap.data();
+        if (data.answers && typeof data.answers === "object") {
+          state.answers = data.answers;
+        }
+        if (data.flagged && typeof data.flagged === "object") {
+          state.flagged = data.flagged;
+        }
+        if (data.savedPassageHTML && typeof data.savedPassageHTML === "object") {
+          state.savedPassageHTML = data.savedPassageHTML;
+        }
+        if (data.savedQuestionsHTML && typeof data.savedQuestionsHTML === "object") {
+          state.savedQuestionsHTML = data.savedQuestionsHTML;
+        }
+        if (typeof data.remainingSeconds === "number" && data.remainingSeconds >= 0) {
+          state.remainingSeconds = Math.min(state.totalSeconds, data.remainingSeconds);
+        }
+        if (typeof data.isLargeText === "boolean") {
+          state.isLargeText = data.isLargeText;
+          document.body.classList.toggle("large-text", state.isLargeText);
+          document.getElementById("btnTextSize").textContent = state.isLargeText
+            ? "Text Size: Large"
+            : "Text Size: Normal";
+        }
+        if (Array.isArray(data.scoreHistory)) {
+          state.scoreHistory = data.scoreHistory;
+          updateHistoryCountBadge();
+        }
+        if (typeof data.activePart === "number") {
+          state.activePart = data.activePart;
+        }
+
+        renderPartTabs();
+        renderActivePart();
+        renderPalette();
+        updateTimerUI();
+
+        // If the saved session was already submitted, restore Review Mode UI immediately
+        if (data.isSubmitted) {
+          state.isSubmitted = true;
+          applySubmittedReviewUI(false);
+        }
+      } catch (err) {
+        console.error("Failed to restore cloud progress:", err);
+      }
+    }
+
+    function scheduleCloudSave(immediate = false) {
+      if (!currentUser) return;
+      setSyncStatus("saving", "Saving...");
+
+      clearTimeout(saveDebounceTimer);
+      if (immediate) {
+        persistProgressToCloud();
+      } else {
+        saveDebounceTimer = setTimeout(() => {
+          persistProgressToCloud();
+        }, 500);
+      }
+    }
+
+    async function persistProgressToCloud() {
+      if (!currentUser) return;
+      const docRef = getUserProgressDocRef();
+      if (!docRef) return;
+
+      try {
+        // Capture latest clean HTML snapshots of highlights before persisting
+        captureCurrentHighlightsSnapshot();
+
+        const payload = {
+          activePart: state.activePart,
+          answers: state.answers,
+          flagged: state.flagged,
+          isSubmitted: state.isSubmitted,
+          isLargeText: state.isLargeText,
+          remainingSeconds: state.remainingSeconds,
+          savedPassageHTML: state.savedPassageHTML,
+          savedQuestionsHTML: state.savedQuestionsHTML,
+          scoreHistory: state.scoreHistory,
+          updatedAt: new Date().toISOString()
+        };
+
+        await setDoc(docRef, payload, { merge: true });
+        setSyncStatus("saved", "Saved to cloud");
+      } catch (err) {
+        console.error("Cloud save failed:", err);
+        setSyncStatus("offline", "Save failed");
+      }
+    }
+
+    function captureCurrentHighlightsSnapshot() {
+      const passageBody = document.getElementById("passageBody");
+      if (passageBody) {
+        const clone = passageBody.cloneNode(true);
+        clone.querySelectorAll(".evidence-spotlight").forEach(span => {
+          const parent = span.parentNode;
+          while (span.firstChild) parent.insertBefore(span.firstChild, span);
+          parent.removeChild(span);
+          parent.normalize();
+        });
+        state.savedPassageHTML[state.activePart] = clone.innerHTML;
+      }
+
+      // Capture highlighted texts inside right-pane question instructions/prompts/table cells
+      const qHighlights = {};
+      document.querySelectorAll("#questionsContainer [data-highlight-key]").forEach(el => {
+        if (el.querySelector("mark.user-highlight")) {
+          qHighlights[el.dataset.highlightKey] = el.innerHTML;
+        }
+      });
+      state.savedQuestionsHTML[state.activePart] = qHighlights;
+    }
+
+    function renderPartTabs() {
+      const container = document.getElementById("partTabsContainer");
+      container.innerHTML = "";
+      TEST_DATA.passages.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `part-tab ${p.part === state.activePart ? "active" : ""}`;
+        btn.textContent = p.label;
+        btn.addEventListener("click", () => switchPart(p.part));
+        container.appendChild(btn);
+      });
+    }
+
+    function switchPart(partNum) {
+      if (state.activePart === partNum) return;
+      saveCurrentPaneHighlights();
+      state.activePart = partNum;
+      renderPartTabs();
+      renderActivePart();
+      renderPalette();
+      scheduleCloudSave();
+    }
+
+    function saveCurrentPaneHighlights() {
+      clearEvidenceSpotlights();
+      captureCurrentHighlightsSnapshot();
+    }
+
+    function renderActivePart() {
+      const passage = TEST_DATA.passages.find(p => p.part === state.activePart);
+      if (!passage) return;
+
+      const partQuestions = getAllQuestions().filter(q => q.part === state.activePart);
+      const minQ = partQuestions.length ? partQuestions[0].id : 1;
+      const maxQ = partQuestions.length ? partQuestions[partQuestions.length - 1].id : 1;
+
+      document.getElementById("passageMetaBadge").textContent =
+        `Reading Passage ${passage.part} • Questions ${minQ}–${maxQ}`;
+      document.getElementById("passageTitle").textContent = passage.title;
+      document.getElementById("passageSubtitle").textContent = passage.subtitle || "";
+
+      const passageBody = document.getElementById("passageBody");
+      if (state.savedPassageHTML[state.activePart]) {
+        passageBody.innerHTML = state.savedPassageHTML[state.activePart];
+      } else {
+        passageBody.innerHTML = passage.paragraphs.map(para => `
+          <p class="passage-paragraph" data-para="${para.letter}">
+            <span class="para-letter">${para.letter}</span>${escapeHTML(para.text)}
+          </p>
+        `).join("");
+      }
+
+      renderQuestionsForPart(state.activePart);
+    }
+
+    function renderQuestionsForPart(partNum) {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      const groups = TEST_DATA.questionGroups.filter(g => g.part === partNum);
+      groups.forEach(group => {
+        const groupEl = document.createElement("div");
+        groupEl.className = "question-group-box";
+
+        let groupHTML = `
+          <div class="group-header">
+            <h3 class="group-range-title">${escapeHTML(group.rangeText)}</h3>
+            <p class="group-instructions" data-highlight-key="${group.id}-instructions">${group.instructions}</p>
+          </div>
+        `;
+
+        if (group.type === "matching") {
+          groupHTML += group.questions.map(q => renderMatchingCardHTML(q)).join("");
+        } else if (group.type === "table") {
+          groupHTML += renderTableGroupHTML(group);
+        }
+
+        groupEl.innerHTML = groupHTML;
+        container.appendChild(groupEl);
+      });
+
+      // Restore any saved right-pane highlights for this part
+      const savedRight = state.savedQuestionsHTML[partNum];
+      if (savedRight && typeof savedRight === "object") {
+        Object.entries(savedRight).forEach(([key, html]) => {
+          const el = container.querySelector(`[data-highlight-key="${key}"]`);
+          if (el) el.innerHTML = html;
+        });
+      }
+
+      attachQuestionControlListeners();
+    }
+
+    function renderMatchingCardHTML(q) {
+      const userVal = state.answers[q.id] || "";
+      const isFlagged = !!state.flagged[q.id];
+      const evaluation = state.isSubmitted ? evaluateQuestion(q) : null;
+
+      let cardStatusClass = "";
+      if (state.isSubmitted) {
+        cardStatusClass = evaluation.isCorrect ? "review-correct" : "review-incorrect";
+      }
+
+      const optionsHTML = q.options.map(opt =>
+        `<option value="${opt}" ${userVal === opt ? "selected" : ""}>Paragraph ${opt}</option>`
+      ).join("");
+
+      return `
+        <div class="question-card ${cardStatusClass}" id="q-card-${q.id}">
+          <div class="question-row-top">
+            <span class="question-number-badge">${q.id}</span>
+            <div class="question-prompt-text" data-highlight-key="q-prompt-${q.id}">${escapeHTML(q.prompt)}</div>
+            <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-id="${q.id}" title="Flag question for review">
+              ${isFlagged ? "★ Flagged" : "☆ Flag"}
+            </button>
+          </div>
+          <div class="question-control-area">
+            <label for="input-q-${q.id}" style="font-size:0.85rem;font-weight:600;color:var(--text-secondary);">Answer:</label>
+            <select id="input-q-${q.id}" class="ielts-select" data-qid="${q.id}" ${state.isSubmitted ? "disabled" : ""}>
+              <option value="">— Select A–H —</option>
+              ${optionsHTML}
+            </select>
+          </div>
+          ${state.isSubmitted ? renderReviewFeedbackHTML(q, evaluation) : ""}
+        </div>
+      `;
+    }
+
+    function renderTableGroupHTML(group) {
+      const headersHTML = group.tableHeaders.map(h => `<th>${escapeHTML(h)}</th>`).join("");
+
+      const rowsHTML = group.tableRows.map(row => {
+        const cellsHTML = row.cells.map(cellTemplate => {
+          // Replace {8}, {9}, etc. with inline text input widgets
+          const parsedCell = escapeHTML(cellTemplate).replace(/\{(\d+)\}/g, (_, idStr) => {
+            const qId = parseInt(idStr, 10);
+            const val = state.answers[qId] || "";
+            const isFlagged = !!state.flagged[qId];
+            const qObj = getQuestionById(qId);
+            const ev = state.isSubmitted && qObj ? evaluateQuestion(qObj) : null;
+            const statusCls = state.isSubmitted ? (ev.isCorrect ? "review-correct" : "review-incorrect") : "";
+
+            return `
+              <span class="inline-blank-wrapper ${statusCls}" id="q-card-${qId}">
+                <span class="inline-q-num">${qId}</span>
+                <input
+                  type="text"
+                  id="input-q-${qId}"
+                  class="ielts-inline-input"
+                  data-qid="${qId}"
+                  value="${escapeHTML(val)}"
+                  placeholder="Type answer..."
+                  autocomplete="off"
+                  spellcheck="false"
+                  ${state.isSubmitted ? "disabled" : ""}
+                />
+                <button type="button" class="inline-flag-mini ${isFlagged ? "flagged" : ""}" data-flag-id="${qId}" title="Flag Question ${qId}">★</button>
+              </span>
+            `;
+          });
+          return `<td>${parsedCell}</td>`;
+        }).join("");
+        return `<tr>${cellsHTML}</tr>`;
+      }).join("");
+
+      // After submission, render detailed review cards beneath the table for Questions 8–14
+      let tableReviewCardsHTML = "";
+      if (state.isSubmitted) {
+        tableReviewCardsHTML = `
+          <div style="margin-top: 1.15rem;">
+            <h4 style="margin: 0 0 0.75rem; font-size: 0.95rem; color: var(--text-primary);">Detailed Answer Key & Evidence (Questions ${group.questions[0].id}–${group.questions[group.questions.length - 1].id})</h4>
+            ${group.questions.map(q => {
+              const ev = evaluateQuestion(q);
+              return `
+                <div class="question-card ${ev.isCorrect ? "review-correct" : "review-incorrect"}" style="margin-bottom:0.65rem;">
+                  <div class="question-row-top">
+                    <span class="question-number-badge">${q.id}</span>
+                    <div class="question-prompt-text"><strong>${escapeHTML(q.prompt)}</strong></div>
+                  </div>
+                  ${renderReviewFeedbackHTML(q, ev)}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="table-wrapper">
+          <table class="ielts-table">
+            <caption>${escapeHTML(group.tableCaption)}</caption>
+            <thead><tr>${headersHTML}</tr></thead>
+            <tbody>${rowsHTML}</tbody>
+          </table>
+        </div>
+        ${tableReviewCardsHTML}
+      `;
+    }
+
+    function renderReviewFeedbackHTML(q, evaluation) {
+      const userDisplay = evaluation.userRaw ? escapeHTML(evaluation.userRaw) : "<em>(No answer given)</em>";
+      return `
+        <div class="review-feedback">
+          <div class="review-status-row">
+            <div>
+              <span class="status-pill ${evaluation.isCorrect ? "correct" : "incorrect"}">
+                ${evaluation.isCorrect ? "✓ Correct" : "✗ Incorrect"}
+              </span>
+              <span style="margin-left: 0.5rem;">Your answer: <strong>${userDisplay}</strong></span>
+              ${!evaluation.isCorrect ? `<span style="margin-left: 0.65rem; color: var(--success-green);">Correct answer: <strong>${escapeHTML(q.displayAnswer)}</strong></span>` : ""}
+            </div>
+            <button type="button" class="locate-btn" data-locate-qid="${q.id}">
+              🔍 Locate in Passage
+            </button>
+          </div>
+          <div class="evidence-quote-box">“${escapeHTML(q.evidence)}”</div>
+          <p class="explanation-text"><strong>Explanation:</strong> ${escapeHTML(q.explanation)}</p>
+        </div>
+      `;
+    }
+
+    function attachQuestionControlListeners() {
+      // Dropdowns
+      document.querySelectorAll(".ielts-select").forEach(sel => {
+        sel.addEventListener("change", e => {
+          const qid = parseInt(e.target.dataset.qid, 10);
+          state.answers[qid] = e.target.value;
+          renderPalette();
+          scheduleCloudSave(true);
+        });
+      });
+
+      // Text inputs
+      document.querySelectorAll(".ielts-inline-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const qid = parseInt(e.target.dataset.qid, 10);
+          state.answers[qid] = e.target.value;
+          renderPalette();
+          scheduleCloudSave(false);
+        });
+      });
+
+      // Flag buttons
+      document.querySelectorAll("[data-flag-id]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.preventDefault();
+          const qid = parseInt(btn.dataset.flagId, 10);
+          state.flagged[qid] = !state.flagged[qid];
+          if (btn.classList.contains("flag-btn")) {
+            btn.classList.toggle("flagged", state.flagged[qid]);
+            btn.textContent = state.flagged[qid] ? "★ Flagged" : "☆ Flag";
+          } else {
+            btn.classList.toggle("flagged", state.flagged[qid]);
+          }
+          renderPalette();
+          scheduleCloudSave(true);
+        });
+      });
+
+      // Locate in Passage buttons (Review Mode)
+      document.querySelectorAll("[data-locate-qid]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qid = parseInt(btn.dataset.locateQid, 10);
+          locateEvidenceInPassage(qid);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       4. BOTTOM QUESTION PALETTE
+       ========================================================================== */
+    function renderPalette() {
+      const palette = document.getElementById("questionPalette");
+      palette.innerHTML = "";
+      const allQuestions = getAllQuestions();
+
+      allQuestions.forEach(q => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-item";
+        btn.textContent = q.id;
+        btn.title = `Go to Question ${q.id}`;
+
+        const hasAnswer = !!(state.answers[q.id] && state.answers[q.id].trim() !== "");
+        if (state.isSubmitted) {
+          const ev = evaluateQuestion(q);
+          btn.classList.add(ev.isCorrect ? "review-correct" : "review-incorrect");
+        } else if (hasAnswer) {
+          btn.classList.add("answered");
+        }
+
+        if (state.flagged[q.id]) {
+          btn.classList.add("flagged");
+        }
+
+        btn.addEventListener("click", () => {
+          if (state.activePart !== q.part) {
+            switchPart(q.part);
+          }
+          const targetEl = document.getElementById(`q-card-${q.id}`);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            const focusable = targetEl.querySelector("select, input");
+            if (focusable && !state.isSubmitted) {
+              focusable.focus({ preventScroll: true });
+            }
+          }
+        });
+
+        palette.appendChild(btn);
+      });
+    }
+
+    /* ==========================================================================
+       5. COUNTDOWN TIMER LOGIC
+       ========================================================================== */
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        if (state.isPaused || state.isSubmitted) return;
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds--;
+          updateTimerUI();
+          timerPersistCounter++;
+          // Periodically sync remaining timer every 15 seconds without noisy UI flash
+          if (timerPersistCounter >= 15) {
+            timerPersistCounter = 0;
+            persistProgressToCloud();
+          }
+        } else {
+          clearInterval(state.timerInterval);
+          finalizeSubmission(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const text = document.getElementById("timerText");
+      const mins = Math.floor(state.remainingSeconds / 60);
+      const secs = state.remainingSeconds % 60;
+      text.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      display.classList.toggle("warning", state.remainingSeconds <= 300 && state.remainingSeconds > 0);
+      display.classList.toggle("paused", state.isPaused);
+    }
+
+    /* ==========================================================================
+       6. DUAL-PANE TEXT HIGHLIGHTING (Left Passage & Right Questions)
+       ========================================================================== */
+    function setupDualPaneHighlighting() {
+      const workspace = document.getElementById("workspace");
+
+      // Remove highlight when clicking an existing <mark class="user-highlight">
+      workspace.addEventListener("click", e => {
+        const mark = e.target.closest("mark.user-highlight");
+        if (mark) {
+          // Ensure user isn't dragging to select text
+          const sel = window.getSelection();
+          if (sel && sel.toString().trim().length > 0) return;
+          unwrapMark(mark);
+          scheduleCloudSave();
+        }
+      });
+
+      // Highlight selected text on mouseup or touchend
+      ["mouseup", "touchend"].forEach(evtName => {
+        workspace.addEventListener(evtName, e => {
+          // Ignore interactive controls completely
+          if (isInteractiveElement(e.target)) return;
+
+          setTimeout(() => {
+            const selection = window.getSelection();
+            if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+            const selectedText = selection.toString();
+            if (!selectedText || selectedText.trim().length < 2) return;
+
+            const range = selection.getRangeAt(0);
+            const commonAncestor = range.commonAncestorContainer;
+            const containerEl = commonAncestor.nodeType === Node.ELEMENT_NODE
+              ? commonAncestor
+              : commonAncestor.parentElement;
+
+            if (!containerEl) return;
+            if (isInteractiveElement(containerEl)) return;
+
+            // Ensure selection stays strictly within either leftPane or rightPane
+            const inLeft = containerEl.closest("#leftPane");
+            const inRight = containerEl.closest("#rightPane");
+            if (!inLeft && !inRight) return;
+
+            // Avoid highlighting across paragraph boundaries if complex, or wrap text nodes safely
+            applyHighlightToRange(range);
+            selection.removeAllRanges();
+            scheduleCloudSave();
+          }, 10);
+        });
+      });
+    }
+
+    function isInteractiveElement(el) {
+      if (!el || !el.closest) return false;
+      return !!el.closest("input, select, textarea, button, label, .ielts-select, .ielts-inline-input, .flag-btn, .locate-btn");
+    }
+
+    function applyHighlightToRange(range) {
+      // Collect text nodes inside the range that are not inside interactive controls or existing marks
+      const root = range.commonAncestorContainer;
+      if (root.nodeType === Node.TEXT_NODE) {
+        if (isInteractiveElement(root.parentElement) || root.parentElement.closest("mark.user-highlight")) return;
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        try {
+          range.surroundContents(mark);
+        } catch (_) {
+          // Fallback ignored
+        }
+        return;
+      }
+
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+          if (isInteractiveElement(node.parentElement)) return NodeFilter.FILTER_REJECT;
+          if (node.parentElement.closest("mark.user-highlight")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const textNodes = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        textNodes.push(current);
+      }
+
+      textNodes.forEach(textNode => {
+        const nodeRange = document.createRange();
+        nodeRange.selectNodeContents(textNode);
+
+        if (textNode === range.startContainer) {
+          nodeRange.setStart(textNode, range.startOffset);
+        }
+        if (textNode === range.endContainer) {
+          nodeRange.setEnd(textNode, range.endOffset);
+        }
+
+        if (nodeRange.toString().length > 0) {
+          const mark = document.createElement("mark");
+          mark.className = "user-highlight";
+          mark.title = "Click to remove highlight";
+          try {
+            nodeRange.surroundContents(mark);
+          } catch (_) {
+            // Ignore partial DOM conflicts
+          }
+        }
+      });
+    }
+
+    function unwrapMark(mark) {
+      const parent = mark.parentNode;
+      if (!parent) return;
+      while (mark.firstChild) {
+        parent.insertBefore(mark.firstChild, mark);
+      }
+      parent.removeChild(mark);
+      parent.normalize();
+    }
+
+    function clearAllHighlights() {
+      document.querySelectorAll("mark.user-highlight").forEach(unwrapMark);
+      state.savedPassageHTML = {};
+      state.savedQuestionsHTML = {};
+      scheduleCloudSave(true);
+    }
+
+    /* ==========================================================================
+       7. GRADING, SCORING & EVIDENCE-LINKED REVIEW MODE
+       ========================================================================== */
+    function normalizeAnswer(str) {
+      return (str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()'"]/g, "")
+        .replace(/\s+/g, " ");
+    }
+
+    function evaluateQuestion(q) {
+      const userRaw = (state.answers[q.id] || "").trim();
+      const userNorm = normalizeAnswer(userRaw);
+      const isCorrect = userNorm.length > 0 && q.answer.some(acc => normalizeAnswer(acc) === userNorm);
+      return {
+        isCorrect,
+        userRaw
+      };
+    }
+
+    function handleSubmissionAttempt() {
+      const allQuestions = getAllQuestions();
+      const unanswered = allQuestions.filter(q => !(state.answers[q.id] && state.answers[q.id].trim() !== ""));
+
+      if (unanswered.length > 0) {
+        const listStr = unanswered.map(q => `#${q.id}`).join(", ");
+        showModal(
+          "Unanswered Questions Remaining",
+          `You still have <strong>${unanswered.length}</strong> unanswered question(s) (${listStr}).<br><br>Would you like to submit your test now anyway, or return to complete them?`,
+          [
+            {
+              label: "Continue Test",
+              className: "btn-secondary",
+              onClick: closeModal
+            },
+            {
+              label: "Submit Anyway",
+              className: "btn-primary-submit",
+              onClick: () => {
+                closeModal();
+                finalizeSubmission(false);
+              }
+            }
+          ]
+        );
+      } else {
+        showModal(
+          "Submit Practice Test",
+          "All questions have been answered. Are you ready to submit and view your score and passage evidence?",
+          [
+            {
+              label: "Cancel",
+              className: "btn-secondary",
+              onClick: closeModal
+            },
+            {
+              label: "Confirm & Grade",
+              className: "btn-primary-submit",
+              onClick: () => {
+                closeModal();
+                finalizeSubmission(false);
+              }
+            }
+          ]
+        );
+      }
+    }
+
+    function finalizeSubmission(isTimeUp) {
+      state.isSubmitted = true;
+      clearInterval(state.timerInterval);
+
+      const { correctCount, total, pct, timeTakenStr } = computeScoreSummary();
+
+      // Record completed attempt into user's private score history
+      state.scoreHistory.unshift({
+        attemptNumber: state.scoreHistory.length + 1,
+        score: `${correctCount} / ${total}`,
+        accuracy: `${pct}%`,
+        timeTaken: timeTakenStr,
+        completedAt: new Date().toLocaleString()
+      });
+      updateHistoryCountBadge();
+
+      applySubmittedReviewUI(isTimeUp);
+      scheduleCloudSave(true);
+    }
+
+    function computeScoreSummary() {
+      const allQuestions = getAllQuestions();
+      let correctCount = 0;
+      allQuestions.forEach(q => {
+        if (evaluateQuestion(q).isCorrect) correctCount++;
+      });
+
+      const total = allQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const elapsed = state.totalSeconds - state.remainingSeconds;
+      const eMins = Math.floor(elapsed / 60);
+      const eSecs = elapsed % 60;
+      const timeTakenStr = `${String(eMins).padStart(2, "0")}:${String(eSecs).padStart(2, "0")}`;
+
+      const breakdownParts = TEST_DATA.passages.map(p => {
+        const pQs = allQuestions.filter(q => q.part === p.part);
+        const pCorrect = pQs.filter(q => evaluateQuestion(q).isCorrect).length;
+        return `Part ${p.part}: ${pCorrect}/${pQs.length}`;
+      });
+
+      return { correctCount, total, pct, timeTakenStr, breakdownParts };
+    }
+
+    function applySubmittedReviewUI(isTimeUp) {
+      const { correctCount, total, pct, timeTakenStr, breakdownParts } = computeScoreSummary();
+
+      document.getElementById("statRawScore").textContent = `${correctCount} / ${total}`;
+      document.getElementById("statAccuracy").textContent = `${pct}%`;
+      document.getElementById("statTimeTaken").textContent = timeTakenStr;
+      document.getElementById("statPassageBreakdown").textContent = breakdownParts.join(" • ");
+
+      document.getElementById("reviewBanner").classList.add("active");
+      document.getElementById("btnSubmitTest").style.display = "none";
+      document.getElementById("btnToggleTimer").style.display = "none";
+      document.getElementById("btnResetTimer").style.display = "none";
+      document.getElementById("btnRestartTest").style.display = "inline-flex";
+
+      renderActivePart();
+      renderPalette();
+
+      if (isTimeUp) {
+        showModal(
+          "Time Expired",
+          `Your time has ended and your test has been automatically submitted.<br><br>You scored <strong>${correctCount} / ${total} (${pct}%)</strong>.`,
+          [{ label: "Review Answers", className: "btn-primary-submit", onClick: closeModal }]
+        );
+      }
+    }
+
+    function locateEvidenceInPassage(questionId) {
+      const q = getQuestionById(questionId);
+      if (!q) return;
+
+      if (state.activePart !== q.part) {
+        switchPart(q.part);
+      }
+
+      clearEvidenceSpotlights();
+
+      const passageBody = document.getElementById("passageBody");
+      const paragraphs = Array.from(passageBody.querySelectorAll(".passage-paragraph"));
+      const targetQuote = q.evidence.trim();
+
+      let foundSpan = null;
+
+      for (const pEl of paragraphs) {
+        // Strip the paragraph letter badge when matching text
+        const clone = pEl.cloneNode(true);
+        const badge = clone.querySelector(".para-letter");
+        if (badge) badge.remove();
+        const plainText = clone.textContent;
+
+        if (plainText.includes(targetQuote)) {
+          // Wrap matching substring across text nodes inside pEl
+          foundSpan = wrapSubstringInElement(pEl, targetQuote);
+          break;
+        }
+      }
+
+      if (foundSpan) {
+        foundSpan.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        // Fallback: scroll to paragraph letter if question has a single-letter answer
+        const fallbackPara = passageBody.querySelector(`[data-para="${q.displayAnswer}"]`);
+        if (fallbackPara) {
+          fallbackPara.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function wrapSubstringInElement(rootEl, substring) {
+      // Collect all text nodes excluding .para-letter
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (node.parentElement && node.parentElement.closest(".para-letter")) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      const nodes = [];
+      let fullText = "";
+      let n;
+      while ((n = walker.nextNode())) {
+        nodes.push({ node: n, start: fullText.length, end: fullText.length + n.nodeValue.length });
+        fullText += n.nodeValue;
+      }
+
+      const matchStart = fullText.indexOf(substring);
+      if (matchStart === -1) return null;
+      const matchEnd = matchStart + substring.length;
+
+      let firstWrapped = null;
+
+      nodes.forEach(({ node, start, end }) => {
+        if (end <= matchStart || start >= matchEnd) return;
+        const sliceStart = Math.max(0, matchStart - start);
+        const sliceEnd = Math.min(node.nodeValue.length, matchEnd - start);
+
+        const range = document.createRange();
+        range.setStart(node, sliceStart);
+        range.setEnd(node, sliceEnd);
+
+        const span = document.createElement("span");
+        span.className = "evidence-spotlight";
+        try {
+          range.surroundContents(span);
+          if (!firstWrapped) firstWrapped = span;
+        } catch (_) {
+          // Ignore edge DOM splits
+        }
+      });
+
+      return firstWrapped;
+    }
+
+    function clearEvidenceSpotlights() {
+      document.querySelectorAll(".evidence-spotlight").forEach(span => {
+        const parent = span.parentNode;
+        if (!parent) return;
+        while (span.firstChild) {
+          parent.insertBefore(span.firstChild, span);
+        }
+        parent.removeChild(span);
+        parent.normalize();
+      });
+    }
+
+    /* ==========================================================================
+       8. RESTART, RESIZER & GLOBAL EVENT LISTENERS
+       ========================================================================== */
+    function restartTest() {
+      state.activePart = 1;
+      state.answers = {};
+      state.flagged = {};
+      state.isSubmitted = false;
+      state.isPaused = false;
+      state.remainingSeconds = state.totalSeconds;
+      state.savedPassageHTML = {};
+      state.savedQuestionsHTML = {};
+
+      document.getElementById("reviewBanner").classList.remove("active");
+      document.getElementById("btnSubmitTest").style.display = "inline-flex";
+      document.getElementById("btnToggleTimer").style.display = "inline-flex";
+      document.getElementById("btnToggleTimer").textContent = "Pause";
+      document.getElementById("btnResetTimer").style.display = "inline-flex";
+      document.getElementById("btnRestartTest").style.display = "none";
+
+      renderPartTabs();
+      renderActivePart();
+      renderPalette();
+      startTimer();
+      scheduleCloudSave(true);
+
+      document.getElementById("leftPane").scrollTop = 0;
+      document.getElementById("rightPane").scrollTop = 0;
+    }
+
+    function openScoreHistoryModal() {
+      if (state.scoreHistory.length === 0) {
+        showModal(
+          "Your Completed Score History",
+          "You have not completed and submitted an attempt yet. Once you submit your test, your score and completion time will be recorded here automatically.",
+          [{ label: "Close", className: "btn-secondary", onClick: closeModal }]
+        );
+        return;
+      }
+
+      const itemsHTML = state.scoreHistory.map((item, idx) => `
+        <div class="history-item">
+          <div>
+            <strong>Attempt #${state.scoreHistory.length - idx}</strong>
+            <div class="history-meta">${escapeHTML(item.completedAt)} • Time: ${escapeHTML(item.timeTaken)}</div>
+          </div>
+          <div class="history-score">${escapeHTML(item.score)} (${escapeHTML(item.accuracy)})</div>
+        </div>
+      `).join("");
+
+      showModal(
+        "Your Completed Score History",
+        `<div>Here are your saved attempts for <strong>Unit 7: Graphic novels</strong>:</div><div class="history-list">${itemsHTML}</div>`,
+        [{ label: "Close", className: "btn-secondary", onClick: closeModal }]
+      );
+    }
+
+    function setupEventListeners() {
+      // Score History Modal
+      document.getElementById("btnScoreHistory").addEventListener("click", openScoreHistoryModal);
+
+      // Timer Pause/Resume
+      document.getElementById("btnToggleTimer").addEventListener("click", () => {
+        state.isPaused = !state.isPaused;
+        document.getElementById("btnToggleTimer").textContent = state.isPaused ? "Resume" : "Pause";
+        updateTimerUI();
+      });
+
+      // Timer Reset
+      document.getElementById("btnResetTimer").addEventListener("click", () => {
+        state.remainingSeconds = state.totalSeconds;
+        state.isPaused = false;
+        document.getElementById("btnToggleTimer").textContent = "Pause";
+        updateTimerUI();
+        scheduleCloudSave(true);
+      });
+
+      // Text Size Toggle
+      document.getElementById("btnTextSize").addEventListener("click", e => {
+        state.isLargeText = !state.isLargeText;
+        document.body.classList.toggle("large-text", state.isLargeText);
+        e.target.textContent = state.isLargeText ? "Text Size: Large" : "Text Size: Normal";
+        scheduleCloudSave(true);
+      });
+
+      // Clear Highlights
+      document.getElementById("btnClearHighlights").addEventListener("click", clearAllHighlights);
+
+      // Submit Test
+      document.getElementById("btnSubmitTest").addEventListener("click", handleSubmissionAttempt);
+
+      // Restart / Try Again
+      document.getElementById("btnRestartTest").addEventListener("click", () => {
+        showModal(
+          "Restart Practice Test?",
+          "This will clear your current saved attempt (answers, flags, text highlights, and timer) while keeping your past completed score history. Continue?",
+          [
+            { label: "Cancel", className: "btn-secondary", onClick: closeModal },
+            {
+              label: "Yes, Restart",
+              className: "btn-restart",
+              onClick: () => {
+                closeModal();
+                restartTest();
+              }
+            }
+          ]
+        );
+      });
+    }
+
+    function setupResizer() {
+      const splitter = document.getElementById("paneSplitter");
+      const leftPane = document.getElementById("leftPane");
+      const rightPane = document.getElementById("rightPane");
+      const workspace = document.getElementById("workspace");
+      let isDragging = false;
+
+      splitter.addEventListener("mousedown", () => {
+        isDragging = true;
+        splitter.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+      });
+
+      window.addEventListener("mousemove", e => {
+        if (!isDragging) return;
+        const rect = workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const pct = Math.min(72, Math.max(28, (offsetX / rect.width) * 100));
+        leftPane.style.width = `${pct}%`;
+        rightPane.style.width = `${100 - pct}%`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        splitter.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /* ==========================================================================
+       9. MODAL & STRING UTILITIES
+       ========================================================================== */
+    function showModal(title, htmlBody, buttons) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = htmlBody;
+      const actions = document.getElementById("modalActions");
+      actions.innerHTML = "";
+
+      buttons.forEach(b => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = b.className;
+        btn.textContent = b.label;
+        btn.addEventListener("click", b.onClick);
+        actions.appendChild(btn);
+      });
+
+      document.getElementById("customModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.remove("open");
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+  </script>
+</body>
+</html>

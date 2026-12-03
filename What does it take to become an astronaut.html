@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading – What does it take to become an astronaut?</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES (Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-header: #0f172a;
+      --bg-header-btn: #1e293b;
+      --bg-header-btn-hover: #334155;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-soft: #eff6ff;
+      --accent-green: #16a34a;
+      --accent-green-soft: #dcfce7;
+      --accent-red: #dc2626;
+      --accent-red-soft: #fee2e2;
+      --accent-amber: #d97706;
+      --accent-amber-soft: #fef3c7;
+      --highlight-yellow: #fef08a;
+      --highlight-yellow-hover: #fde047;
+      --spotlight-bg: #bbf7d0;
+      --spotlight-border: #16a34a;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --base-font-size: 16px;
+      --passage-font-size: 1.05rem;
+      --question-font-size: 0.98rem;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.18);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    body.text-large {
+      --passage-font-size: 1.24rem;
+      --question-font-size: 1.12rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: var(--font-sans);
+      font-size: var(--base-font-size);
+      color: var(--text-primary);
+      background-color: var(--bg-app);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* ==========================================================================
+       2. TOP HEADER BAR (Computer-Delivered IELTS Style)
+       ========================================================================== */
+    .top-header {
+      background-color: var(--bg-header);
+      color: #f8fafc;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #1e293b;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .ielts-badge {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      padding: 4px 9px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .test-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .test-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .test-subtitle {
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    /* Timer Block */
+    .timer-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      padding: 5px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid #334155;
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #f8fafc;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    .timer-display.warning {
+      background-color: #7f1d1d;
+      color: #fecaca;
+      animation: pulseWarn 1.2s infinite ease-in-out;
+    }
+
+    .timer-display.paused {
+      color: #fbbf24;
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .icon-btn {
+      background: #334155;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 5px 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .icon-btn:hover {
+      background: #475569;
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      background: #16a34a;
+      color: #ffffff;
+      border: 1px solid #15803d;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: #15803d;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .btn-restart {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-restart:hover {
+      background: #1d4ed8;
+    }
+
+    /* ==========================================================================
+       3. REVIEW RESULTS BANNER (Shown after submission)
+       ========================================================================== */
+    .results-banner {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      border-bottom: 2px solid #93c5fd;
+      padding: 12px 20px;
+      flex-shrink: 0;
+    }
+
+    .results-banner.visible {
+      display: block;
+    }
+
+    .results-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .score-cards {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 6px 14px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .stat-value.good {
+      color: var(--accent-green);
+    }
+
+    .stat-value.needs-work {
+      color: var(--accent-amber);
+    }
+
+    .results-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       4. SPLIT-SCREEN WORKSPACE & RESIZABLE DIVIDER
+       ========================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: 24px 28px 48px 28px;
+      scroll-behavior: smooth;
+    }
+
+    .left-pane {
+      width: 52%;
+      background-color: var(--bg-surface);
+      border-right: 1px solid var(--border-color);
+    }
+
+    .right-pane {
+      width: 48%;
+      background-color: var(--bg-subtle);
+    }
+
+    /* Draggable Resizer */
+    .resizer {
+      width: 8px;
+      background-color: #e2e8f0;
+      cursor: col-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+      transition: background-color 0.15s;
+      user-select: none;
+    }
+
+    .resizer:hover, .resizer.dragging {
+      background-color: #93c5fd;
+    }
+
+    .resizer::after {
+      content: "⋮";
+      color: #64748b;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Passage Content Styling */
+    .passage-meta-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .passage-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+
+    .passage-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .passage-body {
+      font-family: var(--font-serif);
+      font-size: var(--passage-font-size);
+      line-height: 1.8;
+      color: #1e293b;
+    }
+
+    .passage-paragraph {
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .para-label {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      color: var(--text-primary);
+      background: #e2e8f0;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 8px;
+      font-size: 0.9em;
+      user-select: none;
+    }
+
+    .highlight-tip {
+      margin-top: 24px;
+      padding: 10px 14px;
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      color: #713f12;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==========================================================================
+       5. RIGHT PANE: INSTRUCTIONS & QUESTION CARDS
+       ========================================================================== */
+    .instruction-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .instruction-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .instruction-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .instruction-nb {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #eff6ff;
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-card.active-focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .question-card.answered {
+      border-left: 4px solid var(--accent-blue);
+    }
+
+    .question-card.review-correct {
+      border-color: #86efac;
+      border-left: 5px solid var(--accent-green);
+      background: #f0fdf4;
+    }
+
+    .question-card.review-incorrect {
+      border-color: #fca5a5;
+      border-left: 5px solid var(--accent-red);
+      background: #fef2f2;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-number-prompt {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .q-badge {
+      background: var(--text-primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .q-prompt {
+      font-size: var(--question-font-size);
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .flag-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #64748b;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .flag-btn:hover {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .flag-btn.flagged {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    /* Interactive Answer Controls (Pill Buttons + Synced Dropdown) */
+    .answer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .option-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.14s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pill-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+    }
+
+    .pill-btn.selected {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(37, 99, 235, 0.3);
+    }
+
+    .pill-btn:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .pill-btn.review-right {
+      background: var(--accent-green) !important;
+      border-color: var(--accent-green) !important;
+      color: #ffffff !important;
+    }
+
+    .pill-btn.review-wrong {
+      background: var(--accent-red) !important;
+      border-color: var(--accent-red) !important;
+      color: #ffffff !important;
+    }
+
+    .q-select {
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      cursor: pointer;
+      min-width: 135px;
+    }
+
+    .q-select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    /* Review Feedback Panel inside each card */
+    .review-panel {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .review-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    .status-chip.correct {
+      background: var(--accent-green-soft);
+      color: #15803d;
+    }
+
+    .status-chip.incorrect {
+      background: var(--accent-red-soft);
+      color: #b91c1c;
+    }
+
+    .locate-btn {
+      background: var(--accent-blue-soft);
+      color: var(--accent-blue);
+      border: 1px solid #93c5fd;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .locate-btn:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .evidence-quote {
+      background: #f8fafc;
+      border-left: 3px solid #16a34a;
+      padding: 8px 11px;
+      margin: 8px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #1e293b;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .explanation-text {
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+    }
+
+    /* ==========================================================================
+       6. DUAL-PANE HIGHLIGHTING & EVIDENCE SPOTLIGHT
+       ========================================================================== */
+    mark.user-highlight {
+      background-color: var(--highlight-yellow);
+      color: inherit;
+      padding: 1px 0;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    mark.user-highlight:hover {
+      background-color: var(--highlight-yellow-hover);
+      text-decoration: line-through;
+    }
+
+    mark.evidence-spotlight {
+      background-color: var(--spotlight-bg);
+      color: #052e16;
+      border-bottom: 2.5px solid var(--spotlight-border);
+      padding: 2px 3px;
+      border-radius: 3px;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+      animation: spotlightPulse 1.6s ease-out;
+    }
+
+    @keyframes spotlightPulse {
+      0% { background-color: #4ade80; box-shadow: 0 0 0 7px rgba(22, 163, 74, 0.45); }
+      100% { background-color: var(--spotlight-bg); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); }
+    }
+
+    /* ==========================================================================
+       7. BOTTOM NAVIGATION BAR & QUESTION PALETTE
+       ========================================================================== */
+    .bottom-nav {
+      background: #ffffff;
+      border-top: 2px solid var(--border-color);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .part-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .part-tab {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .part-tab.active {
+      background: var(--bg-header);
+      border-color: var(--bg-header);
+      color: #ffffff;
+    }
+
+    .palette-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .palette-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .palette-btn {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+
+    .palette-btn:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    .palette-btn.answered {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .palette-btn.current {
+      box-shadow: 0 0 0 2.5px var(--accent-blue);
+    }
+
+    .palette-btn.flagged::after {
+      content: "★";
+      position: absolute;
+      top: -6px;
+      right: -5px;
+      font-size: 11px;
+      color: #f59e0b;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.4);
+    }
+
+    .palette-btn.review-correct {
+      background: var(--accent-green) !important;
+      border-color: var(--accent-green) !important;
+      color: #ffffff !important;
+    }
+
+    .palette-btn.review-incorrect {
+      background: var(--accent-red) !important;
+      border-color: var(--accent-red) !important;
+      color: #ffffff !important;
+    }
+
+    .legend-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid #94a3b8;
+      background: #ffffff;
+    }
+
+    .legend-dot.answered {
+      background: #1e293b;
+      border-color: #1e293b;
+    }
+
+    /* ==========================================================================
+       8. CUSTOM MODAL DIALOG (Replaces browser alert/confirm)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      animation: modalPop 0.18s ease-out;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-body {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--text-primary);
+      border: 1px solid #cbd5e1;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE ADAPTATION (Mobile & Tablet Stacked View)
+       ========================================================================== */
+    @media (max-width: 860px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .left-pane, .right-pane {
+        width: 100% !important;
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+        padding: 18px 16px 24px 16px;
+      }
+
+      .left-pane {
+        border-right: none;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .resizer {
+        display: none;
+      }
+
+      .bottom-nav {
+        position: sticky;
+        bottom: 0;
+        padding: 8px 12px;
+      }
+
+      .legend-group {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP HEADER BAR
+       ======================================================================== -->
+  <header class="top-header">
+    <div class="brand-group">
+      <span class="ielts-badge">IELTS Reading</span>
+      <div class="test-title-wrap">
+        <div class="test-title" id="headerTestTitle">Academic Reading Practice</div>
+        <div class="test-subtitle" id="headerTestSubtitle">Computer-Delivered Interface</div>
+      </div>
+    </div>
+
+    <!-- Countdown Timer -->
+    <div class="timer-cluster" aria-label="Test Timer">
+      <div class="timer-display" id="timerDisplay" title="Time Remaining">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="timerText">15:00</span>
+      </div>
+      <button type="button" class="icon-btn" id="btnTimerToggle" title="Pause or Resume Timer">Pause</button>
+      <button type="button" class="icon-btn" id="btnTimerReset" title="Reset Timer">Reset</button>
+    </div>
+
+    <!-- Right Controls -->
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btnTextSize" title="Toggle Text Size">
+        <span>Text Size:</span>
+        <strong id="textSizeLabel">Normal</strong>
+      </button>
+      <button type="button" class="icon-btn" id="btnClearHighlights" title="Remove all text highlights in current passage">
+        Clear Highlights
+      </button>
+      <button type="button" class="btn-submit" id="btnSubmitTest">
+        Submit Test
+      </button>
+      <button type="button" class="btn-restart" id="btnHeaderRestart" style="display:none;">
+        Restart / Try Again
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       RESULTS SUMMARY BANNER (Hidden until test is submitted)
+       ======================================================================== -->
+  <section class="results-banner" id="resultsBanner" aria-live="polite">
+    <div class="results-inner">
+      <div class="score-cards" id="scoreCardsContainer">
+        <!-- Populated dynamically upon grading -->
+      </div>
+      <div class="results-actions">
+        <button type="button" class="btn-restart" id="btnBannerRestart">
+          Restart / Try Again
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       MAIN SPLIT-SCREEN WORKSPACE
+       ======================================================================== -->
+  <main class="workspace" id="workspace">
+    <!-- Left Pane: Reading Passage -->
+    <section class="pane left-pane" id="leftPane" aria-label="Reading Passage">
+      <div class="passage-meta-bar" id="passageMetaBadge">
+        Questions 1–10 &bull; Suggested time: 15 minutes
+      </div>
+      <h1 class="passage-title" id="passageTitle"></h1>
+      <p class="passage-subtitle" id="passageSubtitle"></p>
+      <div class="passage-body" id="passageBody">
+        <!-- Paragraphs rendered dynamically -->
+      </div>
+      <div class="highlight-tip">
+        <span>💡</span>
+        <span><strong>Tip:</strong> Select any text in the passage or questions to highlight it in yellow. Click an existing highlight to remove it.</span>
+      </div>
+    </section>
+
+    <!-- Draggable Divider -->
+    <div class="resizer" id="paneResizer" role="separator" aria-orientation="vertical" title="Drag to resize panes"></div>
+
+    <!-- Right Pane: Questions -->
+    <section class="pane right-pane" id="rightPane" aria-label="Questions">
+      <div id="questionGroupsContainer">
+        <!-- Question group instructions & cards rendered dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION BAR & QUESTION PALETTE
+       ======================================================================== -->
+  <footer class="bottom-nav">
+    <div class="part-tabs" id="partTabsContainer">
+      <!-- Dynamic Part/Passage tabs -->
+    </div>
+
+    <div class="palette-wrap" id="questionPalette">
+      <!-- Dynamic Question Palette buttons -->
+    </div>
+
+    <div class="legend-group">
+      <span class="legend-item"><span class="legend-dot"></span> Unanswered</span>
+      <span class="legend-item"><span class="legend-dot answered"></span> Answered</span>
+      <span class="legend-item"><span style="color:#f59e0b;font-weight:bold;">★</span> Flagged</span>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       CUSTOM MODAL DIALOG (No window.alert or window.confirm)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="customModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <h2 class="modal-title" id="modalTitle">Confirm Submission</h2>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & HARD-CODED TEST DATA
+       ======================================================================== -->
+  <script>
+    /**
+     * 1. HARD-CODED TEST DATA (`TEST_DATA`)
+     * Structured to adapt dynamically to any number of passages/parts and questions.
+     */
+    const TEST_DATA = {
+      title: "IELTS Academic Reading – Practice Test",
+      secondsPerQuestion: 90, // 1.5 minutes per question (10 questions = 15:00)
+      passages: [
+        {
+          part: 1,
+          title: "What does it take to become an astronaut?",
+          subtitle: "Read the passage below and answer Questions 1–10.",
+          questionRange: "1–10",
+          paragraphs: [
+            {
+              label: "A",
+              text: "What could be more thrilling than travelling through space and seeing the Earth from miles above? Becoming an astronaut used to be a typical ambition for children, but one they were unlikely ever to fulfil - it was even harder to achieve than becoming a rock star or Hollywood actor. However, since it was launched, the International Space Station (ISS) has been home to well over 200 people from 18 different countries. Although some critics complain that investing in the ISS is a poor use of billions of dollars, they should not forget that research in the unique conditions of the ISS has resulted in some incredible discoveries in medical treatments, weather science and satellite technology, which we now use on Earth. More teams are scheduled to be sent up in the future and are certain to make even more valuable contributions to humanity."
+            },
+            {
+              label: "B",
+              text: "So what are the requirements for someone wanting to work on the ISS? First, the applicant must be a citizen of the nation whose space programme they are applying for, or be willing to become one. Age is also important, mid-20s to mid-40s being the preferred range. Natural intelligence is vital, and so is achievement in such fields as engineering, biological and physical sciences, and mathematics. Candidates are nearly always from a military background, often because they already have piloting skills, but in some countries, civilians can also apply. For example, in the USA, the National Aeronautics and Space Administration (NASA) considers people from a wide range of backgrounds."
+            },
+            {
+              label: "C",
+              text: "Obviously, applicants are unlikely to have previous space-travel experience when they attend an interview, but recruiters also look for qualities such as adaptability and determination. Even after an applicant has got through the first stage of the interview process, there are still other tests they have to pass. For example, if it is discovered that the quality of an applicant's eyesight is poor then, unfortunately, it's time to go home. There is a tough physical examination as well. Astronauts need to prove they are in good shape because if they are eventually chosen to go on a mission, they will have to survive long months in microgravity, something which can cause uncomfortable swelling in the arms and legs, and can affect the cardiovascular system."
+            },
+            {
+              label: "D",
+              text: "Eventually, out of all the applicants that apply, a small group is chosen to attend a two-year period of study. During this time, they will learn a whole range of new things, such as a new language (they will have to communicate with other nationalities on the ISS). They will also have media awareness lessons and special preparation in a simulated zero-gravity environment. Once they have completed these sessions, the potential astronauts may have to wait years before being chosen to go up to the ISS. In other words, they need to be willing and able to depart at any time."
+            },
+            {
+              label: "E",
+              text: "If an astronaut is lucky enough to be sent to the ISS, he or she will have plenty to keep them busy. Mostly they will be involved in scientific research, experimentation and maintaining equipment. But just as in any home, the ISS must be kept clean. In fact, wiping and vacuuming up dirt and debris is even more important in space, as the tiny particles could cause huge problems if they got inside some of the computers or other equipment. Astronauts on board the ISS certainly report that they miss their children, their families and their friends on Earth, but few ever complain about boredom. Of course, technology makes it a lot easier to stay in touch nowadays."
+            },
+            {
+              label: "F",
+              text: "While the daily routine for an astronaut on the ISS may be little different from any other kind of job, there are many new challenges each astronaut faces when they take their first trip into space. One of these is getting used to the fact that there is no more 'night' and 'day' - at least, not in the way the astronauts have previously experienced them. In fact, astronauts on the ISS will see a sunrise, or sunset, every 45 minutes. Travelling at 17,500 miles an hour means they orbit the Earth 16 times in a normal 'day'. As a result, it means they won't know when they are supposed to sleep any more. This is one of the reasons why they need to follow the schedule that is organised for them. The schedule also tells them when they need to visit the gymnasium - which is at least once a day. If they do not exercise regularly, they will soon lose all the muscle in their legs."
+            },
+            {
+              label: "G",
+              text: "Another challenge concerns when, what and how the astronauts eat. The schedule, of course, tells them when it's time to heat up a packaged meal, some of which are now prepared especially to suit the tastes of the different nationalities amongst the crew. However, for a long time astronauts have reported that normal food loses its flavour in the ISS, and they find it harder to taste anything. Scientists think this has something to do with the fact that fluid moves to the upper body in microgravity, especially the head. This causes the tissues of the face to swell slightly and makes the nose feel blocked. This is why ISS crews often prefer really spicy food and strong flavours. If the food still isn't spicy enough, they can add salt and pepper, but these have to be squeezed out of tubes in liquid form!"
+            }
+          ],
+          questionGroups: [
+            {
+              range: "Questions 1 – 10",
+              heading: "The passage has 7 paragraphs A – G.",
+              instruction: "Which paragraph contains the following information?",
+              note: "NB: You can use any letter more than once."
+            }
+          ]
+        }
+      ],
+      questions: [
+        {
+          id: 1,
+          part: 1,
+          type: "matching",
+          prompt: "details of the way that the ISS moves around the planet",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "F",
+          evidence: "Travelling at 17,500 miles an hour means they orbit the Earth 16 times in a normal 'day'.",
+          explanation: "Paragraph F gives specific details about the speed of the ISS (17,500 mph) and how many times it orbits the Earth (16 times in a normal day)."
+        },
+        {
+          id: 2,
+          part: 1,
+          type: "matching",
+          prompt: "a reason why applicants are rejected early on in the recruitment",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "C",
+          evidence: "For example, if it is discovered that the quality of an applicant's eyesight is poor then, unfortunately, it's time to go home.",
+          explanation: "Paragraph C explains that after the first stage of interviews, poor eyesight is a reason an applicant is sent home (rejected)."
+        },
+        {
+          id: 3,
+          part: 1,
+          type: "matching",
+          prompt: "an account of how a particular human sense can be affected during time spent on the ISS",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "G",
+          evidence: "However, for a long time astronauts have reported that normal food loses its flavour in the ISS, and they find it harder to taste anything.",
+          explanation: "Paragraph G describes how the sense of taste is diminished in microgravity because fluid moves to the head and blocks the nose."
+        },
+        {
+          id: 4,
+          part: 1,
+          type: "matching",
+          prompt: "a challenge to the idea that the funding of the ISS is wasteful",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "A",
+          evidence: "Although some critics complain that investing in the ISS is a poor use of billions of dollars, they should not forget that research in the unique conditions of the ISS has resulted in some incredible discoveries in medical treatments, weather science and satellite technology, which we now use on Earth.",
+          explanation: "Paragraph A directly counters critics who call ISS spending a poor use of money by highlighting valuable scientific and medical discoveries."
+        },
+        {
+          id: 5,
+          part: 1,
+          type: "matching",
+          prompt: "a justification for the fitness tests that potential astronauts have to pass",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "C",
+          evidence: "Astronauts need to prove they are in good shape because if they are eventually chosen to go on a mission, they will have to survive long months in microgravity, something which can cause uncomfortable swelling in the arms and legs, and can affect the cardiovascular system.",
+          explanation: "Paragraph C justifies the tough physical examination by explaining the physical strain of surviving long months in microgravity."
+        },
+        {
+          id: 6,
+          part: 1,
+          type: "matching",
+          prompt: "a mention of both specialised and routine work that is carried out on the ISS",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "E",
+          evidence: "Mostly they will be involved in scientific research, experimentation and maintaining equipment. But just as in any home, the ISS must be kept clean.",
+          explanation: "Paragraph E contrasts specialised duties (scientific research, experimentation, maintaining equipment) with routine household chores (wiping and vacuuming dirt and debris)."
+        },
+        {
+          id: 7,
+          part: 1,
+          type: "matching",
+          prompt: "examples of the necessary academic requirements for applicants",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "B",
+          evidence: "Natural intelligence is vital, and so is achievement in such fields as engineering, biological and physical sciences, and mathematics.",
+          explanation: "Paragraph B lists the required academic subjects: engineering, biological and physical sciences, and mathematics."
+        },
+        {
+          id: 8,
+          part: 1,
+          type: "matching",
+          prompt: "an explanation of why astronauts need to stick to a strict timetable in space",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "F",
+          evidence: "As a result, it means they won't know when they are supposed to sleep any more. This is one of the reasons why they need to follow the schedule that is organised for them. The schedule also tells them when they need to visit the gymnasium - which is at least once a day.",
+          explanation: "Paragraph F explains that without normal day/night cycles, a strict schedule is needed to regulate sleep and ensure daily exercise."
+        },
+        {
+          id: 9,
+          part: 1,
+          type: "matching",
+          prompt: "a comparison between different kinds of occupation",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "A",
+          evidence: "Becoming an astronaut used to be a typical ambition for children, but one they were unlikely ever to fulfil - it was even harder to achieve than becoming a rock star or Hollywood actor.",
+          explanation: "Paragraph A compares the difficulty of becoming an astronaut with becoming a rock star or Hollywood actor."
+        },
+        {
+          id: 10,
+          part: 1,
+          type: "matching",
+          prompt: "a reference to the kind of skills acquired during an astronaut training programme",
+          options: ["A", "B", "C", "D", "E", "F", "G"],
+          answer: "D",
+          evidence: "During this time, they will learn a whole range of new things, such as a new language (they will have to communicate with other nationalities on the ISS). They will also have media awareness lessons and special preparation in a simulated zero-gravity environment.",
+          explanation: "Paragraph D outlines the skills taught during the two-year training period, including learning a new language, media awareness, and simulated zero-gravity preparation."
+        }
+      ]
+    };
+
+    /**
+     * 2. APPLICATION STATE
+     */
+    const totalSecondsDefault = TEST_DATA.questions.length * TEST_DATA.secondsPerQuestion;
+
+    const state = {
+      currentPart: 1,
+      activeQuestionId: 1,
+      answers: {},         // { [questionId]: string }
+      flagged: {},         // { [questionId]: boolean }
+      isSubmitted: false,
+      isLargeText: false,
+      timer: {
+        totalSeconds: totalSecondsDefault,
+        remainingSeconds: totalSecondsDefault,
+        isRunning: true,
+        intervalId: null
+      },
+      // Persist user highlights per part: { [part]: { passageHTML, questionsHTML } }
+      savedHighlights: {}
+    };
+
+    /**
+     * 3. DOM REFERENCES
+     */
+    const dom = {
+      headerTestTitle: document.getElementById("headerTestTitle"),
+      headerTestSubtitle: document.getElementById("headerTestSubtitle"),
+      timerDisplay: document.getElementById("timerDisplay"),
+      timerText: document.getElementById("timerText"),
+      btnTimerToggle: document.getElementById("btnTimerToggle"),
+      btnTimerReset: document.getElementById("btnTimerReset"),
+      btnTextSize: document.getElementById("btnTextSize"),
+      textSizeLabel: document.getElementById("textSizeLabel"),
+      btnClearHighlights: document.getElementById("btnClearHighlights"),
+      btnSubmitTest: document.getElementById("btnSubmitTest"),
+      btnHeaderRestart: document.getElementById("btnHeaderRestart"),
+      resultsBanner: document.getElementById("resultsBanner"),
+      scoreCardsContainer: document.getElementById("scoreCardsContainer"),
+      btnBannerRestart: document.getElementById("btnBannerRestart"),
+      workspace: document.getElementById("workspace"),
+      leftPane: document.getElementById("leftPane"),
+      rightPane: document.getElementById("rightPane"),
+      paneResizer: document.getElementById("paneResizer"),
+      passageMetaBadge: document.getElementById("passageMetaBadge"),
+      passageTitle: document.getElementById("passageTitle"),
+      passageSubtitle: document.getElementById("passageSubtitle"),
+      passageBody: document.getElementById("passageBody"),
+      questionGroupsContainer: document.getElementById("questionGroupsContainer"),
+      partTabsContainer: document.getElementById("partTabsContainer"),
+      questionPalette: document.getElementById("questionPalette"),
+      customModal: document.getElementById("customModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalBody: document.getElementById("modalBody"),
+      modalActions: document.getElementById("modalActions")
+    };
+
+    /**
+     * 4. INITIALIZATION
+     */
+    function initApp() {
+      dom.headerTestTitle.textContent = TEST_DATA.title;
+      const totalQ = TEST_DATA.questions.length;
+      const totalMins = Math.round(totalSecondsDefault / 60);
+      dom.headerTestSubtitle.textContent = `${TEST_DATA.passages.length} Passage${TEST_DATA.passages.length > 1 ? "s" : ""} • ${totalQ} Questions • ${totalMins} Minutes`;
+
+      renderPartTabs();
+      renderPartContent(state.currentPart);
+      renderQuestionPalette();
+      startTimer();
+      setupResizer();
+      setupHighlighting();
+      bindHeaderEvents();
+    }
+
+    /**
+     * 5. RENDERING PASSAGE, QUESTIONS & NAVIGATION
+     */
+    function renderPartTabs() {
+      dom.partTabsContainer.innerHTML = "";
+      TEST_DATA.passages.forEach((p) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `part-tab ${p.part === state.currentPart ? "active" : ""}`;
+        btn.textContent = `Part ${p.part}: Questions ${p.questionRange}`;
+        btn.addEventListener("click", () => switchPart(p.part));
+        dom.partTabsContainer.appendChild(btn);
+      });
+    }
+
+    function switchPart(partNum) {
+      if (partNum === state.currentPart) return;
+      saveCurrentPartHighlights();
+      state.currentPart = partNum;
+      renderPartTabs();
+      renderPartContent(partNum);
+      renderQuestionPalette();
+    }
+
+    function renderPartContent(partNum) {
+      const passage = TEST_DATA.passages.find((p) => p.part === partNum);
+      if (!passage) return;
+
+      const partQuestions = TEST_DATA.questions.filter((q) => q.part === partNum);
+      const suggestedMins = Math.round((partQuestions.length * TEST_DATA.secondsPerQuestion) / 60);
+
+      dom.passageMetaBadge.textContent = `Questions ${passage.questionRange} • Suggested time: ${suggestedMins} minutes`;
+      dom.passageTitle.textContent = passage.title;
+      dom.passageSubtitle.textContent = passage.subtitle || "";
+
+      // Render paragraphs (or restore saved highlighted HTML if switching back to part)
+      if (state.savedHighlights[partNum] && state.savedHighlights[partNum].passageHTML) {
+        dom.passageBody.innerHTML = state.savedHighlights[partNum].passageHTML;
+      } else {
+        dom.passageBody.innerHTML = passage.paragraphs
+          .map(
+            (para) => `
+            <p class="passage-paragraph" data-para="${para.label}">
+              <span class="para-label">${para.label}</span><span class="para-text">${escapeHTML(para.text)}</span>
+            </p>`
+          )
+          .join("");
+      }
+
+      // Render instructions & questions
+      dom.questionGroupsContainer.innerHTML = "";
+
+      passage.questionGroups.forEach((grp) => {
+        const instBox = document.createElement("div");
+        instBox.className = "instruction-box";
+        instBox.innerHTML = `
+          <div class="instruction-title">${escapeHTML(grp.range)}</div>
+          <div class="instruction-text">${escapeHTML(grp.heading)} ${escapeHTML(grp.instruction)}</div>
+          ${grp.note ? `<div class="instruction-nb">${escapeHTML(grp.note)}</div>` : ""}
+        `;
+        dom.questionGroupsContainer.appendChild(instBox);
+      });
+
+      const qList = document.createElement("div");
+      qList.className = "question-list";
+
+      partQuestions.forEach((q) => {
+        const userAns = state.answers[q.id] || "";
+        const isFlagged = !!state.flagged[q.id];
+        const isCorrect = state.isSubmitted && userAns.toUpperCase() === q.answer.toUpperCase();
+
+        const card = document.createElement("div");
+        card.id = `question-card-${q.id}`;
+        card.className = "question-card";
+        if (userAns) card.classList.add("answered");
+        if (state.activeQuestionId === q.id) card.classList.add("active-focus");
+        if (state.isSubmitted) {
+          card.classList.add(isCorrect ? "review-correct" : "review-incorrect");
+        }
+
+        // Build option pills (A-G)
+        const pillsHTML = q.options
+          .map((opt) => {
+            let extraClass = "";
+            if (state.isSubmitted) {
+              if (opt === q.answer) extraClass = "review-right";
+              else if (opt === userAns && opt !== q.answer) extraClass = "review-wrong";
+            } else if (opt === userAns) {
+              extraClass = "selected";
+            }
+            return `<button type="button" class="pill-btn ${extraClass}" data-qid="${q.id}" data-val="${opt}" ${state.isSubmitted ? "disabled" : ""} aria-label="Option ${opt}">${opt}</button>`;
+          })
+          .join("");
+
+        // Build synced dropdown options
+        const selectOptionsHTML = [
+          `<option value="">-- Select --</option>`,
+          ...q.options.map(
+            (opt) => `<option value="${opt}" ${userAns === opt ? "selected" : ""}>Paragraph ${opt}</option>`
+          )
+        ].join("");
+
+        // Review feedback block (shown only after submission)
+        let reviewHTML = "";
+        if (state.isSubmitted) {
+          reviewHTML = `
+            <div class="review-panel">
+              <div class="review-status-row">
+                <div>
+                  ${
+                    isCorrect
+                      ? `<span class="status-chip correct">✓ Correct (${escapeHTML(q.answer)})</span>`
+                      : `<span class="status-chip incorrect">✗ Incorrect • Your answer: ${userAns ? escapeHTML(userAns) : "Unanswered"} • Correct: ${escapeHTML(q.answer)}</span>`
+                  }
+                </div>
+                <button type="button" class="locate-btn" data-locate-qid="${q.id}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  Locate in Passage
+                </button>
+              </div>
+              <div class="evidence-quote">“${escapeHTML(q.evidence)}”</div>
+              <div class="explanation-text"><strong>Explanation:</strong> ${escapeHTML(q.explanation)}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-number-prompt">
+              <span class="q-badge">${q.id}</span>
+              <span class="q-prompt">${escapeHTML(q.prompt)}</span>
+            </div>
+            <button type="button" class="flag-btn ${isFlagged ? "flagged" : ""}" data-flag-qid="${q.id}" title="Flag question for review">
+              <span>${isFlagged ? "★" : "☆"}</span>
+              <span>${isFlagged ? "Flagged" : "Flag"}</span>
+            </button>
+          </div>
+          <div class="answer-controls">
+            <div class="option-pills" role="group" aria-label="Question ${q.id} options">
+              ${pillsHTML}
+            </div>
+            <select class="q-select" data-select-qid="${q.id}" ${state.isSubmitted ? "disabled" : ""} aria-label="Select paragraph for Question ${q.id}">
+              ${selectOptionsHTML}
+            </select>
+          </div>
+          ${reviewHTML}
+        `;
+
+        qList.appendChild(card);
+      });
+
+      dom.questionGroupsContainer.appendChild(qList);
+      bindQuestionEvents();
+    }
+
+    function bindQuestionEvents() {
+      // Pill button clicks
+      dom.questionGroupsContainer.querySelectorAll(".pill-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          if (state.isSubmitted) return;
+          const qid = Number(e.currentTarget.dataset.qid);
+          const val = e.currentTarget.dataset.val;
+          // Toggle off if clicking already-selected pill
+          const nextVal = state.answers[qid] === val ? "" : val;
+          setQuestionAnswer(qid, nextVal);
+        });
+      });
+
+      // Dropdown changes
+      dom.questionGroupsContainer.querySelectorAll(".q-select").forEach((sel) => {
+        sel.addEventListener("change", (e) => {
+          if (state.isSubmitted) return;
+          const qid = Number(e.currentTarget.dataset.selectQid);
+          setQuestionAnswer(qid, e.currentTarget.value);
+        });
+      });
+
+      // Flag buttons
+      dom.questionGroupsContainer.querySelectorAll(".flag-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const qid = Number(e.currentTarget.dataset.flagQid);
+          state.flagged[qid] = !state.flagged[qid];
+          updateCardFlagUI(qid);
+          renderQuestionPalette();
+        });
+      });
+
+      // Locate in Passage buttons (Review Mode)
+      dom.questionGroupsContainer.querySelectorAll(".locate-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const qid = Number(e.currentTarget.dataset.locateQid);
+          locateEvidenceInPassage(qid);
+        });
+      });
+    }
+
+    function setQuestionAnswer(qid, value) {
+      state.activeQuestionId = qid;
+      if (value) {
+        state.answers[qid] = value;
+      } else {
+        delete state.answers[qid];
+      }
+
+      // Update card UI in place without wiping user highlights in right pane
+      const card = document.getElementById(`question-card-${qid}`);
+      if (card) {
+        card.classList.toggle("answered", Boolean(value));
+        card.querySelectorAll(".pill-btn").forEach((pill) => {
+          pill.classList.toggle("selected", pill.dataset.val === value);
+        });
+        const selectEl = card.querySelector(".q-select");
+        if (selectEl) selectEl.value = value;
+      }
+
+      highlightActiveQuestionCard(qid);
+      renderQuestionPalette();
+    }
+
+    function updateCardFlagUI(qid) {
+      const card = document.getElementById(`question-card-${qid}`);
+      if (!card) return;
+      const btn = card.querySelector(".flag-btn");
+      const isFlagged = !!state.flagged[qid];
+      btn.classList.toggle("flagged", isFlagged);
+      btn.innerHTML = `<span>${isFlagged ? "★" : "☆"}</span><span>${isFlagged ? "Flagged" : "Flag"}</span>`;
+    }
+
+    function highlightActiveQuestionCard(qid) {
+      document.querySelectorAll(".question-card").forEach((c) => c.classList.remove("active-focus"));
+      const target = document.getElementById(`question-card-${qid}`);
+      if (target) target.classList.add("active-focus");
+    }
+
+    function renderQuestionPalette() {
+      dom.questionPalette.innerHTML = `<span class="palette-label">Questions:</span>`;
+      TEST_DATA.questions.forEach((q) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "palette-btn";
+        btn.textContent = q.id;
+        btn.title = `Jump to Question ${q.id}`;
+
+        const userAns = state.answers[q.id];
+        if (state.isSubmitted) {
+          const isCorrect = userAns && userAns.toUpperCase() === q.answer.toUpperCase();
+          btn.classList.add(isCorrect ? "review-correct" : "review-incorrect");
+        } else if (userAns) {
+          btn.classList.add("answered");
+        }
+
+        if (state.flagged[q.id]) btn.classList.add("flagged");
+        if (state.activeQuestionId === q.id) btn.classList.add("current");
+
+        btn.addEventListener("click", () => {
+          state.activeQuestionId = q.id;
+          if (q.part !== state.currentPart) {
+            switchPart(q.part);
+          }
+          renderQuestionPalette();
+          highlightActiveQuestionCard(q.id);
+          const card = document.getElementById(`question-card-${q.id}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+
+        dom.questionPalette.appendChild(btn);
+      });
+    }
+
+    /**
+     * 6. COUNTDOWN TIMER CONTROLS
+     */
+    function startTimer() {
+      clearInterval(state.timer.intervalId);
+      state.timer.isRunning = true;
+      dom.btnTimerToggle.textContent = "Pause";
+      dom.timerDisplay.classList.remove("paused");
+
+      state.timer.intervalId = setInterval(() => {
+        if (!state.timer.isRunning || state.isSubmitted) return;
+        if (state.timer.remainingSeconds > 0) {
+          state.timer.remainingSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(state.timer.intervalId);
+          autoSubmitOnTimeout();
+        }
+      }, 1000);
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timer.remainingSeconds / 60);
+      const secs = state.timer.remainingSeconds % 60;
+      dom.timerText.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      // Turn red in the final 5 minutes (<= 300 seconds)
+      if (state.timer.remainingSeconds <= 300 && !state.isSubmitted) {
+        dom.timerDisplay.classList.add("warning");
+      } else {
+        dom.timerDisplay.classList.remove("warning");
+      }
+    }
+
+    function toggleTimer() {
+      if (state.isSubmitted) return;
+      state.timer.isRunning = !state.timer.isRunning;
+      dom.btnTimerToggle.textContent = state.timer.isRunning ? "Pause" : "Resume";
+      dom.timerDisplay.classList.toggle("paused", !state.timer.isRunning);
+    }
+
+    function resetTimer() {
+      if (state.isSubmitted) return;
+      state.timer.remainingSeconds = state.timer.totalSeconds;
+      updateTimerDisplay();
+      if (!state.timer.isRunning) {
+        startTimer();
+      }
+    }
+
+    function autoSubmitOnTimeout() {
+      gradeTest();
+      showModal({
+        title: "Time is Up!",
+        body: "Your allocated reading test time has expired. Your answers have been automatically submitted and graded.",
+        buttons: [
+          {
+            label: "Review Answers",
+            className: "btn-restart",
+            onClick: closeModal
+          }
+        ]
+      });
+    }
+
+    /**
+     * 7. DUAL-PANE TEXT HIGHLIGHTING ENGINE
+     */
+    function setupHighlighting() {
+      [dom.leftPane, dom.rightPane].forEach((pane) => {
+        // Create highlight on text selection mouseup
+        pane.addEventListener("mouseup", (e) => {
+          // Ignore interactive form controls
+          if (isInteractiveElement(e.target)) return;
+
+          const selection = window.getSelection();
+          if (!selection || selection.isCollapsed || selection.rangeCount === 0) return;
+
+          const range = selection.getRangeAt(0);
+          const selectedText = range.toString().trim();
+          if (!selectedText) return;
+
+          // Ensure selection is strictly inside this pane and doesn't span interactive controls
+          if (!pane.contains(range.commonAncestorContainer)) return;
+          if (rangeContainsInteractive(range)) {
+            selection.removeAllRanges();
+            return;
+          }
+
+          applyHighlightToRange(range);
+          selection.removeAllRanges();
+          saveCurrentPartHighlights();
+        });
+
+        // Remove highlight when clicking an existing <mark class="user-highlight">
+        pane.addEventListener("click", (e) => {
+          const mark = e.target.closest("mark.user-highlight");
+          if (mark && pane.contains(mark)) {
+            unwrapMark(mark);
+            saveCurrentPartHighlights();
+          }
+        });
+      });
+    }
+
+    function isInteractiveElement(el) {
+      if (!el) return false;
+      const tag = el.tagName ? el.tagName.toUpperCase() : "";
+      if (["INPUT", "SELECT", "OPTION", "TEXTAREA", "BUTTON", "LABEL"].includes(tag)) {
+        return true;
+      }
+      return Boolean(el.closest("button, select, input, textarea, label, .answer-controls"));
+    }
+
+    function rangeContainsInteractive(range) {
+      const container = range.commonAncestorContainer;
+      if (container.nodeType === Node.ELEMENT_NODE) {
+        if (isInteractiveElement(container)) return true;
+        const walker = document.createTreeWalker(container, NodeFilter.SHOW_ELEMENT);
+        let node;
+        while ((node = walker.nextNode())) {
+          if (range.intersectsNode(node) && isInteractiveElement(node)) {
+            return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    function applyHighlightToRange(range) {
+      // Collect text nodes inside the range to safely wrap cross-element selections
+      const root = range.commonAncestorContainer;
+      const textNodes = [];
+
+      if (root.nodeType === Node.TEXT_NODE) {
+        textNodes.push(root);
+      } else {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            if (isInteractiveElement(node.parentElement)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest(".para-label, .q-badge")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        let current;
+        while ((current = walker.nextNode())) {
+          textNodes.push(current);
+        }
+      }
+
+      textNodes.forEach((textNode) => {
+        let startOffset = 0;
+        let endOffset = textNode.nodeValue.length;
+
+        if (textNode === range.startContainer) {
+          startOffset = range.startOffset;
+        }
+        if (textNode === range.endContainer) {
+          endOffset = range.endOffset;
+        }
+        if (startOffset >= endOffset) return;
+
+        // Skip if already inside a user-highlight mark
+        if (textNode.parentElement && textNode.parentElement.classList.contains("user-highlight")) {
+          return;
+        }
+
+        const subRange = document.createRange();
+        subRange.setStart(textNode, startOffset);
+        subRange.setEnd(textNode, endOffset);
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        try {
+          subRange.surroundContents(mark);
+        } catch (err) {
+          // Fallback if partial node boundary issue occurs
+          const extracted = subRange.extractContents();
+          mark.appendChild(extracted);
+          subRange.insertNode(mark);
+        }
+      });
+    }
+
+    function unwrapMark(markEl) {
+      const parent = markEl.parentNode;
+      if (!parent) return;
+      while (markEl.firstChild) {
+        parent.insertBefore(markEl.firstChild, markEl);
+      }
+      parent.removeChild(markEl);
+      parent.normalize();
+    }
+
+    function saveCurrentPartHighlights() {
+      // Remove temporary evidence spotlights before saving user highlights
+      clearEvidenceSpotlights(false);
+      state.savedHighlights[state.currentPart] = {
+        passageHTML: dom.passageBody.innerHTML
+      };
+    }
+
+    function clearAllHighlightsInCurrentPart() {
+      [dom.leftPane, dom.rightPane].forEach((pane) => {
+        pane.querySelectorAll("mark.user-highlight").forEach((mark) => unwrapMark(mark));
+      });
+      saveCurrentPartHighlights();
+    }
+
+    /**
+     * 8. SCORING & EVIDENCE-LINKED REVIEW MODE
+     */
+    function handleSubmitRequest() {
+      if (state.isSubmitted) return;
+
+      const totalQ = TEST_DATA.questions.length;
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = totalQ - answeredCount;
+
+      if (unansweredCount > 0) {
+        showModal({
+          title: "Unanswered Questions Remaining",
+          body: `You have answered <strong>${answeredCount} of ${totalQ}</strong> questions (${unansweredCount} unanswered). Are you sure you want to submit your test now?`,
+          buttons: [
+            {
+              label: "Continue Test",
+              className: "btn-secondary",
+              onClick: closeModal
+            },
+            {
+              label: "Submit & Grade",
+              className: "btn-submit",
+              onClick: () => {
+                closeModal();
+                gradeTest();
+              }
+            }
+          ]
+        });
+      } else {
+        showModal({
+          title: "Submit Test for Grading?",
+          body: `You have answered all <strong>${totalQ}</strong> questions. Ready to view your score and review passage evidence?`,
+          buttons: [
+            {
+              label: "Cancel",
+              className: "btn-secondary",
+              onClick: closeModal
+            },
+            {
+              label: "Submit Now",
+              className: "btn-submit",
+              onClick: () => {
+                closeModal();
+                gradeTest();
+              }
+            }
+          ]
+        });
+      }
+    }
+
+    function gradeTest() {
+      state.isSubmitted = true;
+      clearInterval(state.timer.intervalId);
+      state.timer.isRunning = false;
+
+      // Hide submit button and timer controls; show restart button
+      dom.btnSubmitTest.style.display = "none";
+      dom.btnTimerToggle.style.display = "none";
+      dom.btnTimerReset.style.display = "none";
+      dom.btnHeaderRestart.style.display = "inline-flex";
+      dom.timerDisplay.classList.remove("warning", "paused");
+
+      // Calculate score & stats (No IELTS band score calculation)
+      const totalQ = TEST_DATA.questions.length;
+      let correctCount = 0;
+
+      TEST_DATA.questions.forEach((q) => {
+        const userAns = (state.answers[q.id] || "").trim().toUpperCase();
+        if (userAns === q.answer.trim().toUpperCase()) {
+          correctCount++;
+        }
+      });
+
+      const accuracy = Math.round((correctCount / totalQ) * 100);
+      const elapsedSecs = state.timer.totalSeconds - state.timer.remainingSeconds;
+      const elapsedMins = Math.floor(elapsedSecs / 60);
+      const elapsedRemSecs = elapsedSecs % 60;
+      const timeTakenStr = `${elapsedMins}m ${String(elapsedRemSecs).padStart(2, "0")}s`;
+
+      // Per-passage breakdown
+      const partBreakdownHTML = TEST_DATA.passages
+        .map((p) => {
+          const pQs = TEST_DATA.questions.filter((q) => q.part === p.part);
+          const pCorrect = pQs.filter(
+            (q) => (state.answers[q.id] || "").trim().toUpperCase() === q.answer.toUpperCase()
+          ).length;
+          return `
+            <div class="stat-pill">
+              <span class="stat-label">Part ${p.part} (Q${p.questionRange})</span>
+              <span class="stat-value">${pCorrect} / ${pQs.length}</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      dom.scoreCardsContainer.innerHTML = `
+        <div class="stat-pill">
+          <span class="stat-label">Raw Score</span>
+          <span class="stat-value ${accuracy >= 70 ? "good" : "needs-work"}">${correctCount} / ${totalQ}</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value ${accuracy >= 70 ? "good" : "needs-work"}">${accuracy}%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Time Taken</span>
+          <span class="stat-value">${timeTakenStr}</span>
+        </div>
+        ${partBreakdownHTML}
+      `;
+
+      dom.resultsBanner.classList.add("visible");
+
+      // Re-render current part in Review Mode & update palette
+      renderPartContent(state.currentPart);
+      renderQuestionPalette();
+    }
+
+    /**
+     * Spotlights the verbatim `evidence` quote inside the left passage pane and scrolls to it.
+     */
+    function locateEvidenceInPassage(qid) {
+      const q = TEST_DATA.questions.find((item) => item.id === qid);
+      if (!q) return;
+
+      // Switch to the question's passage if needed
+      if (q.part !== state.currentPart) {
+        switchPart(q.part);
+      }
+
+      clearEvidenceSpotlights(true);
+
+      // Search inside paragraph text elements (ignoring existing user <mark> tags via text matching)
+      const paraTextEls = dom.passageBody.querySelectorAll(".para-text");
+      let foundMark = null;
+
+      for (const el of paraTextEls) {
+        const plainText = el.textContent;
+        const matchIdx = plainText.indexOf(q.evidence);
+        if (matchIdx !== -1) {
+          foundMark = wrapSubstringInElement(el, matchIdx, matchIdx + q.evidence.length);
+          break;
+        }
+      }
+
+      if (foundMark) {
+        foundMark.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function wrapSubstringInElement(containerEl, startCharIdx, endCharIdx) {
+      const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT);
+      let currentCharCount = 0;
+      let node;
+      let firstCreatedMark = null;
+
+      const segments = [];
+      while ((node = walker.nextNode())) {
+        const nodeLen = node.nodeValue.length;
+        const nodeStart = currentCharCount;
+        const nodeEnd = currentCharCount + nodeLen;
+
+        const overlapStart = Math.max(startCharIdx, nodeStart);
+        const overlapEnd = Math.min(endCharIdx, nodeEnd);
+
+        if (overlapStart < overlapEnd) {
+          segments.push({
+            node,
+            localStart: overlapStart - nodeStart,
+            localEnd: overlapEnd - nodeStart
+          });
+        }
+        currentCharCount = nodeEnd;
+      }
+
+      segments.forEach((seg) => {
+        const range = document.createRange();
+        range.setStart(seg.node, seg.localStart);
+        range.setEnd(seg.node, seg.localEnd);
+
+        const mark = document.createElement("mark");
+        mark.className = "evidence-spotlight";
+        try {
+          range.surroundContents(mark);
+        } catch (err) {
+          const frag = range.extractContents();
+          mark.appendChild(frag);
+          range.insertNode(mark);
+        }
+        if (!firstCreatedMark) firstCreatedMark = mark;
+      });
+
+      return firstCreatedMark;
+    }
+
+    function clearEvidenceSpotlights(normalizeParents = true) {
+      dom.passageBody.querySelectorAll("mark.evidence-spotlight").forEach((mark) => {
+        const parent = mark.parentNode;
+        if (!parent) return;
+        while (mark.firstChild) {
+          parent.insertBefore(mark.firstChild, mark);
+        }
+        parent.removeChild(mark);
+        if (normalizeParents) parent.normalize();
+      });
+    }
+
+    /**
+     * 9. RESTART / TRY AGAIN
+     */
+    function restartTest() {
+      clearInterval(state.timer.intervalId);
+      state.currentPart = 1;
+      state.activeQuestionId = 1;
+      state.answers = {};
+      state.flagged = {};
+      state.isSubmitted = false;
+      state.savedHighlights = {};
+      state.timer.remainingSeconds = state.timer.totalSeconds;
+
+      // Reset header & banner UI
+      dom.resultsBanner.classList.remove("visible");
+      dom.btnSubmitTest.style.display = "inline-flex";
+      dom.btnTimerToggle.style.display = "inline-flex";
+      dom.btnTimerReset.style.display = "inline-flex";
+      dom.btnHeaderRestart.style.display = "none";
+
+      renderPartTabs();
+      renderPartContent(1);
+      renderQuestionPalette();
+      startTimer();
+
+      dom.leftPane.scrollTop = 0;
+      dom.rightPane.scrollTop = 0;
+    }
+
+    /**
+     * 10. RESIZABLE SPLIT-SCREEN DIVIDER
+     */
+    function setupResizer() {
+      let isDragging = false;
+
+      dom.paneResizer.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        dom.paneResizer.classList.add("dragging");
+        document.body.style.cursor = "col-resize";
+        e.preventDefault();
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+        const rect = dom.workspace.getBoundingClientRect();
+        const offsetX = e.clientX - rect.left;
+        const pct = (offsetX / rect.width) * 100;
+        const clampedPct = Math.min(Math.max(pct, 28), 72);
+        dom.leftPane.style.width = `${clampedPct}%`;
+        dom.rightPane.style.width = `${100 - clampedPct}%`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        dom.paneResizer.classList.remove("dragging");
+        document.body.style.cursor = "";
+      });
+    }
+
+    /**
+     * 11. HEADER CONTROLS & MODAL HELPERS
+     */
+    function bindHeaderEvents() {
+      dom.btnTimerToggle.addEventListener("click", toggleTimer);
+      dom.btnTimerReset.addEventListener("click", resetTimer);
+
+      dom.btnTextSize.addEventListener("click", () => {
+        state.isLargeText = !state.isLargeText;
+        document.body.classList.toggle("text-large", state.isLargeText);
+        dom.textSizeLabel.textContent = state.isLargeText ? "Large" : "Normal";
+      });
+
+      dom.btnClearHighlights.addEventListener("click", clearAllHighlightsInCurrentPart);
+      dom.btnSubmitTest.addEventListener("click", handleSubmitRequest);
+      dom.btnHeaderRestart.addEventListener("click", restartTest);
+      dom.btnBannerRestart.addEventListener("click", restartTest);
+
+      // Close modal on backdrop click
+      dom.customModal.addEventListener("click", (e) => {
+        if (e.target === dom.customModal) closeModal();
+      });
+    }
+
+    function showModal({ title, body, buttons }) {
+      dom.modalTitle.textContent = title;
+      dom.modalBody.innerHTML = body;
+      dom.modalActions.innerHTML = "";
+
+      buttons.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = b.className || "btn-secondary";
+        btn.textContent = b.label;
+        btn.addEventListener("click", b.onClick);
+        dom.modalActions.appendChild(btn);
+      });
+
+      dom.customModal.classList.add("open");
+    }
+
+    function closeModal() {
+      dom.customModal.classList.remove("open");
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Boot application on load
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
