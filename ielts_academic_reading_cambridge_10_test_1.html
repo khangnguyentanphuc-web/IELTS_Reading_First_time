@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Academic Reading — Cambridge 10, Test 1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-size-passage: 15.5px;
+      --font-size-question: 14.5px;
+      --line-height-passage: 1.75;
+    }
+    .text-scale-large {
+      --font-size-passage: 18.5px;
+      --font-size-question: 17px;
+      --line-height-passage: 1.85;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Custom Scrollbars for IELTS Dual Pane */
+    .ielts-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .ielts-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .ielts-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .ielts-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Passage & Question Typography */
+    .passage-body {
+      font-family: 'Merriweather', Georgia, serif;
+      font-size: var(--font-size-passage);
+      line-height: var(--line-height-passage);
+      color: #1e293b;
+    }
+    .question-body {
+      font-size: var(--font-size-question);
+      line-height: 1.6;
+    }
+
+    /* User Text Highlighting */
+    mark.user-highlight {
+      background-color: #fef08a;
+      color: inherit;
+      padding: 1px 0;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    mark.user-highlight:hover {
+      background-color: #fde047;
+      text-decoration: underline wavy #ca8a04;
+    }
+
+    /* Evidence Spotlight in Review Mode */
+    mark.evidence-spotlight {
+      background-color: #bbf7d0;
+      color: #064e3b;
+      padding: 2px 4px;
+      border-radius: 4px;
+      box-shadow: 0 0 0 2px #10b981;
+      animation: spotlightPulse 1.8s ease-in-out 2;
+    }
+    @keyframes spotlightPulse {
+      0%, 100% {
+        background-color: #bbf7d0;
+        box-shadow: 0 0 0 2px #10b981;
+      }
+      50% {
+        background-color: #6ee7b7;
+        box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.35);
+      }
+    }
+
+    /* Resizer Handle */
+    #pane-resizer {
+      width: 8px;
+      cursor: col-resize;
+      background: #e2e8f0;
+      transition: background-color 0.15s ease;
+      position: relative;
+      flex-shrink: 0;
+      user-select: none;
+      touch-action: none;
+    }
+    #pane-resizer:hover,
+    #pane-resizer.dragging {
+      background: #3b82f6;
+    }
+    #pane-resizer::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 2px;
+      height: 36px;
+      border-left: 1px solid #94a3b8;
+      border-right: 1px solid #94a3b8;
+    }
+    #pane-resizer:hover::after,
+    #pane-resizer.dragging::after {
+      border-color: #ffffff;
+    }
+
+    /* Timer Urgent Animation */
+    @keyframes urgentBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .timer-urgent {
+      animation: urgentBlink 1.2s infinite;
+    }
+
+    /* Mobile Stacked Layout */
+    @media (max-width: 900px) {
+      #workspace-container {
+        flex-direction: column !important;
+        overflow-y: auto !important;
+      }
+      #left-pane, #right-pane {
+        width: 100% !important;
+        flex: none !important;
+        height: auto !important;
+        overflow-y: visible !important;
+      }
+      #pane-resizer {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden select-text">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-slate-900 text-white border-b border-slate-700 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shrink-0 z-30 shadow-md">
+    <!-- Left: Branding & Test Title -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="bg-rose-600 text-white font-extrabold text-xs sm:text-sm tracking-wider px-2.5 py-1 rounded-md shadow-sm shrink-0">
+        IELTS
+      </div>
+      <div class="min-w-0">
+        <h1 id="test-title" class="text-sm sm:text-base font-bold text-white truncate">
+          IELTS Academic Reading — Cambridge 10, Test 1
+        </h1>
+        <div class="flex items-center gap-2 text-xs text-slate-300">
+          <span id="test-subtitle">3 Passages • 40 Questions</span>
+          <span class="text-slate-600">•</span>
+          <span id="session-badge" title="Your unique cloud session identifier" class="font-mono text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">
+            Session: Connecting...
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Center: Countdown Timer -->
+    <div id="timer-box" class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg shadow-inner">
+      <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+      </svg>
+      <span id="timer-display" class="font-mono text-base sm:text-lg font-bold tracking-wider text-amber-300">60:00</span>
+      <button id="btn-timer-toggle" type="button" title="Pause / Resume Timer" class="ml-1.5 p-1 rounded hover:bg-slate-700 text-slate-300 hover:text-white transition">
+        <svg id="icon-timer-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M5 4h3v12H5V4zm7 0h3v12h-3V4z"></path>
+        </svg>
+        <svg id="icon-timer-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M6 4l10 6-10 6V4z"></path>
+        </svg>
+      </button>
+      <button id="btn-timer-reset" type="button" title="Reset Timer" class="p-1 rounded hover:bg-slate-700 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M4 9a9 9 0 0115.36-5.36L20 4M20 15a9 9 0 01-15.36 5.36L4 20"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Right: Sync Status, Tools & Submit -->
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+      <!-- Live Sync Badge -->
+      <div id="sync-badge" class="hidden md:flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-emerald-400">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="sync-text">Initializing...</span>
+      </div>
+
+      <!-- Scores History -->
+      <button id="btn-history" type="button" class="flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+        </svg>
+        <span class="hidden sm:inline">Scores</span>
+        <span id="history-count" class="bg-slate-700 text-slate-200 px-1.5 py-0.2 rounded-full text-[11px]">0</span>
+      </button>
+
+      <!-- Font Size Toggle -->
+      <button id="btn-font-size" type="button" title="Toggle Text Size (Normal / Large)" class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        A / A+
+      </button>
+
+      <!-- Clear Highlights -->
+      <button id="btn-clear-highlights" type="button" title="Clear Highlights in Current Part" class="flex items-center gap-1 text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+        </svg>
+        <span class="hidden lg:inline">Clear Highlights</span>
+      </button>
+
+      <!-- Submit / View Results Button -->
+      <button id="btn-submit" type="button" class="text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
+        Submit Test
+      </button>
+    </div>
+  </header>
+
+  <!-- REVIEW MODE BANNER (Visible only after submission) -->
+  <div id="review-banner" class="hidden bg-indigo-950 text-indigo-100 border-b border-indigo-800 px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
+    <div class="flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-bold text-xs uppercase tracking-wide">Review Mode</span>
+      <span id="review-summary-inline" class="font-medium"></span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-open-summary" type="button" class="px-3 py-1 rounded-md bg-indigo-800 hover:bg-indigo-700 text-white font-semibold transition">
+        Score Breakdown
+      </button>
+      <button id="btn-restart-banner" type="button" class="px-3 py-1 rounded-md bg-rose-600 hover:bg-rose-500 text-white font-semibold transition">
+        Restart / Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+  <main id="workspace-container" class="flex-1 flex overflow-hidden min-h-0 relative">
+    <!-- LEFT PANE: READING PASSAGE -->
+    <section id="left-pane" style="width: 50%;" class="h-full overflow-y-auto ielts-scroll bg-white border-r border-slate-200 flex flex-col">
+      <!-- Passage Sub-Header -->
+      <div class="sticky top-0 z-10 bg-slate-50/95 backdrop-blur border-b border-slate-200 px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="passage-badge" class="text-xs font-bold uppercase tracking-wider bg-slate-800 text-white px-2.5 py-1 rounded">
+            READING PASSAGE 1
+          </span>
+          <span id="passage-instructions" class="text-xs text-slate-600 font-medium"></span>
+        </div>
+        <span class="text-[11px] text-slate-400 italic hidden sm:inline">Tip: Select any text to highlight; click highlight to remove</span>
+      </div>
+
+      <!-- Passage Content -->
+      <article id="passage-content" class="px-6 sm:px-9 py-6 max-w-3xl mx-auto w-full">
+        <h2 id="passage-title" class="text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug"></h2>
+        <p id="passage-subtitle" class="text-sm sm:text-base italic text-slate-600 mb-6 pb-4 border-b border-slate-200"></p>
+        <div id="passage-paragraphs" class="passage-body space-y-5"></div>
+      </article>
+    </section>
+
+    <!-- DRAGGABLE VERTICAL RESIZER -->
+    <div id="pane-resizer" title="Drag to resize reading and question panes"></div>
+
+    <!-- RIGHT PANE: QUESTIONS -->
+    <section id="right-pane" style="width: 50%;" class="h-full overflow-y-auto ielts-scroll bg-slate-50 flex flex-col">
+      <!-- Questions Sub-Header -->
+      <div class="sticky top-0 z-10 bg-slate-100/95 backdrop-blur border-b border-slate-200 px-5 py-3 flex items-center justify-between">
+        <span id="questions-range-title" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+          Questions 1–13
+        </span>
+        <span id="part-progress-label" class="text-xs font-semibold text-slate-600">
+          0 of 13 answered
+        </span>
+      </div>
+
+      <!-- Question Groups Container -->
+      <div id="questions-container" class="px-4 sm:px-7 py-6 space-y-8 max-w-3xl mx-auto w-full question-body"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer class="bg-slate-900 text-white border-t border-slate-700 px-3 sm:px-5 py-2 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 shrink-0 z-30">
+    <!-- Part Switcher Tabs -->
+    <div id="part-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 shrink-0"></div>
+
+    <!-- Dynamic Question Number Palette -->
+    <div id="question-palette" class="flex items-center gap-1 overflow-x-auto py-0.5 ielts-scroll"></div>
+  </footer>
+
+  <!-- MODAL: CONFIRM SUBMIT / RESTART / SCORE SUMMARY / HISTORY -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div id="modal-card" class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <h3 id="modal-title" class="text-lg font-bold">Modal Title</h3>
+        <button id="btn-modal-close" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <!-- Modal Body -->
+      <div id="modal-body" class="p-6 overflow-y-auto ielts-scroll space-y-4 text-slate-700 text-sm"></div>
+      <!-- Modal Footer -->
+      <div id="modal-footer" class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-3 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-16 right-5 bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <!-- APPLICATION SCRIPT (ES MODULE WITH FIREBASE SDK + TEST ENGINE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ==========================================================================
+       1. HARD-CODED TEST DATA (Cambridge IELTS 10, Academic Reading Test 1)
+       ========================================================================== */
+    const TEST_DATA = {
+      id: "ielts-academic-reading-cambridge-10-test-1",
+      title: "IELTS Academic Reading — Cambridge 10, Test 1",
+      parts: [
+        {
+          id: 1,
+          label: "Reading Passage 1",
+          title: "Stepwells",
+          subtitle: "A millennium ago, stepwells were fundamental to life in the driest parts of India. Richard Cox travelled to north-western India to document these spectacular monuments from a bygone era",
+          instructions: "You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.",
+          paragraphs: [
+            {
+              label: "",
+              text: "During the sixth and seventh centuries, the inhabitants of the modern-day states of Gujarat and Rajasthan in north-western India developed a method of gaining access to clean, fresh groundwater during the dry season for drinking, bathing, watering animals and irrigation. However, the significance of this invention - the stepwell - goes beyond its utilitarian application."
+            },
+            {
+              label: "",
+              text: "Unique to this region, stepwells are often architecturally complex and vary widely in size and shape. During their heyday, they were places of gathering, of leisure and relaxation and of worship for villagers of all but the lowest classes. Most stepwells are found dotted round the desert areas of Gujarat (where they are called vav) and Rajasthan (where they are called baori), while a few also survive in Delhi. Some were located in or near villages as public spaces for the community; others were positioned beside roads as resting places for travellers."
+            },
+            {
+              label: "",
+              text: "As their name suggests, stepwells comprise a series of stone steps descending from ground level to the water source (normally an underground aquifer) as it recedes following the rains. When the water level was high, the user needed only to descend a few steps to reach it; when it was low, several levels would have to be negotiated."
+            },
+            {
+              label: "",
+              text: "Some wells are vast, open craters with hundreds of steps paving each sloping side, often in tiers. Others are more elaborate, with long stepped passages leading to the water via several storeys. Built from stone and supported by pillars, they also included pavilions that sheltered visitors from the relentless heat. But perhaps the most impressive features are the intricate decorative sculptures that embellish many stepwells, showing activities from fighting and dancing to everyday acts such as women combing their hair or churning butter."
+            },
+            {
+              label: "",
+              text: "Down the centuries, thousands of wells were constructed throughout north-western India, but the majority have now fallen into disuse; many are derelict and dry, as groundwater has been diverted for industrial use and the wells no longer reach the water table. Their condition hasn't been helped by recent dry spells: southern Rajasthan suffered an eight-year drought between 1996 and 2004. However, some important sites in Gujarat have recently undergone major restoration, and the state government announced in June last year that it plans to restore the stepwells throughout the state."
+            },
+            {
+              label: "",
+              text: "In Patan, the state's ancient capital, the stepwell of Rani Ki Vav (Queen's Stepwell) is perhaps the finest current example. It was built by Queen Udayamati during the late 11th century, but became silted up following a flood during the 13th century. But the Archaeological Survey of India began restoring it in the 1960s, and today it is in pristine condition. At 65 metres long, 20 metres wide and 27 metres deep, Rani Ki Vav features 500 sculptures carved into niches throughout the monument. Incredibly, in January 2001, this ancient structure survived an earthquake that measured 7.6 on the Richter scale."
+            },
+            {
+              label: "",
+              text: "Another example is the Surya Kund in Modhera, northern Gujarat, next to the Sun Temple, built by King Bhima I in 1026 to honour the sun god Surya. It actually resembles a tank (kund means reservoir or pond) rather than a well, but displays the hallmarks of stepwell architecture, including four sides of steps that descend to the bottom in a stunning geometrical formation. The terraces house 108 small, intricately carved shrines between the sets of steps."
+            },
+            {
+              label: "",
+              text: "Rajasthan also has a wealth of wells. The ancient city of Bundi, 200 kilometres south of Jaipur, is renowned for its architecture, including its stepwells. One of the larger examples is Raniji Ki Baori, which was built by the queen of the region, Nathavatji, in 1699. At 46 metres deep, 20 metres wide and 40 metres long, the intricately carved monument is one of 21 baoris commissioned in the Bundi area by Nathavatji."
+            },
+            {
+              label: "",
+              text: "In the old ruined town of Abhaneri, about 95 kilometres east of Jaipur, is Chand Baori, one of India's oldest and deepest wells; aesthetically it's perhaps one of the most dramatic. Built in around 850 AD next to the temple of Harshat Mata, the baori comprises hundreds of zigzagging steps that run along three of its sides, steeply descending 11 storeys, resulting in a striking pattern when seen from afar. On the fourth side, verandas which are supported by ornate pillars overlook the steps."
+            },
+            {
+              label: "",
+              text: "Still in public use is Neemrana Ki Baori, located just off the Jaipur-Delhi highway. Constructed in around 1700, it is nine storeys deep, with the last two being underwater. At ground level, there are 86 colonnaded openings from where the visitor descends 170 steps to the deepest water source."
+            },
+            {
+              label: "",
+              text: "Today, following years of neglect, many of these monuments to medieval engineering have been saved by the Archaeological Survey of India, which has recognised the importance of preserving them as part of the country's rich history. Tourists flock to wells in far-flung corners of north-western India to gaze in wonder at these architectural marvels from hundreds of years ago, which serve as a reminder of both the ingenuity and artistry of ancient civilisations and of the value of water to human existence."
+            }
+          ],
+          questionGroups: [
+            {
+              title: "Questions 1–5",
+              type: "tfng",
+              instructions: `Do the following statements agree with the information given in Reading Passage 1?<br>In boxes <strong>1–5</strong> on your answer sheet, choose:<br>
+              <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs bg-white p-2.5 rounded border border-slate-200">
+                <div><strong>TRUE</strong> — if the statement agrees with the information</div>
+                <div><strong>FALSE</strong> — if the statement contradicts the information</div>
+                <div><strong>NOT GIVEN</strong> — if there is no information on this</div>
+              </div>`,
+              options: ["TRUE", "FALSE", "NOT GIVEN"],
+              questions: [
+                {
+                  id: 1,
+                  prompt: "Examples of ancient stepwells can be found all over the world.",
+                  answer: "FALSE",
+                  evidence: "Unique to this region, stepwells are often architecturally complex and vary widely in size and shape.",
+                  explanation: "The passage explicitly states that stepwells are 'unique to this region' (north-western India), contradicting the claim that they are found all over the world."
+                },
+                {
+                  id: 2,
+                  prompt: "Stepwells had a range of functions, in addition to those related to water collection.",
+                  answer: "TRUE",
+                  evidence: "During their heyday, they were places of gathering, of leisure and relaxation and of worship for villagers of all but the lowest classes.",
+                  explanation: "Beyond supplying water, stepwells served social, recreational, and religious purposes for local villagers."
+                },
+                {
+                  id: 3,
+                  prompt: "The few existing stepwells in Delhi are more attractive than those found elsewhere.",
+                  answer: "NOT GIVEN",
+                  evidence: "Most stepwells are found dotted round the desert areas of Gujarat (where they are called vav) and Rajasthan (where they are called baori), while a few also survive in Delhi.",
+                  explanation: "While the text mentions that a few stepwells survive in Delhi, it makes no comparison regarding their attractiveness compared to those in other regions."
+                },
+                {
+                  id: 4,
+                  prompt: "It took workers many years to build the stone steps characteristic of stepwells.",
+                  answer: "NOT GIVEN",
+                  evidence: "As their name suggests, stepwells comprise a series of stone steps descending from ground level to the water source (normally an underground aquifer) as it recedes following the rains.",
+                  explanation: "The passage describes the stone steps of stepwells, but provides no information about how long it took workers to construct them."
+                },
+                {
+                  id: 5,
+                  prompt: "The number of steps above the water level in a stepwell altered during the course of a year.",
+                  answer: "TRUE",
+                  evidence: "When the water level was high, the user needed only to descend a few steps to reach it; when it was low, several levels would have to be negotiated.",
+                  explanation: "Because groundwater levels rose after the rains and receded in the dry season, users had to descend varying numbers of steps depending on the water level."
+                }
+              ]
+            },
+            {
+              title: "Questions 6–8",
+              type: "fill",
+              instructions: `Answer the questions below.<br>Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.`,
+              questions: [
+                {
+                  id: 6,
+                  prompt: "Which part of some stepwells provided shade for people?",
+                  answer: ["pavilions"],
+                  evidence: "Built from stone and supported by pillars, they also included pavilions that sheltered visitors from the relentless heat.",
+                  explanation: "Pavilions sheltered visitors from the relentless heat, providing shade."
+                },
+                {
+                  id: 7,
+                  prompt: "What type of serious climatic event, which took place in southern Rajasthan, is mentioned in the article?",
+                  answer: ["drought"],
+                  evidence: "Their condition hasn't been helped by recent dry spells: southern Rajasthan suffered an eight-year drought between 1996 and 2004.",
+                  explanation: "Southern Rajasthan experienced a severe eight-year drought between 1996 and 2004."
+                },
+                {
+                  id: 8,
+                  prompt: "Who are frequent visitors to stepwells nowadays?",
+                  answer: ["tourists"],
+                  evidence: "Tourists flock to wells in far-flung corners of north-western India to gaze in wonder at these architectural marvels from hundreds of years ago, which serve as a reminder of both the ingenuity and artistry of ancient civilisations and of the value of water to human existence.",
+                  explanation: "Today, tourists flock in large numbers to visit these historic stepwells."
+                }
+              ]
+            },
+            {
+              title: "Questions 9–13",
+              type: "table_fill",
+              instructions: `Complete the table below.<br>Choose <strong>ONE WORD AND/OR A NUMBER</strong> from the passage for each answer.`,
+              tableHeaders: ["Stepwell", "Date", "Features", "Other notes"],
+              tableRows: [
+                {
+                  cells: [
+                    "Rani Ki Vav",
+                    "Late 11th century",
+                    "As many as 500 sculptures decorate the monument",
+                    "Restored in the 1960s<br>Excellent condition, despite the {{9}} of 2001"
+                  ]
+                },
+                {
+                  cells: [
+                    "Surya Kund",
+                    "1026",
+                    "Steps on the {{10}} produce a geometrical pattern<br>Carved shrines",
+                    "Looks more like a {{11}} than a well"
+                  ]
+                },
+                {
+                  cells: [
+                    "Raniji Ki Baori",
+                    "1699",
+                    "Intricately carved monument",
+                    "One of 21 baoris in the area commissioned by Queen Nathavatji"
+                  ]
+                },
+                {
+                  cells: [
+                    "Chand Baori",
+                    "850 AD",
+                    "Steps take you down 11 storeys to the bottom",
+                    "Old, deep and very dramatic<br>Has {{12}} which provide a view of the steps"
+                  ]
+                },
+                {
+                  cells: [
+                    "Neemrana Ki Baori",
+                    "1700",
+                    "Has two {{13}} levels",
+                    "Used by public today"
+                  ]
+                }
+              ],
+              questions: [
+                {
+                  id: 9,
+                  prompt: "Rani Ki Vav: Excellent condition, despite the [9] of 2001",
+                  answer: ["earthquake"],
+                  evidence: "Incredibly, in January 2001, this ancient structure survived an earthquake that measured 7.6 on the Richter scale.",
+                  explanation: "Rani Ki Vav remained in pristine condition even after surviving a 7.6 magnitude earthquake in January 2001."
+                },
+                {
+                  id: 10,
+                  prompt: "Surya Kund: Steps on the [10] produce a geometrical pattern",
+                  answer: ["4 sides", "four sides"],
+                  evidence: "It actually resembles a tank (kund means reservoir or pond) rather than a well, but displays the hallmarks of stepwell architecture, including four sides of steps that descend to the bottom in a stunning geometrical formation.",
+                  explanation: "The steps are arranged along four sides (or 4 sides), creating a geometrical formation."
+                },
+                {
+                  id: 11,
+                  prompt: "Surya Kund: Looks more like a [11] than a well",
+                  answer: ["tank"],
+                  evidence: "It actually resembles a tank (kund means reservoir or pond) rather than a well, but displays the hallmarks of stepwell architecture, including four sides of steps that descend to the bottom in a stunning geometrical formation.",
+                  explanation: "The passage explicitly notes that Surya Kund resembles a tank rather than a well."
+                },
+                {
+                  id: 12,
+                  prompt: "Chand Baori: Has [12] which provide a view of the steps",
+                  answer: ["verandas", "verandahs"],
+                  evidence: "On the fourth side, verandas which are supported by ornate pillars overlook the steps.",
+                  explanation: "Ornate pillared verandas on the fourth side overlook the steps."
+                },
+                {
+                  id: 13,
+                  prompt: "Neemrana Ki Baori: Has two [13] levels",
+                  answer: ["underwater"],
+                  evidence: "Constructed in around 1700, it is nine storeys deep, with the last two being underwater.",
+                  explanation: "Of its nine storeys, the bottom two levels are underwater."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 2,
+          label: "Reading Passage 2",
+          title: "EUROPEAN TRANSPORT SYSTEMS 1990–2010",
+          subtitle: "What have been the trends and what are the prospects for European transport systems?",
+          instructions: "You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.",
+          paragraphs: [
+            {
+              label: "A",
+              text: "It is difficult to conceive of vigorous economic growth without an efficient transport system. Although modern information technologies can reduce the demand for physical transport by facilitating teleworking and teleservices, the requirement for transport continues to increase. There are two key factors behind this trend. For passenger transport, the determining factor is the spectacular growth in car use. The number of cars on European Union (EU) roads saw an increase of three million cars each year from 1990 to 2010, and in the next decade the EU will see a further substantial increase in its fleet."
+            },
+            {
+              label: "B",
+              text: "As far as goods transport is concerned, growth is due to a large extent to changes in the European economy and its system of production. In the last 20 years, as internal frontiers have been abolished, the EU has moved from a 'stock' economy to a 'flow' economy. This phenomenon has been emphasised by the relocation of some industries, particularly those which are labour intensive, to reduce production costs, even though the production site is hundreds or even thousands of kilometres away from the final assembly plant or away from users."
+            },
+            {
+              label: "C",
+              text: "The strong economic growth expected in countries which are candidates for entry to the EU will also increase transport flows, in particular road haulage traffic. In 1998, some of these countries already exported more than twice their 1990 volumes and imported more than five times their 1990 volumes. And although many candidate countries inherited a transport system which encourages rail, the distribution between modes has tipped sharply in favour of road transport since the 1990s. Between 1990 and 1998, road haulage increased by 19.4%, while during the same period rail haulage decreased by 43.5%, although and this could benefit the enlarged EU - it is still on average at a much higher level than in existing member states."
+            },
+            {
+              label: "D",
+              text: "However, a new imperative - sustainable development offers an opportunity for adapting the EU's common transport policy. This objective, agreed by the Gothenburg European Council, has to be achieved by integrating environmental considerations into Community policies, and shifting the balance between modes of transport lies at the heart of its strategy. The ambitious objective can only be fully achieved by 2020, but proposed measures are nonetheless a first essential step towards a sustainable transport system which will ideally be in place in 30 years' time, that is by 2040."
+            },
+            {
+              label: "E",
+              text: "In 1998, energy consumption in the transport sector was to blame for 28% of emissions of CO2, the leading greenhouse gas. According to the latest estimates, if nothing is done to reverse the traffic growth trend, CO2 emissions from transport can be expected to increase by around 50% to 1,113 billion tonnes by 2020, compared with the 739 billion tonnes recorded in 1990. Once again, road transport is the main culprit since it alone accounts for 84% of the CO2 emissions attributable to transport. Using alternative fuels and improving energy efficiency is thus both an ecological necessity and a technological challenge."
+            },
+            {
+              label: "F",
+              text: "At the same time greater efforts must be made to achieve a modal shift. Such a change cannot be achieved overnight, all the less so after over half a century of constant deterioration in favour of road. This has reached such a pitch that today rail freight services are facing marginalisation, with just 8% of market share, and with international goods trains struggling along at an average speed of 18km/h. Three possible options have emerged."
+            },
+            {
+              label: "G",
+              text: "The first approach would consist of focusing on road transport solely through pricing. This option would not be accompanied by complementary measures in the other modes of transport. In the short term it might curb the growth in road transport through the better loading ratio of goods vehicles and occupancy rates of passenger vehicles expected as a result of the increase in the price of transport. However, the lack of measures available to revitalise other modes of transport would make it impossible for more sustainable modes of transport to take up the baton."
+            },
+            {
+              label: "H",
+              text: "The second approach also concentrates on road transport pricing but is accompanied by measures to increase the efficiency of the other modes (better quality of services, logistics, technology). However, this approach does not include investment in new infrastructure, nor does it guarantee better regional cohesion. It could help to achieve greater uncoupling than the first approach, but road transport would keep the lion's share of the market and continue to concentrate on saturated arteries, despite being the most polluting of the modes. It is therefore not enough to guarantee the necessary shift of the balance."
+            },
+            {
+              label: "I",
+              text: "The third approach, which is not new, comprises a series of measures ranging from pricing to revitalising alternative modes of transport and targeting investment in the trans-European network. This integrated approach would allow the market shares of the other modes to return to their 1998 levels and thus make a shift of balance. It is far more ambitious than it looks, bearing in mind the historical imbalance in favour of roads for the last fifty years, but would achieve a marked break in the link between road transport growth and economic growth, without placing restrictions on the mobility of people and goods."
+            }
+          ],
+          questionGroups: [
+            {
+              title: "Questions 14–21",
+              type: "matching_headings",
+              instructions: `Reading Passage 2 has nine paragraphs, <strong>A–I</strong>.<br>Choose the correct heading for paragraphs <strong>A–E</strong> and <strong>G–I</strong> from the list of headings below.`,
+              headingsList: [
+                { key: "i", text: "A fresh and important long-term goal" },
+                { key: "ii", text: "Charging for roads and improving other transport methods" },
+                { key: "iii", text: "Changes affecting the distances goods may be transported" },
+                { key: "iv", text: "Taking all the steps necessary to change transport patterns" },
+                { key: "v", text: "The environmental costs of road transport" },
+                { key: "vi", text: "The escalating cost of rail transport" },
+                { key: "vii", text: "The need to achieve transport rebalance" },
+                { key: "viii", text: "The rapid growth of private transport" },
+                { key: "ix", text: "Plans to develop major road networks" },
+                { key: "x", text: "Restricting road use through charging policies alone" },
+                { key: "xi", text: "Transport trends in countries awaiting EU admission" }
+              ],
+              exampleBox: {
+                label: "Paragraph F",
+                answer: "vii — The need to achieve transport rebalance"
+              },
+              questions: [
+                {
+                  id: 14,
+                  prompt: "Paragraph A",
+                  answer: "viii",
+                  evidence: "For passenger transport, the determining factor is the spectacular growth in car use. The number of cars on European Union (EU) roads saw an increase of three million cars each year from 1990 to 2010, and in the next decade the EU will see a further substantial increase in its fleet.",
+                  explanation: "Paragraph A highlights the rapid expansion in private car ownership and usage across the EU."
+                },
+                {
+                  id: 15,
+                  prompt: "Paragraph B",
+                  answer: "iii",
+                  evidence: "This phenomenon has been emphasised by the relocation of some industries, particularly those which are labour intensive, to reduce production costs, even though the production site is hundreds or even thousands of kilometres away from the final assembly plant or away from users.",
+                  explanation: "Paragraph B explains how industrial relocation to cut costs has increased the distances over which goods are transported."
+                },
+                {
+                  id: 16,
+                  prompt: "Paragraph C",
+                  answer: "xi",
+                  evidence: "The strong economic growth expected in countries which are candidates for entry to the EU will also increase transport flows, in particular road haulage traffic.",
+                  explanation: "Paragraph C focuses on transport shifts—specifically rising road haulage and falling rail share—in EU candidate countries."
+                },
+                {
+                  id: 17,
+                  prompt: "Paragraph D",
+                  answer: "i",
+                  evidence: "However, a new imperative - sustainable development offers an opportunity for adapting the EU's common transport policy.",
+                  explanation: "Paragraph D introduces sustainable development as a new long-term strategic goal extending to 2020 and 2040."
+                },
+                {
+                  id: 18,
+                  prompt: "Paragraph E",
+                  answer: "v",
+                  evidence: "Once again, road transport is the main culprit since it alone accounts for 84% of the CO2 emissions attributable to transport.",
+                  explanation: "Paragraph E details the heavy greenhouse gas and CO2 pollution caused primarily by road transport."
+                },
+                {
+                  id: 19,
+                  prompt: "Paragraph G",
+                  answer: "x",
+                  evidence: "The first approach would consist of focusing on road transport solely through pricing. This option would not be accompanied by complementary measures in the other modes of transport.",
+                  explanation: "Paragraph G describes an approach relying exclusively on road pricing without supporting other transport modes."
+                },
+                {
+                  id: 20,
+                  prompt: "Paragraph H",
+                  answer: "ii",
+                  evidence: "The second approach also concentrates on road transport pricing but is accompanied by measures to increase the efficiency of the other modes (better quality of services, logistics, technology).",
+                  explanation: "Paragraph H combines road pricing with efficiency improvements in alternative transport modes."
+                },
+                {
+                  id: 21,
+                  prompt: "Paragraph I",
+                  answer: "iv",
+                  evidence: "The third approach, which is not new, comprises a series of measures ranging from pricing to revitalising alternative modes of transport and targeting investment in the trans-European network.",
+                  explanation: "Paragraph I outlines a comprehensive, integrated set of measures—pricing, revitalisation, and infrastructure investment—needed to rebalance transport."
+                }
+              ]
+            },
+            {
+              title: "Questions 22–26",
+              type: "tfng",
+              instructions: `Do the following statements agree with the information given in Reading Passage 2?<br>In boxes <strong>22–26</strong> on your answer sheet, choose:<br>
+              <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs bg-white p-2.5 rounded border border-slate-200">
+                <div><strong>TRUE</strong> — if the statement agrees with the information</div>
+                <div><strong>FALSE</strong> — if the statement contradicts the information</div>
+                <div><strong>NOT GIVEN</strong> — if there is no information on this</div>
+              </div>`,
+              options: ["TRUE", "FALSE", "NOT GIVEN"],
+              questions: [
+                {
+                  id: 22,
+                  prompt: "The need for transport is growing, despite technological developments.",
+                  answer: "TRUE",
+                  evidence: "Although modern information technologies can reduce the demand for physical transport by facilitating teleworking and teleservices, the requirement for transport continues to increase.",
+                  explanation: "Even with teleworking and teleservices made possible by modern IT, overall demand for transport keeps rising."
+                },
+                {
+                  id: 23,
+                  prompt: "To reduce production costs, some industries have been moved closer to their relevant consumers.",
+                  answer: "FALSE",
+                  evidence: "This phenomenon has been emphasised by the relocation of some industries, particularly those which are labour intensive, to reduce production costs, even though the production site is hundreds or even thousands of kilometres away from the final assembly plant or away from users.",
+                  explanation: "Industries were relocated hundreds or thousands of kilometres away from final assembly plants or consumers, not closer to them."
+                },
+                {
+                  id: 24,
+                  prompt: "Cars are prohibitively expensive in some EU candidate countries.",
+                  answer: "NOT GIVEN",
+                  evidence: "And although many candidate countries inherited a transport system which encourages rail, the distribution between modes has tipped sharply in favour of road transport since the 1990s.",
+                  explanation: "The passage discusses road versus rail freight trends in candidate countries, with no mention of car prices."
+                },
+                {
+                  id: 25,
+                  prompt: "The Gothenburg European Council was set up 30 years ago.",
+                  answer: "NOT GIVEN",
+                  evidence: "This objective, agreed by the Gothenburg European Council, has to be achieved by integrating environmental considerations into Community policies, and shifting the balance between modes of transport lies at the heart of its strategy. The ambitious objective can only be fully achieved by 2020, but proposed measures are nonetheless a first essential step towards a sustainable transport system which will ideally be in place in 30 years' time, that is by 2040.",
+                  explanation: "The '30 years' figure refers to the future timeframe (2040) for achieving a sustainable transport system, not when the Gothenburg European Council was established."
+                },
+                {
+                  id: 26,
+                  prompt: "By the end of this decade, CO2 emissions from transport are predicted to reach 739 billion tonnes.",
+                  answer: "FALSE",
+                  evidence: "According to the latest estimates, if nothing is done to reverse the traffic growth trend, CO2 emissions from transport can be expected to increase by around 50% to 1,113 billion tonnes by 2020, compared with the 739 billion tonnes recorded in 1990.",
+                  explanation: "739 billion tonnes was the emission level recorded in 1990; emissions by 2020 are projected to reach 1,113 billion tonnes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 3,
+          label: "Reading Passage 3",
+          title: "The psychology of innovation",
+          subtitle: "Why are so few companies truly innovative?",
+          instructions: "You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.",
+          paragraphs: [
+            {
+              label: "",
+              text: "Innovation is key to business survival, and companies put substantial resources into inspiring employees to develop new ideas. There are, nevertheless, people working in luxurious, state-of-the-art centres designed to stimulate innovation who find that their environment doesn't make them feel at all creative. And there are those who don't have a budget, or much space, but who innovate successfully."
+            },
+            {
+              label: "",
+              text: "For Robert B. Cialdini, Professor of Psychology at Arizona State University, one reason that companies don't succeed as often as they should is that innovation starts with recruitment. Research shows that the fit between an employee's values and a company's values makes a difference to what contribution they make and whether, two years after they join, they're still at the company. Studies at Harvard Business School show that, although some individuals may be more creative than others, almost every individual can be creative in the right circumstances."
+            },
+            {
+              label: "",
+              text: "One of the most famous photographs in the story of rock'n'roll emphasises Cialdini's views. The 1956 picture of singers Elvis Presley, Carl Perkins, Johnny Cash and Jerry Lee Lewis jamming at a piano in Sun Studios in Memphis tells a hidden story. Sun's 'million-dollar quartet' could have been a quintet. Missing from the picture is Roy Orbison, a greater natural singer than Lewis, Perkins or Cash. Sam Phillips, who owned Sun, wanted to revolutionise popular music with songs that fused black and white music, and country and blues. Presley, Cash, Perkins and Lewis instinctively understood Phillips's ambition and believed in it. Orbison wasn't inspired by the goal, and only ever achieved one hit with the Sun label."
+            },
+            {
+              label: "",
+              text: "The value fit matters, says Cialdini, because innovation is, in part, a process of change, and under that pressure we, as a species, behave differently, 'When things change, we are hard-wired to play it safe.' Managers should therefore adopt an approach that appears counter-intuitive - they should explain what stands to be lost if the company fails to seize a particular opportunity. Studies show that we invariably take more gambles when threatened with a loss than when offered a reward."
+            },
+            {
+              label: "",
+              text: "Managing innovation is a delicate art. It's easy for a company to be pulled in conflicting directions as the marketing, product development, and finance departments each get different feedback from different sets of people. And without a system which ensures collaborative exchanges within the company, it's also easy for small 'pockets of innovation' to disappear. Innovation is a contact sport. You can't brief people just by saying, 'We're going in this direction and I'm going to take you with me.'"
+            },
+            {
+              label: "",
+              text: "Cialdini believes that this 'follow-the-leader syndrome' is dangerous, not least because it encourages bosses to go it alone. 'It's been scientifically proven that three people will be better than one at solving problems, even if that one person is the smartest person in the field.' To prove his point, Cialdini cites an interview with molecular biologist James Watson. Watson, together with Francis Crick, discovered the structure of DNA, the genetic information carrier of all living organisms. 'When asked how they had cracked the code ahead of an array of highly accomplished rival investigators, he said something that stunned me. He said he and Crick had succeeded because they were aware that they weren't the most intelligent of the scientists pursuing the answer. The smartest scientist was called Rosalind Franklin who, Watson said, \"was so intelligent she rarely sought advice\".'"
+            },
+            {
+              label: "",
+              text: "Teamwork taps into one of the basic drivers of human behaviour. 'The principle of social proof is so pervasive that we don't even recognise it,' says Cialdini. 'If your project is being resisted, for example, by a group of veteran employees, ask another old-timer to speak up for it.' Cialdini is not alone in advocating this strategy. Research shows that peer power, used horizontally not vertically, is much more powerful than any boss's speech."
+            },
+            {
+              label: "",
+              text: "Writing, visualising and prototyping can stimulate the flow of new ideas. Cialdini cites scores of research papers and historical events that prove that even something as simple as writing deepens every individual's engagement in the project. It is, he says, the reason why all those competitions on breakfast cereal packets encouraged us to write in saying, in no more than 10 words: 'I like Kellogg's Corn Flakes because....' The very act of writing makes us more likely to believe it."
+            },
+            {
+              label: "",
+              text: "Authority doesn't have to inhibit innovation but it often does. The wrong kind of leadership will lead to what Cialdini calls 'captainitis, the regrettable tendency of team members to opt out of team responsibilities that are properly theirs'. He calls it captainitis because, he says, 'crew members of multipilot aircraft exhibit a sometimes deadly passivity when the flight captain makes a clearly wrong-headed decision'. This behaviour is not, he says, unique to air travel, but can happen in any workplace where the leader is overbearing. At the other end of the scale is the 1980s Memphis design collective, a group of young designers for whom 'the only rule was that there were no rules'. This environment encouraged a free interchange of ideas, which led to more creativity with form, function, colour and materials that revolutionised attitudes to furniture design."
+            },
+            {
+              label: "",
+              text: "Many theorists believe the ideal boss should lead from behind, taking pride in collective accomplishment and giving credit where it is due. Cialdini says: 'Leaders should encourage everyone to contribute and simultaneously assure all concerned that every recommendation is important to making the right decision and will be given full attention.' The frustrating thing about innovation is that there are many approaches, but no magic formula. However, a manager who wants to create a truly innovative culture can make their job a lot easier by recognising these psychological realities."
+            }
+          ],
+          questionGroups: [
+            {
+              title: "Questions 27–30",
+              type: "mcq",
+              instructions: `Choose the correct letter, <strong>A</strong>, <strong>B</strong>, <strong>C</strong> or <strong>D</strong>.`,
+              questions: [
+                {
+                  id: 27,
+                  prompt: "The example of the 'million-dollar quartet' underlines the writer's point about",
+                  options: [
+                    { key: "A", text: "recognising talent." },
+                    { key: "B", text: "working as a team." },
+                    { key: "C", text: "having a shared objective." },
+                    { key: "D", text: "being an effective leader." }
+                  ],
+                  answer: "C",
+                  evidence: "Sam Phillips, who owned Sun, wanted to revolutionise popular music with songs that fused black and white music, and country and blues. Presley, Cash, Perkins and Lewis instinctively understood Phillips's ambition and believed in it. Orbison wasn't inspired by the goal, and only ever achieved one hit with the Sun label.",
+                  explanation: "Unlike Roy Orbison, the four members of the quartet shared and believed in Sam Phillips's musical ambition."
+                },
+                {
+                  id: 28,
+                  prompt: "James Watson suggests that he and Francis Crick won the race to discover the DNA code because they",
+                  options: [
+                    { key: "A", text: "were conscious of their own limitations." },
+                    { key: "B", text: "brought complementary skills to their partnership." },
+                    { key: "C", text: "were determined to outperform their brighter rivals." },
+                    { key: "D", text: "encouraged each other to realise their joint ambition." }
+                  ],
+                  answer: "A",
+                  evidence: "He said he and Crick had succeeded because they were aware that they weren't the most intelligent of the scientists pursuing the answer.",
+                  explanation: "Watson attributed their success to knowing they were not the smartest scientists, which led them to collaborate and seek input rather than working alone like Rosalind Franklin."
+                },
+                {
+                  id: 29,
+                  prompt: "The writer mentions competitions on breakfast cereal packets as an example of how to",
+                  options: [
+                    { key: "A", text: "inspire creative thinking." },
+                    { key: "B", text: "generate concise writing." },
+                    { key: "C", text: "promote loyalty to a group." },
+                    { key: "D", text: "strengthen commitment to an idea." }
+                  ],
+                  answer: "D",
+                  evidence: "It is, he says, the reason why all those competitions on breakfast cereal packets encouraged us to write in saying, in no more than 10 words: 'I like Kellogg's Corn Flakes because....' The very act of writing makes us more likely to believe it.",
+                  explanation: "Writing down why they liked the product deepened engagement and made people believe in and commit to the statement."
+                },
+                {
+                  id: 30,
+                  prompt: "In the last paragraph, the writer suggests that it is important for employees to",
+                  options: [
+                    { key: "A", text: "be aware of their company's goals." },
+                    { key: "B", text: "feel that their contributions are valued." },
+                    { key: "C", text: "have respect for their co-workers' achievements." },
+                    { key: "D", text: "understand why certain management decisions are made." }
+                  ],
+                  answer: "B",
+                  evidence: "Leaders should encourage everyone to contribute and simultaneously assure all concerned that every recommendation is important to making the right decision and will be given full attention.",
+                  explanation: "Leaders must assure employees that every recommendation matters and will receive full attention."
+                }
+              ]
+            },
+            {
+              title: "Questions 31–35",
+              type: "matching_endings",
+              instructions: `Complete each sentence with the correct ending, <strong>A–G</strong>, below.`,
+              endingsList: [
+                { key: "A", text: "take chances." },
+                { key: "B", text: "share their ideas." },
+                { key: "C", text: "become competitive." },
+                { key: "D", text: "get promotion." },
+                { key: "E", text: "avoid risk." },
+                { key: "F", text: "ignore their duties." },
+                { key: "G", text: "remain in their jobs." }
+              ],
+              questions: [
+                {
+                  id: 31,
+                  prompt: "Employees whose values match those of their employers are more likely to",
+                  answer: "G",
+                  evidence: "Research shows that the fit between an employee's values and a company's values makes a difference to what contribution they make and whether, two years after they join, they're still at the company.",
+                  explanation: "Value alignment influences whether employees stay at the company two years after joining."
+                },
+                {
+                  id: 32,
+                  prompt: "At times of change, people tend to",
+                  answer: "E",
+                  evidence: "When things change, we are hard-wired to play it safe.",
+                  explanation: "'Hard-wired to play it safe' means people naturally avoid taking risks during periods of change."
+                },
+                {
+                  id: 33,
+                  prompt: "If people are aware of what they might lose, they will often",
+                  answer: "A",
+                  evidence: "Studies show that we invariably take more gambles when threatened with a loss than when offered a reward.",
+                  explanation: "Being threatened with a loss prompts people to take more gambles (chances)."
+                },
+                {
+                  id: 34,
+                  prompt: "People working under a dominant boss are liable to",
+                  answer: "F",
+                  evidence: "The wrong kind of leadership will lead to what Cialdini calls 'captainitis, the regrettable tendency of team members to opt out of team responsibilities that are properly theirs'.",
+                  explanation: "Under an overbearing leader, staff tend to opt out of (ignore) their proper responsibilities."
+                },
+                {
+                  id: 35,
+                  prompt: "Employees working in organisations with few rules are more likely to",
+                  answer: "B",
+                  evidence: "At the other end of the scale is the 1980s Memphis design collective, a group of young designers for whom 'the only rule was that there were no rules'. This environment encouraged a free interchange of ideas, which led to more creativity with form, function, colour and materials that revolutionised attitudes to furniture design.",
+                  explanation: "Having no rules fostered a free exchange of ideas among the designers."
+                }
+              ]
+            },
+            {
+              title: "Questions 36–40",
+              type: "ynng",
+              instructions: `Do the following statements agree with the claims of the writer in Reading Passage 3?<br>In boxes <strong>36–40</strong> on your answer sheet, choose:<br>
+              <div class="mt-2 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-xs bg-white p-2.5 rounded border border-slate-200">
+                <div><strong>YES</strong> — if the statement agrees with the claims of the writer</div>
+                <div><strong>NO</strong> — if the statement contradicts the claims of the writer</div>
+                <div><strong>NOT GIVEN</strong> — if it is impossible to say what the writer thinks about this</div>
+              </div>`,
+              options: ["YES", "NO", "NOT GIVEN"],
+              questions: [
+                {
+                  id: 36,
+                  prompt: "The physical surroundings in which a person works play a key role in determining their creativity.",
+                  answer: "NO",
+                  evidence: "There are, nevertheless, people working in luxurious, state-of-the-art centres designed to stimulate innovation who find that their environment doesn't make them feel at all creative. And there are those who don't have a budget, or much space, but who innovate successfully.",
+                  explanation: "The writer notes that people in state-of-the-art environments often feel uncreative while those with little space innovate successfully, contradicting the claim that physical surroundings determine creativity."
+                },
+                {
+                  id: 37,
+                  prompt: "Most people have the potential to be creative.",
+                  answer: "YES",
+                  evidence: "Studies at Harvard Business School show that, although some individuals may be more creative than others, almost every individual can be creative in the right circumstances.",
+                  explanation: "The text states that almost every individual can be creative given the right circumstances."
+                },
+                {
+                  id: 38,
+                  prompt: "Teams work best when their members are of equally matched intelligence.",
+                  answer: "NOT GIVEN",
+                  evidence: "It's been scientifically proven that three people will be better than one at solving problems, even if that one person is the smartest person in the field.",
+                  explanation: "While the passage states that a team of three outperforms a single brilliant individual, it makes no claim about whether team members need equal intelligence."
+                },
+                {
+                  id: 39,
+                  prompt: "It is easier for smaller companies to be innovative.",
+                  answer: "NOT GIVEN",
+                  evidence: "And without a system which ensures collaborative exchanges within the company, it's also easy for small 'pockets of innovation' to disappear.",
+                  explanation: "The passage mentions small 'pockets of innovation' inside companies, not whether small companies innovate more easily than large ones."
+                },
+                {
+                  id: 40,
+                  prompt: "A manager's approval of an idea is more persuasive than that of a colleague.",
+                  answer: "NO",
+                  evidence: "Research shows that peer power, used horizontally not vertically, is much more powerful than any boss's speech.",
+                  explanation: "Horizontal peer influence from a colleague is explicitly stated to be much more powerful than a boss's speech."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       2. DYNAMIC FLATTENED QUESTION INDEX & SCALING HELPERS
+       ========================================================================== */
+    const TOTAL_TIME_SECONDS = TEST_DATA.parts.length * 20 * 60; // 20 mins per passage
+    const ALL_QUESTIONS = [];
+    const QUESTION_TO_PART = {};
+
+    TEST_DATA.parts.forEach((part, partIdx) => {
+      part.questionGroups.forEach(group => {
+        group.questions.forEach(q => {
+          ALL_QUESTIONS.push({ ...q, partId: part.id, partIndex: partIdx, groupType: group.type });
+          QUESTION_TO_PART[q.id] = partIdx;
+        });
+      });
+    });
+    const TOTAL_QUESTIONS = ALL_QUESTIONS.length;
+
+    // Official IELTS Academic Reading Band Conversion (scaled proportionally if test != 40 Qs)
+    function computeIeltsBand(rawScore, totalQuestions) {
+      const scaled40 = Math.round((rawScore / totalQuestions) * 40);
+      if (scaled40 >= 39) return "9.0";
+      if (scaled40 >= 37) return "8.5";
+      if (scaled40 >= 35) return "8.0";
+      if (scaled40 >= 33) return "7.5";
+      if (scaled40 >= 30) return "7.0";
+      if (scaled40 >= 27) return "6.5";
+      if (scaled40 >= 23) return "6.0";
+      if (scaled40 >= 19) return "5.5";
+      if (scaled40 >= 15) return "5.0";
+      if (scaled40 >= 13) return "4.5";
+      if (scaled40 >= 10) return "4.0";
+      if (scaled40 >= 8)  return "3.5";
+      if (scaled40 >= 6)  return "3.0";
+      if (scaled40 >= 4)  return "2.5";
+      return "2.0";
+    }
+
+    function isAnswerCorrect(question, userVal) {
+      if (!userVal || String(userVal).trim() === "") return false;
+      const cleaned = String(userVal).trim().toLowerCase().replace(/\s+/g, " ");
+      if (Array.isArray(question.answer)) {
+        return question.answer.some(ans => ans.trim().toLowerCase().replace(/\s+/g, " ") === cleaned);
+      }
+      return String(question.answer).trim().toLowerCase().replace(/\s+/g, " ") === cleaned;
+    }
+
+    function formatOfficialAnswer(answer) {
+      return Array.isArray(answer) ? answer.join(" / ") : answer;
+    }
+
+    /* ==========================================================================
+       3. APPLICATION STATE & FIREBASE CLOUD PERSISTENCE
+       ========================================================================== */
+    const state = {
+      activePart: 0,
+      activeQuestionId: ALL_QUESTIONS[0]?.id || 1,
+      answers: {},       // { [qId]: string }
+      flags: {},         // { [qId]: boolean }
+      highlights: {},    // { [partIdx]: { passage: [{text, context}], questions: [{text, context}] } }
+      remainingSeconds: TOTAL_TIME_SECONDS,
+      timerPaused: false,
+      isSubmitted: false,
+      largeText: false,
+      leftPanePercent: 50,
+      scoreHistory: []   // Array of { date, raw, total, band, accuracy, timeTakenSec }
+    };
+
+    let db = null;
+    let auth = null;
+    let currentUserId = null;
+    let appId = typeof __app_id !== "undefined" ? __app_id : "default-app-id";
+    let saveDebounceTimer = null;
+    let timerInterval = null;
+
+    function updateSyncBadge(status, label) {
+      const badge = document.getElementById("sync-badge");
+      const dot = document.getElementById("sync-dot");
+      const text = document.getElementById("sync-text");
+      if (!badge || !dot || !text) return;
+
+      badge.classList.remove("hidden");
+      badge.classList.add("flex");
+      text.textContent = label;
+
+      dot.className = "w-2 h-2 rounded-full";
+      badge.className = "hidden md:flex items-center gap-1.5 text-xs font-medium px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700";
+
+      if (status === "saving") {
+        dot.classList.add("bg-amber-400", "animate-pulse");
+        badge.classList.add("text-amber-300");
+      } else if (status === "synced") {
+        dot.classList.add("bg-emerald-400");
+        badge.classList.add("text-emerald-400");
+      } else if (status === "restored") {
+        dot.classList.add("bg-sky-400");
+        badge.classList.add("text-sky-300");
+      } else {
+        dot.classList.add("bg-slate-400");
+        badge.classList.add("text-slate-300");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2600);
+    }
+
+    async function initCloudPersistence() {
+      const sessionBadge = document.getElementById("session-badge");
+      try {
+        if (typeof __firebase_config !== "undefined" && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          currentUserId = auth.currentUser?.uid || crypto.randomUUID();
+          sessionBadge.textContent = `Session: #${currentUserId.slice(0, 8).toUpperCase()}`;
+          sessionBadge.title = `User Session ID: ${currentUserId}`;
+
+          // Restore progress from Firestore
+          const progressRef = doc(db, "artifacts", appId, "users", currentUserId, "reading_progress", TEST_DATA.id);
+          const snap = await getDoc(progressRef);
+          if (snap.exists()) {
+            applyRestoredData(snap.data());
+            updateSyncBadge("restored", "Progress Restored");
+          } else {
+            updateSyncBadge("synced", "All Changes Saved");
+          }
+          return;
+        }
+      } catch (err) {
+        console.warn("Firebase unavailable, using isolated session fallback:", err);
+      }
+
+      // Fallback isolated session when running outside Firebase environment
+      let localUid = sessionStorage.getItem("ielts_session_uid");
+      if (!localUid) {
+        localUid = crypto.randomUUID();
+        sessionStorage.setItem("ielts_session_uid", localUid);
+      }
+      currentUserId = localUid;
+      sessionBadge.textContent = `Session: #${currentUserId.slice(0, 8).toUpperCase()}`;
+      sessionBadge.title = `Local Session ID: ${currentUserId}`;
+
+      try {
+        const rawLocal = localStorage.getItem(`ielts_progress_${TEST_DATA.id}_${currentUserId}`);
+        if (rawLocal) {
+          applyRestoredData(JSON.parse(rawLocal));
+          updateSyncBadge("restored", "Progress Restored");
+        } else {
+          updateSyncBadge("local", "Session Active");
+        }
+      } catch (_) {
+        updateSyncBadge("local", "Session Active");
+      }
+    }
+
+    function applyRestoredData(data) {
+      if (!data) return;
+      if (data.answers && typeof data.answers === "object") state.answers = data.answers;
+      if (data.flags && typeof data.flags === "object") state.flags = data.flags;
+      if (data.highlights && typeof data.highlights === "object") state.highlights = data.highlights;
+      if (typeof data.activePart === "number" && data.activePart >= 0 && data.activePart < TEST_DATA.parts.length) {
+        state.activePart = data.activePart;
+      }
+      if (typeof data.remainingSeconds === "number" && data.remainingSeconds >= 0) {
+        state.remainingSeconds = data.remainingSeconds;
+      }
+      if (typeof data.isSubmitted === "boolean") {
+        state.isSubmitted = data.isSubmitted;
+      }
+      if (Array.isArray(data.scoreHistory)) {
+        state.scoreHistory = data.scoreHistory;
+      }
+      if (typeof data.largeText === "boolean") {
+        state.largeText = data.largeText;
+        document.body.classList.toggle("text-scale-large", state.largeText);
+      }
+      if (typeof data.leftPanePercent === "number") {
+        state.leftPanePercent = data.leftPanePercent;
+        applyPaneWidths(state.leftPanePercent);
+      }
+    }
+
+    function scheduleAutoSave(immediate = false) {
+      updateSyncBadge("saving", "Saving...");
+      clearTimeout(saveDebounceTimer);
+      saveDebounceTimer = setTimeout(() => {
+        persistStateNow();
+      }, immediate ? 50 : 600);
+    }
+
+    async function persistStateNow() {
+      const payload = {
+        testId: TEST_DATA.id,
+        answers: state.answers,
+        flags: state.flags,
+        highlights: state.highlights,
+        activePart: state.activePart,
+        remainingSeconds: state.remainingSeconds,
+        isSubmitted: state.isSubmitted,
+        scoreHistory: state.scoreHistory,
+        largeText: state.largeText,
+        leftPanePercent: state.leftPanePercent,
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        if (db && currentUserId) {
+          const progressRef = doc(db, "artifacts", appId, "users", currentUserId, "reading_progress", TEST_DATA.id);
+          await setDoc(progressRef, payload, { merge: true });
+          updateSyncBadge("synced", "All Changes Saved");
+          return;
+        }
+      } catch (err) {
+        console.warn("Firestore save error:", err);
+      }
+
+      try {
+        localStorage.setItem(`ielts_progress_${TEST_DATA.id}_${currentUserId}`, JSON.stringify(payload));
+        updateSyncBadge("synced", "All Changes Saved");
+      } catch (_) {
+        updateSyncBadge("local", "Session Active");
+      }
+    }
+
+    /* ==========================================================================
+       4. DUAL-PANE TEXT HIGHLIGHTING (PERSISTENT PER PASSAGE & QUESTIONS)
+       ========================================================================== */
+    function isInteractiveElement(node) {
+      const el = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (!el) return true;
+      return Boolean(
+        el.closest("input, select, textarea, button, label, .no-highlight, header, footer, #modal-backdrop")
+      );
+    }
+
+    function serializePaneHighlights(containerEl) {
+      const marks = containerEl.querySelectorAll("mark.user-highlight");
+      const list = [];
+      marks.forEach(m => {
+        const text = m.textContent;
+        if (text && text.trim().length > 0) {
+          list.push(text);
+        }
+      });
+      return list;
+    }
+
+    function saveCurrentPartHighlights() {
+      const passageContainer = document.getElementById("passage-content");
+      const questionsContainer = document.getElementById("questions-container");
+      state.highlights[state.activePart] = {
+        passage: serializePaneHighlights(passageContainer),
+        questions: serializePaneHighlights(questionsContainer)
+      };
+      scheduleAutoSave();
+    }
+
+    function restorePaneHighlights(containerEl, highlightTexts) {
+      if (!Array.isArray(highlightTexts) || highlightTexts.length === 0) return;
+
+      highlightTexts.forEach(targetText => {
+        if (!targetText || !targetText.trim()) return;
+        const walker = document.createTreeWalker(containerEl, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            if (isInteractiveElement(node)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+
+        let currentNode;
+        while ((currentNode = walker.nextNode())) {
+          const idx = currentNode.nodeValue.indexOf(targetText);
+          if (idx !== -1) {
+            const range = document.createRange();
+            range.setStart(currentNode, idx);
+            range.setEnd(currentNode, idx + targetText.length);
+            const mark = document.createElement("mark");
+            mark.className = "user-highlight";
+            mark.title = "Click to remove highlight";
+            try {
+              range.surroundContents(mark);
+            } catch (_) {
+              // Skip if across boundary
+            }
+            break;
+          }
+        }
+      });
+    }
+
+    function wrapRangeWithHighlight(range, rootContainer) {
+      if (range.collapsed) return false;
+      const selectedStr = range.toString();
+      if (!selectedStr || selectedStr.trim().length === 0) return false;
+
+      // Collect all eligible text nodes within the selection range
+      const textNodes = [];
+      const walker = document.createTreeWalker(
+        range.commonAncestorContainer.nodeType === Node.TEXT_NODE
+          ? range.commonAncestorContainer.parentNode
+          : range.commonAncestorContainer,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!rootContainer.contains(node)) return NodeFilter.FILTER_REJECT;
+            if (isInteractiveElement(node)) return NodeFilter.FILTER_REJECT;
+            if (node.parentElement && node.parentElement.closest("mark.user-highlight")) {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (!range.intersectsNode(node)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        }
+      );
+
+      let n;
+      while ((n = walker.nextNode())) {
+        textNodes.push(n);
+      }
+
+      if (textNodes.length === 0) return false;
+
+      textNodes.forEach(textNode => {
+        const startOffset = textNode === range.startContainer ? range.startOffset : 0;
+        const endOffset = textNode === range.endContainer ? range.endOffset : textNode.nodeValue.length;
+        if (endOffset <= startOffset) return;
+
+        const subText = textNode.nodeValue.slice(startOffset, endOffset);
+        if (!subText.trim()) return;
+
+        const subRange = document.createRange();
+        subRange.setStart(textNode, startOffset);
+        subRange.setEnd(textNode, endOffset);
+
+        const mark = document.createElement("mark");
+        mark.className = "user-highlight";
+        mark.title = "Click to remove highlight";
+        try {
+          subRange.surroundContents(mark);
+        } catch (_) {
+          // Safe ignore
+        }
+      });
+
+      return true;
+    }
+
+    function setupHighlighting() {
+      const leftPane = document.getElementById("left-pane");
+      const rightPane = document.getElementById("right-pane");
+
+      [leftPane, rightPane].forEach(pane => {
+        pane.addEventListener("mouseup", (e) => {
+          if (isInteractiveElement(e.target)) return;
+          const selection = window.getSelection();
+          if (!selection || selection.rangeCount === 0 || selection.isCollapsed) return;
+
+          const range = selection.getRangeAt(0);
+          if (!pane.contains(range.commonAncestorContainer)) return;
+
+          const didHighlight = wrapRangeWithHighlight(range, pane);
+          selection.removeAllRanges();
+          if (didHighlight) {
+            saveCurrentPartHighlights();
+          }
+        });
+
+        pane.addEventListener("click", (e) => {
+          const mark = e.target.closest("mark.user-highlight");
+          if (mark && pane.contains(mark)) {
+            const parent = mark.parentNode;
+            while (mark.firstChild) {
+              parent.insertBefore(mark.firstChild, mark);
+            }
+            parent.removeChild(mark);
+            parent.normalize();
+            saveCurrentPartHighlights();
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
+       5. RENDERING ENGINE (PASSAGE, QUESTIONS, TABS, PALETTE)
+       ========================================================================== */
+    function renderCurrentPart() {
+      const part = TEST_DATA.parts[state.activePart];
+      if (!part) return;
+
+      // Update Header Metadata
+      document.getElementById("test-title").textContent = TEST_DATA.title;
+      document.getElementById("test-subtitle").textContent = `${TEST_DATA.parts.length} Passages • ${TOTAL_QUESTIONS} Questions`;
+      document.getElementById("history-count").textContent = state.scoreHistory.length;
+
+      // Left Pane: Passage
+      document.getElementById("passage-badge").textContent = part.label;
+      document.getElementById("passage-instructions").textContent = part.instructions;
+      document.getElementById("passage-title").textContent = part.title;
+      document.getElementById("passage-subtitle").textContent = part.subtitle;
+
+      const paragraphsEl = document.getElementById("passage-paragraphs");
+      paragraphsEl.innerHTML = "";
+      part.paragraphs.forEach((p, idx) => {
+        const pEl = document.createElement("p");
+        pEl.className = "relative text-justify";
+        pEl.dataset.paragraphIndex = idx;
+        if (p.label) {
+          pEl.innerHTML = `<span class="inline-block font-sans font-bold text-slate-900 mr-2.5 select-none bg-slate-100 border border-slate-300 px-2 py-0.5 rounded text-sm">${p.label}</span>${escapeHtml(p.text)}`;
+        } else {
+          pEl.textContent = p.text;
+        }
+        paragraphsEl.appendChild(pEl);
+      });
+
+      // Right Pane: Questions
+      const partQuestions = part.questionGroups.flatMap(g => g.questions);
+      const firstQ = partQuestions[0]?.id;
+      const lastQ = partQuestions[partQuestions.length - 1]?.id;
+      document.getElementById("questions-range-title").textContent = `Questions ${firstQ}–${lastQ}`;
+
+      const questionsContainer = document.getElementById("questions-container");
+      questionsContainer.innerHTML = "";
+
+      part.questionGroups.forEach(group => {
+        const groupWrapper = document.createElement("div");
+        groupWrapper.className = "bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden";
+
+        // Group Header & Instructions
+        const headerHtml = `
+          <div class="bg-slate-100/80 border-b border-slate-200 px-5 py-4">
+            <h3 class="text-base font-bold text-slate-900 mb-1">${group.title}</h3>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">${group.instructions}</div>
+          </div>
+        `;
+        groupWrapper.innerHTML = headerHtml;
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.className = "p-5 space-y-5";
+
+        // Reference Boxes (List of Headings or Sentence Endings)
+        if (group.type === "matching_headings" && group.headingsList) {
+          const box = document.createElement("div");
+          box.className = "bg-slate-50 border border-slate-300 rounded-lg p-4";
+          box.innerHTML = `
+            <div class="font-bold text-xs uppercase tracking-wider text-slate-700 mb-2.5">List of Headings</div>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              ${group.headingsList.map(h => `
+                <li class="flex items-start gap-2.5">
+                  <span class="font-bold text-slate-900 w-7 shrink-0 text-right">${h.key}</span>
+                  <span class="text-slate-800">${escapeHtml(h.text)}</span>
+                </li>
+              `).join("")}
+            </ul>
+            ${group.exampleBox ? `
+              <div class="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs bg-amber-50/80 px-3 py-2 rounded border border-amber-200">
+                <span><strong>Example:</strong> ${group.exampleBox.label}</span>
+                <span class="font-semibold text-amber-900">Answer: ${group.exampleBox.answer}</span>
+              </div>
+            ` : ""}
+          `;
+          bodyDiv.appendChild(box);
+        }
+
+        if (group.type === "matching_endings" && group.endingsList) {
+          const box = document.createElement("div");
+          box.className = "bg-slate-50 border border-slate-300 rounded-lg p-4";
+          box.innerHTML = `
+            <div class="font-bold text-xs uppercase tracking-wider text-slate-700 mb-2.5">List of Sentence Endings</div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm">
+              ${group.endingsList.map(item => `
+                <li class="flex items-start gap-2">
+                  <span class="font-bold text-slate-900 w-5 shrink-0">${item.key}</span>
+                  <span class="text-slate-800">${escapeHtml(item.text)}</span>
+                </li>
+              `).join("")}
+            </ul>
+          `;
+          bodyDiv.appendChild(box);
+        }
+
+        // Table Completion Group (Questions 9-13)
+        if (group.type === "table_fill") {
+          const tableWrap = document.createElement("div");
+          tableWrap.className = "overflow-x-auto rounded-lg border border-slate-300";
+          const table = document.createElement("table");
+          table.className = "w-full text-left border-collapse text-xs sm:text-sm";
+
+          const thead = `
+            <thead>
+              <tr class="bg-slate-800 text-white">
+                ${group.tableHeaders.map(th => `<th class="py-2.5 px-3 font-semibold border-r border-slate-700 last:border-r-0">${th}</th>`).join("")}
+              </tr>
+            </thead>
+          `;
+
+          const tbodyRows = group.tableRows.map((row, rIdx) => {
+            const tds = row.cells.map(cellHtml => {
+              const replaced = cellHtml.replace(/\{\{(\d+)\}\}/g, (_, qNumStr) => {
+                const qNum = Number(qNumStr);
+                const val = escapeAttr(state.answers[qNum] || "");
+                const disabledAttr = state.isSubmitted ? "disabled" : "";
+                let inputStyle = "border-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 bg-white";
+                if (state.isSubmitted) {
+                  const qObj = ALL_QUESTIONS.find(x => x.id === qNum);
+                  const ok = isAnswerCorrect(qObj, state.answers[qNum]);
+                  inputStyle = ok
+                    ? "border-emerald-600 bg-emerald-50 text-emerald-900 font-semibold"
+                    : "border-rose-600 bg-rose-50 text-rose-900 font-semibold";
+                }
+                return `
+                  <span class="inline-flex items-center gap-1 my-0.5 no-highlight">
+                    <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-800 text-white text-[11px] font-bold shrink-0">${qNum}</span>
+                    <input
+                      type="text"
+                      data-q-input="${qNum}"
+                      value="${val}"
+                      ${disabledAttr}
+                      placeholder="Answer ${qNum}"
+                      autocomplete="off"
+                      spellcheck="false"
+                      class="w-32 sm:w-36 px-2 py-1 text-xs sm:text-sm border rounded transition outline-none ${inputStyle}"
+                    />
+                  </span>
+                `;
+              });
+              return `<td class="p-3 border-t border-r border-slate-200 last:border-r-0 align-top leading-relaxed">${replaced}</td>`;
+            }).join("");
+            return `<tr class="${rIdx % 2 === 1 ? "bg-slate-50/70" : "bg-white"}">${tds}</tr>`;
+          }).join("");
+
+          table.innerHTML = `${thead}<tbody>${tbodyRows}</tbody>`;
+          tableWrap.appendChild(table);
+          bodyDiv.appendChild(tableWrap);
+
+          // Render individual Question Cards below the table for flagging & Review Mode evidence
+          group.questions.forEach(q => {
+            bodyDiv.appendChild(buildQuestionCard(q, group, true));
+          });
+        } else {
+          // Standard Question Cards
+          group.questions.forEach(q => {
+            bodyDiv.appendChild(buildQuestionCard(q, group, false));
+          });
+        }
+
+        groupWrapper.appendChild(bodyDiv);
+        questionsContainer.appendChild(groupWrapper);
+      });
+
+      // Restore user highlights for this part
+      const savedHighlights = state.highlights[state.activePart];
+      if (savedHighlights) {
+        restorePaneHighlights(document.getElementById("passage-content"), savedHighlights.passage);
+        restorePaneHighlights(questionsContainer, savedHighlights.questions);
+      }
+
+      // Attach Input Listeners
+      bindQuestionInputs();
+      updateNavigationChrome();
+    }
+
+    function buildQuestionCard(q, group, isTableItem) {
+      const card = document.createElement("div");
+      card.id = `question-card-${q.id}`;
+      const isFlagged = Boolean(state.flags[q.id]);
+      const userVal = state.answers[q.id] || "";
+      const correct = state.isSubmitted ? isAnswerCorrect(q, userVal) : null;
+
+      let borderClass = "border-slate-200 bg-slate-50/50";
+      if (state.isSubmitted) {
+        borderClass = correct
+          ? "border-emerald-300 bg-emerald-50/40"
+          : "border-rose-300 bg-rose-50/40";
+      } else if (state.activeQuestionId === q.id) {
+        borderClass = "border-blue-300 bg-blue-50/30";
+      }
+
+      card.className = `rounded-xl border p-4 transition-colors ${borderClass}`;
+
+      // Top row: Number badge + Prompt + Flag button
+      const topRow = document.createElement("div");
+      topRow.className = "flex items-start justify-between gap-3";
+      topRow.innerHTML = `
+        <div class="flex items-start gap-2.5 flex-1">
+          <span class="inline-flex items-center justify-center min-w-[28px] h-7 px-2 rounded-lg font-bold text-xs shrink-0 ${
+            state.isSubmitted
+              ? (correct ? "bg-emerald-600 text-white" : "bg-rose-600 text-white")
+              : "bg-slate-800 text-white"
+          }">
+            ${q.id}
+          </span>
+          <div class="font-medium text-slate-900 pt-0.5">${escapeHtml(q.prompt)}</div>
+        </div>
+        <button
+          type="button"
+          data-flag-btn="${q.id}"
+          title="${isFlagged ? "Remove Flag" : "Flag question for review"}"
+          class="no-highlight p-1.5 rounded-lg border text-xs font-bold transition shrink-0 ${
+            isFlagged
+              ? "bg-amber-100 border-amber-400 text-amber-600"
+              : "bg-white border-slate-200 text-slate-400 hover:text-amber-500 hover:border-amber-300"
+          }"
+        >
+          ★
+        </button>
+      `;
+      card.appendChild(topRow);
+
+      // Interactive Control Area (unless already rendered inside the table above)
+      if (!isTableItem) {
+        const controlWrap = document.createElement("div");
+        controlWrap.className = "mt-3 pl-9 no-highlight";
+
+        if (group.type === "tfng" || group.type === "ynng") {
+          const pillGrid = document.createElement("div");
+          pillGrid.className = "flex flex-wrap gap-2";
+          group.options.forEach(opt => {
+            const isSelected = userVal === opt;
+            let btnClass = "bg-white border-slate-300 text-slate-700 hover:border-blue-500 hover:bg-blue-50";
+            if (state.isSubmitted) {
+              if (opt === q.answer) {
+                btnClass = "bg-emerald-600 border-emerald-600 text-white font-bold";
+              } else if (isSelected && opt !== q.answer) {
+                btnClass = "bg-rose-600 border-rose-600 text-white font-bold line-through";
+              } else {
+                btnClass = "bg-white border-slate-200 text-slate-400 opacity-70";
+              }
+            } else if (isSelected) {
+              btnClass = "bg-blue-600 border-blue-600 text-white font-semibold shadow-sm";
+            }
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = state.isSubmitted;
+            btn.dataset.qOption = q.id;
+            btn.dataset.value = opt;
+            btn.className = `px-3.5 py-2 rounded-lg border text-xs sm:text-sm transition ${btnClass}`;
+            btn.textContent = opt;
+            pillGrid.appendChild(btn);
+          });
+          controlWrap.appendChild(pillGrid);
+        } else if (group.type === "mcq") {
+          const mcqList = document.createElement("div");
+          mcqList.className = "space-y-2";
+          q.options.forEach(opt => {
+            const isSelected = userVal === opt.key;
+            let rowClass = "bg-white border-slate-300 text-slate-800 hover:border-blue-500 hover:bg-blue-50/60";
+            if (state.isSubmitted) {
+              if (opt.key === q.answer) {
+                rowClass = "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold";
+              } else if (isSelected && opt.key !== q.answer) {
+                rowClass = "bg-rose-50 border-rose-500 text-rose-950";
+              } else {
+                rowClass = "bg-white border-slate-200 text-slate-400 opacity-75";
+              }
+            } else if (isSelected) {
+              rowClass = "bg-blue-50 border-blue-600 text-blue-950 font-medium ring-1 ring-blue-600";
+            }
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.disabled = state.isSubmitted;
+            btn.dataset.qOption = q.id;
+            btn.dataset.value = opt.key;
+            btn.className = `w-full text-left flex items-start gap-3 px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm transition ${rowClass}`;
+            btn.innerHTML = `
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border text-xs font-bold shrink-0 ${
+                isSelected ? "bg-blue-600 text-white border-blue-600" : "bg-slate-100 text-slate-700 border-slate-300"
+              }">${opt.key}</span>
+              <span class="pt-0.5">${escapeHtml(opt.text)}</span>
+            `;
+            mcqList.appendChild(btn);
+          });
+          controlWrap.appendChild(mcqList);
+        } else if (group.type === "matching_headings" || group.type === "matching_endings") {
+          const items = group.type === "matching_headings" ? group.headingsList : group.endingsList;
+          const select = document.createElement("select");
+          select.dataset.qSelect = q.id;
+          select.disabled = state.isSubmitted;
+          select.className = "w-full sm:w-auto min-w-[260px] max-w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs sm:text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none";
+
+          const placeholderOpt = document.createElement("option");
+          placeholderOpt.value = "";
+          placeholderOpt.textContent = group.type === "matching_headings"
+            ? "— Select Heading (i–xi) —"
+            : "— Select Ending (A–G) —";
+          select.appendChild(placeholderOpt);
+
+          items.forEach(it => {
+            const optEl = document.createElement("option");
+            optEl.value = it.key;
+            optEl.textContent = `${it.key} — ${it.text}`;
+            if (userVal === it.key) optEl.selected = true;
+            select.appendChild(optEl);
+          });
+          controlWrap.appendChild(select);
+        } else if (group.type === "fill") {
+          const input = document.createElement("input");
+          input.type = "text";
+          input.dataset.qInput = q.id;
+          input.value = userVal;
+          input.disabled = state.isSubmitted;
+          input.placeholder = "Type ONE WORD ONLY...";
+          input.autocomplete = "off";
+          input.spellcheck = false;
+          input.className = "w-full sm:w-64 px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs sm:text-sm focus:border-blue-600 focus:ring-2 focus:ring-blue-200 outline-none";
+          controlWrap.appendChild(input);
+        }
+
+        card.appendChild(controlWrap);
+      }
+
+      // REVIEW MODE FEEDBACK PANEL (Official Answer + Verbatim Evidence + Locate Button)
+      if (state.isSubmitted) {
+        const reviewBox = document.createElement("div");
+        reviewBox.className = "mt-3.5 ml-9 p-3.5 rounded-lg bg-white border border-slate-200 shadow-inner space-y-2.5 text-xs sm:text-sm no-highlight";
+
+        const userDisplay = userVal ? escapeHtml(userVal) : '<span class="italic text-slate-400">No answer</span>';
+        const officialDisplay = escapeHtml(formatOfficialAnswer(q.answer));
+
+        reviewBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="font-bold px-2 py-0.5 rounded text-xs ${
+                correct ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+              }">
+                ${correct ? "✓ Correct" : "✕ Incorrect"}
+              </span>
+              <span>Your Answer: <strong>${userDisplay}</strong></span>
+              <span>Official Key: <strong class="text-emerald-700">${officialDisplay}</strong></span>
+            </div>
+            <button
+              type="button"
+              data-locate-q="${q.id}"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-sm transition"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"></path>
+              </svg>
+              Locate in Passage
+            </button>
+          </div>
+          <div class="bg-amber-50/70 border-l-4 border-amber-400 px-3 py-2 rounded-r text-slate-800 italic">
+            <span class="not-italic font-bold text-amber-900 text-xs uppercase block mb-0.5">Passage Evidence:</span>
+            “${escapeHtml(q.evidence)}”
+          </div>
+          <p class="text-slate-600 leading-relaxed">
+            <strong class="text-slate-800">Explanation:</strong> ${escapeHtml(q.explanation)}
+          </p>
+        `;
+        card.appendChild(reviewBox);
+      }
+
+      return card;
+    }
+
+    function bindQuestionInputs() {
+      const container = document.getElementById("questions-container");
+
+      // Radio / Option Pill Buttons
+      container.querySelectorAll("[data-q-option]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.isSubmitted) return;
+          const qId = Number(btn.dataset.qOption);
+          const val = btn.dataset.value;
+          state.answers[qId] = state.answers[qId] === val ? "" : val;
+          state.activeQuestionId = qId;
+          scheduleAutoSave();
+          renderCurrentPart();
+        });
+      });
+
+      // Dropdown Selects
+      container.querySelectorAll("[data-q-select]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          if (state.isSubmitted) return;
+          const qId = Number(sel.dataset.qSelect);
+          state.answers[qId] = sel.value;
+          state.activeQuestionId = qId;
+          scheduleAutoSave();
+          updateNavigationChrome();
+        });
+      });
+
+      // Text Inputs (Inline & Table)
+      container.querySelectorAll("[data-q-input]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          if (state.isSubmitted) return;
+          const qId = Number(inp.dataset.qInput);
+          state.answers[qId] = inp.value;
+          state.activeQuestionId = qId;
+
+          // Sync duplicate table input if needed
+          container.querySelectorAll(`[data-q-input="${qId}"]`).forEach(other => {
+            if (other !== inp) other.value = inp.value;
+          });
+
+          scheduleAutoSave();
+          updateNavigationChrome();
+        });
+      });
+
+      // Flag Buttons
+      container.querySelectorAll("[data-flag-btn]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = Number(btn.dataset.flagBtn);
+          state.flags[qId] = !state.flags[qId];
+          scheduleAutoSave();
+          renderCurrentPart();
+        });
+      });
+
+      // Locate in Passage Buttons (Review Mode)
+      container.querySelectorAll("[data-locate-q]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const qId = Number(btn.dataset.locateQ);
+          locateEvidenceInPassage(qId);
+        });
+      });
+    }
+
+    function updateNavigationChrome() {
+      // Update Part Progress Label
+      const currentPartObj = TEST_DATA.parts[state.activePart];
+      const currentPartQs = currentPartObj.questionGroups.flatMap(g => g.questions);
+      const answeredInCurrent = currentPartQs.filter(q => String(state.answers[q.id] || "").trim() !== "").length;
+      document.getElementById("part-progress-label").textContent = `${answeredInCurrent} of ${currentPartQs.length} answered`;
+
+      // Render Bottom Part Tabs
+      const partTabsEl = document.getElementById("part-tabs");
+      partTabsEl.innerHTML = "";
+      TEST_DATA.parts.forEach((part, idx) => {
+        const pQs = part.questionGroups.flatMap(g => g.questions);
+        const doneCount = pQs.filter(q => String(state.answers[q.id] || "").trim() !== "").length;
+        const isActive = idx === state.activePart;
+
+        const tabBtn = document.createElement("button");
+        tabBtn.type = "button";
+        tabBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-2 transition shrink-0 ${
+          isActive
+            ? "bg-blue-600 text-white shadow"
+            : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+        }`;
+        tabBtn.innerHTML = `
+          <span>Part ${part.id}</span>
+          <span class="px-1.5 py-0.2 rounded text-[11px] ${
+            isActive ? "bg-blue-800 text-blue-100" : "bg-slate-700 text-slate-300"
+          }">${doneCount}/${pQs.length}</span>
+        `;
+        tabBtn.addEventListener("click", () => {
+          switchPart(idx);
+        });
+        partTabsEl.appendChild(tabBtn);
+      });
+
+      // Render Bottom Question Number Palette
+      const paletteEl = document.getElementById("question-palette");
+      paletteEl.innerHTML = "";
+      ALL_QUESTIONS.forEach(q => {
+        const isAnswered = String(state.answers[q.id] || "").trim() !== "";
+        const isFlagged = Boolean(state.flags[q.id]);
+        const isCurrent = q.id === state.activeQuestionId;
+
+        let btnClass = "bg-slate-800 border-slate-600 text-slate-300 hover:border-slate-400";
+        if (state.isSubmitted) {
+          const ok = isAnswerCorrect(q, state.answers[q.id]);
+          btnClass = ok
+            ? "bg-emerald-600 border-emerald-500 text-white"
+            : "bg-rose-600 border-rose-500 text-white";
+        } else if (isAnswered) {
+          btnClass = "bg-sky-600 border-sky-500 text-white";
+        }
+
+        if (isCurrent) {
+          btnClass += " ring-2 ring-amber-400 ring-offset-1 ring-offset-slate-900";
+        }
+
+        const qBtn = document.createElement("button");
+        qBtn.type = "button";
+        qBtn.title = `Question ${q.id}${isFlagged ? " (Flagged)" : ""}`;
+        qBtn.className = `relative w-7 h-7 rounded-md border text-[11px] font-bold flex items-center justify-center transition shrink-0 ${btnClass}`;
+        qBtn.innerHTML = `
+          ${q.id}
+          ${isFlagged ? '<span class="absolute -top-1 -right-1 text-[10px] text-amber-300 leading-none">★</span>' : ""}
+        `;
+        qBtn.addEventListener("click", () => {
+          jumpToQuestion(q.id);
+        });
+        paletteEl.appendChild(qBtn);
+      });
+
+      // Update Submit CTA & Review Banner
+      const submitBtn = document.getElementById("btn-submit");
+      const reviewBanner = document.getElementById("review-banner");
+      if (state.isSubmitted) {
+        submitBtn.textContent = "View Results";
+        submitBtn.className = "text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white shadow transition";
+        reviewBanner.classList.remove("hidden");
+        const stats = calculateResults();
+        document.getElementById("review-summary-inline").textContent =
+          `Score: ${stats.raw}/${stats.total} (${stats.accuracy}%) • Estimated Band: ${stats.band}`;
+      } else {
+        submitBtn.textContent = "Submit Test";
+        submitBtn.className = "text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white shadow transition";
+        reviewBanner.classList.add("hidden");
+      }
+    }
+
+    function switchPart(partIdx) {
+      if (partIdx < 0 || partIdx >= TEST_DATA.parts.length) return;
+      state.activePart = partIdx;
+      const firstQInPart = TEST_DATA.parts[partIdx].questionGroups[0]?.questions[0]?.id;
+      if (firstQInPart) state.activeQuestionId = firstQInPart;
+      scheduleAutoSave();
+      renderCurrentPart();
+      document.getElementById("left-pane").scrollTop = 0;
+      document.getElementById("right-pane").scrollTop = 0;
+    }
+
+    function jumpToQuestion(qId) {
+      const targetPartIdx = QUESTION_TO_PART[qId];
+      state.activeQuestionId = qId;
+      if (targetPartIdx !== undefined && targetPartIdx !== state.activePart) {
+        state.activePart = targetPartIdx;
+        renderCurrentPart();
+      } else {
+        updateNavigationChrome();
+      }
+      scheduleAutoSave();
+
+      setTimeout(() => {
+        const card = document.getElementById(`question-card-${qId}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 40);
+    }
+
+    /* ==========================================================================
+       6. EVIDENCE-LINKED PASSAGE SPOTLIGHT (REVIEW MODE)
+       ========================================================================== */
+    function locateEvidenceInPassage(qId) {
+      const qObj = ALL_QUESTIONS.find(q => q.id === qId);
+      if (!qObj) return;
+
+      const targetPartIdx = qObj.partIndex;
+      if (state.activePart !== targetPartIdx) {
+        state.activePart = targetPartIdx;
+        renderCurrentPart();
+      }
+
+      const paragraphsEl = document.getElementById("passage-paragraphs");
+
+      // Remove any existing spotlights
+      paragraphsEl.querySelectorAll("mark.evidence-spotlight").forEach(m => {
+        const p = m.parentNode;
+        while (m.firstChild) p.insertBefore(m.firstChild, m);
+        p.removeChild(m);
+        p.normalize();
+      });
+
+      const evidenceText = qObj.evidence.trim();
+      const paragraphNodes = paragraphsEl.querySelectorAll("p");
+      let foundSpotlightEl = null;
+
+      for (const pEl of paragraphNodes) {
+        if (pEl.textContent.includes(evidenceText)) {
+          // Walk text nodes inside this paragraph to wrap exact evidence substring
+          const walker = document.createTreeWalker(pEl, NodeFilter.SHOW_TEXT);
+          let tNode;
+          while ((tNode = walker.nextNode())) {
+            const idx = tNode.nodeValue.indexOf(evidenceText);
+            if (idx !== -1) {
+              const range = document.createRange();
+              range.setStart(tNode, idx);
+              range.setEnd(tNode, idx + evidenceText.length);
+              const spot = document.createElement("mark");
+              spot.className = "evidence-spotlight";
+              try {
+                range.surroundContents(spot);
+                foundSpotlightEl = spot;
+              } catch (_) {
+                foundSpotlightEl = pEl;
+              }
+              break;
+            }
+          }
+          if (!foundSpotlightEl) foundSpotlightEl = pEl;
+          break;
+        }
+      }
+
+      if (foundSpotlightEl) {
+        foundSpotlightEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        showToast(`Located evidence for Question ${qId}`);
+      } else {
+        showToast(`Showing Reading Passage ${qObj.partId}`);
+      }
+    }
+
+    /* ==========================================================================
+       7. COUNTDOWN TIMER (SCALED TO PASSAGE COUNT)
+       ========================================================================== */
+    function formatSeconds(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timer-display");
+      const box = document.getElementById("timer-box");
+      const pauseIcon = document.getElementById("icon-timer-pause");
+      const playIcon = document.getElementById("icon-timer-play");
+
+      display.textContent = formatSeconds(state.remainingSeconds);
+
+      if (state.remainingSeconds <= 300 && !state.isSubmitted) {
+        display.classList.remove("text-amber-300");
+        display.classList.add("text-rose-400", "timer-urgent");
+        box.classList.add("border-rose-600");
+      } else {
+        display.classList.add("text-amber-300");
+        display.classList.remove("text-rose-400", "timer-urgent");
+        box.classList.remove("border-rose-600");
+      }
+
+      if (state.timerPaused || state.isSubmitted) {
+        pauseIcon.classList.add("hidden");
+        playIcon.classList.remove("hidden");
+      } else {
+        pauseIcon.classList.remove("hidden");
+        playIcon.classList.add("hidden");
+      }
+    }
+
+    function startTimerLoop() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.timerPaused || state.isSubmitted) return;
+        if (state.remainingSeconds > 0) {
+          state.remainingSeconds -= 1;
+          updateTimerUI();
+          if (state.remainingSeconds % 15 === 0) {
+            scheduleAutoSave();
+          }
+          if (state.remainingSeconds === 0) {
+            showToast("Time is up! Submitting your test automatically...");
+            finalizeTestSubmission();
+          }
+        }
+      }, 1000);
+    }
+
+    /* ==========================================================================
+       8. GRADING, SUMMARY MODAL, SCORE HISTORY & RESTART
+       ========================================================================== */
+    function calculateResults() {
+      let raw = 0;
+      const perPart = TEST_DATA.parts.map(part => {
+        const pQs = part.questionGroups.flatMap(g => g.questions);
+        let partCorrect = 0;
+        pQs.forEach(q => {
+          if (isAnswerCorrect(q, state.answers[q.id])) {
+            raw += 1;
+            partCorrect += 1;
+          }
+        });
+        return {
+          partId: part.id,
+          title: part.title,
+          correct: partCorrect,
+          total: pQs.length
+        };
+      });
+
+      const accuracy = Math.round((raw / TOTAL_QUESTIONS) * 100);
+      const band = computeIeltsBand(raw, TOTAL_QUESTIONS);
+      const timeTakenSec = Math.max(0, TOTAL_TIME_SECONDS - state.remainingSeconds);
+
+      return { raw, total: TOTAL_QUESTIONS, accuracy, band, timeTakenSec, perPart };
+    }
+
+    function handleSubmitClick() {
+      if (state.isSubmitted) {
+        openResultsModal(calculateResults());
+        return;
+      }
+
+      const unansweredCount = ALL_QUESTIONS.filter(
+        q => String(state.answers[q.id] || "").trim() === ""
+      ).length;
+
+      if (unansweredCount > 0) {
+        openModal({
+          title: "Submit Reading Test?",
+          bodyHtml: `
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-300 text-amber-950">
+              <p class="font-semibold text-base mb-1">You still have ${unansweredCount} unanswered question${unansweredCount > 1 ? "s" : ""}.</p>
+              <p class="text-xs sm:text-sm text-amber-800">Once submitted, your answers will be graded immediately and Review Mode will unlock with official keys and passage evidence.</p>
+            </div>
+          `,
+          footerHtml: `
+            <button type="button" id="modal-cancel" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold">
+              Continue Test
+            </button>
+            <button type="button" id="modal-confirm-submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow">
+              Submit & Grade Now
+            </button>
+          `
+        });
+        document.getElementById("modal-cancel").onclick = closeModal;
+        document.getElementById("modal-confirm-submit").onclick = () => {
+          closeModal();
+          finalizeTestSubmission();
+        };
+      } else {
+        finalizeTestSubmission();
+      }
+    }
+
+    function finalizeTestSubmission() {
+      state.isSubmitted = true;
+      state.timerPaused = true;
+      updateTimerUI();
+
+      const stats = calculateResults();
+      state.scoreHistory.unshift({
+        date: new Date().toLocaleString(),
+        raw: stats.raw,
+        total: stats.total,
+        band: stats.band,
+        accuracy: stats.accuracy,
+        timeTakenSec: stats.timeTakenSec
+      });
+
+      scheduleAutoSave(true);
+      renderCurrentPart();
+      openResultsModal(stats);
+    }
+
+    function openResultsModal(stats) {
+      const partRows = stats.perPart.map(p => {
+        const pct = Math.round((p.correct / p.total) * 100);
+        return `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="flex justify-between text-xs sm:text-sm font-semibold text-slate-800 mb-1.5">
+              <span>Part ${p.partId}: ${escapeHtml(p.title)}</span>
+              <span>${p.correct} / ${p.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      openModal({
+        title: "IELTS Academic Reading — Test Results",
+        bodyHtml: `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[11px] font-bold uppercase text-indigo-600">Estimated Band</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-indigo-950 mt-0.5">${stats.band}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] font-bold uppercase text-emerald-600">Raw Score</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-0.5">${stats.raw}/${stats.total}</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-sky-50 border border-sky-200">
+              <div class="text-[11px] font-bold uppercase text-sky-600">Accuracy</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-sky-950 mt-0.5">${stats.accuracy}%</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[11px] font-bold uppercase text-amber-700">Time Taken</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-amber-950 mt-1 font-mono">${formatSeconds(stats.timeTakenSec)}</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Per-Passage Breakdown</h4>
+            ${partRows}
+          </div>
+        `,
+        footerHtml: `
+          <button type="button" id="modal-restart-btn" class="px-4 py-2 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold">
+            Restart / Try Again
+          </button>
+          <button type="button" id="modal-review-btn" class="px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold shadow">
+            Review Answers & Evidence
+          </button>
+        `
+      });
+
+      document.getElementById("modal-review-btn").onclick = closeModal;
+      document.getElementById("modal-restart-btn").onclick = () => {
+        closeModal();
+        confirmRestartTest();
+      };
+    }
+
+    function openScoreHistoryModal() {
+      const historyHtml = state.scoreHistory.length === 0
+        ? `<div class="text-center py-8 text-slate-500">No completed test attempts yet. Submit a test to record your IELTS Band score here!</div>`
+        : `
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2.5 px-3 font-bold">#</th>
+                  <th class="py-2.5 px-3 font-bold">Completed</th>
+                  <th class="py-2.5 px-3 font-bold">Raw Score</th>
+                  <th class="py-2.5 px-3 font-bold">Band</th>
+                  <th class="py-2.5 px-3 font-bold">Accuracy</th>
+                  <th class="py-2.5 px-3 font-bold">Time</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.scoreHistory.map((item, idx) => `
+                  <tr class="border-b border-slate-100 last:border-b-0">
+                    <td class="py-2.5 px-3 font-semibold text-slate-500">${state.scoreHistory.length - idx}</td>
+                    <td class="py-2.5 px-3 text-slate-700">${escapeHtml(item.date)}</td>
+                    <td class="py-2.5 px-3 font-bold text-slate-900">${item.raw} / ${item.total}</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-bold">${item.band}</span></td>
+                    <td class="py-2.5 px-3 text-slate-700">${item.accuracy}%</td>
+                    <td class="py-2.5 px-3 font-mono text-slate-600">${formatSeconds(item.timeTakenSec)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+      openModal({
+        title: "Your Scores History",
+        bodyHtml: historyHtml,
+        footerHtml: `
+          <button type="button" id="modal-close-hist" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold">
+            Close
+          </button>
+        `
+      });
+      document.getElementById("modal-close-hist").onclick = closeModal;
+    }
+
+    function confirmRestartTest() {
+      openModal({
+        title: "Restart Practice Test?",
+        bodyHtml: `
+          <p class="text-slate-700">This will clear your current answers, question flags, text highlights, and reset the timer back to <strong>${formatSeconds(TOTAL_TIME_SECONDS)}</strong>.</p>
+          <p class="text-xs text-slate-500">Your previous completed scores will remain safely stored in <strong>Scores History</strong>.</p>
+        `,
+        footerHtml: `
+          <button type="button" id="modal-cancel-restart" class="px-4 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold">
+            Cancel
+          </button>
+          <button type="button" id="modal-do-restart" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold shadow">
+            Yes, Restart Test
+          </button>
+        `
+      });
+      document.getElementById("modal-cancel-restart").onclick = closeModal;
+      document.getElementById("modal-do-restart").onclick = () => {
+        state.answers = {};
+        state.flags = {};
+        state.highlights = {};
+        state.activePart = 0;
+        state.activeQuestionId = ALL_QUESTIONS[0]?.id || 1;
+        state.remainingSeconds = TOTAL_TIME_SECONDS;
+        state.timerPaused = false;
+        state.isSubmitted = false;
+
+        closeModal();
+        updateTimerUI();
+        scheduleAutoSave(true);
+        renderCurrentPart();
+        showToast("Test restarted cleanly");
+      };
+    }
+
+    /* ==========================================================================
+       9. MODAL & RESIZABLE SPLIT-PANE UTILITIES
+       ========================================================================== */
+    function openModal({ title, bodyHtml, footerHtml }) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      document.getElementById("modal-footer").innerHTML = footerHtml;
+      document.getElementById("modal-backdrop").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.add("hidden");
+    }
+
+    function applyPaneWidths(leftPercent) {
+      const clamped = Math.min(72, Math.max(28, leftPercent));
+      state.leftPanePercent = clamped;
+      document.getElementById("left-pane").style.width = `${clamped}%`;
+      document.getElementById("right-pane").style.width = `${100 - clamped}%`;
+    }
+
+    function setupPaneResizer() {
+      const resizer = document.getElementById("pane-resizer");
+      const container = document.getElementById("workspace-container");
+      let isDragging = false;
+
+      const onMove = (clientX) => {
+        if (!isDragging) return;
+        const rect = container.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        applyPaneWidths(pct);
+      };
+
+      resizer.addEventListener("mousedown", (e) => {
+        e.preventDefault();
+        isDragging = true;
+        resizer.classList.add("dragging");
+      });
+
+      window.addEventListener("mousemove", (e) => onMove(e.clientX));
+      window.addEventListener("mouseup", () => {
+        if (isDragging) {
+          isDragging = false;
+          resizer.classList.remove("dragging");
+          scheduleAutoSave();
+        }
+      });
+
+      resizer.addEventListener("touchstart", () => {
+        isDragging = true;
+        resizer.classList.add("dragging");
+      }, { passive: true });
+
+      window.addEventListener("touchmove", (e) => {
+        if (isDragging && e.touches[0]) {
+          onMove(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", () => {
+        if (isDragging) {
+          isDragging = false;
+          resizer.classList.remove("dragging");
+          scheduleAutoSave();
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    /* ==========================================================================
+       10. INITIALIZATION & GLOBAL EVENT BINDINGS
+       ========================================================================== */
+    async function initApp() {
+      // Header Controls
+      document.getElementById("btn-timer-toggle").addEventListener("click", () => {
+        if (state.isSubmitted) return;
+        state.timerPaused = !state.timerPaused;
+        updateTimerUI();
+        scheduleAutoSave();
+      });
+
+      document.getElementById("btn-timer-reset").addEventListener("click", () => {
+        if (state.isSubmitted) return;
+        state.remainingSeconds = TOTAL_TIME_SECONDS;
+        state.timerPaused = false;
+        updateTimerUI();
+        scheduleAutoSave();
+        showToast("Timer reset");
+      });
+
+      document.getElementById("btn-font-size").addEventListener("click", () => {
+        state.largeText = !state.largeText;
+        document.body.classList.toggle("text-scale-large", state.largeText);
+        scheduleAutoSave();
+        showToast(state.largeText ? "Text size: Large" : "Text size: Normal");
+      });
+
+      document.getElementById("btn-clear-highlights").addEventListener("click", () => {
+        delete state.highlights[state.activePart];
+        scheduleAutoSave();
+        renderCurrentPart();
+        showToast(`Cleared highlights on Part ${state.activePart + 1}`);
+      });
+
+      document.getElementById("btn-submit").addEventListener("click", handleSubmitClick);
+      document.getElementById("btn-history").addEventListener("click", openScoreHistoryModal);
+      document.getElementById("btn-open-summary").addEventListener("click", () => openResultsModal(calculateResults()));
+      document.getElementById("btn-restart-banner").addEventListener("click", confirmRestartTest);
+      document.getElementById("btn-modal-close").addEventListener("click", closeModal);
+      document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+        if (e.target.id === "modal-backdrop") closeModal();
+      });
+
+      setupPaneResizer();
+      setupHighlighting();
+
+      // Render initial state immediately, then hydrate from Firebase/Session storage
+      renderCurrentPart();
+      updateTimerUI();
+
+      await initCloudPersistence();
+      renderCurrentPart();
+      updateTimerUI();
+      startTimerLoop();
+    }
+
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
